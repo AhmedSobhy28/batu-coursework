@@ -1659,6 +1659,8 @@
     });
     ['#inH', '#inM', '#inS'].forEach(sel => {
       const el = $(sel);
+      el.addEventListener('focus', () => { try { el.select(); } catch {} });
+      el.addEventListener('click', () => { if (document.activeElement === el) el.select(); });
       el.addEventListener('change', applyCustomInputs);
       el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); applyCustomInputs(); } });
       el.addEventListener('blur', applyCustomInputs);
