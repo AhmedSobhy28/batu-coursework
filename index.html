@@ -19,12 +19,18 @@
   var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
   root.dataset.themeMode = mode;
   root.dataset.theme = mode === 'auto' ? (dark ? 'dark' : 'light') : mode;
+
+  /* Reveal animations hide rows until they run. Arm them here, and disarm on a
+     timer that does not depend on app.js: if the script dies or the animation
+     never fires, the page falls back to plain, fully visible content. */
+  root.classList.add('anim-on');
+  setTimeout(function () { root.classList.remove('anim-on'); }, 2600);
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261217t1750">
+<link rel="stylesheet" href="styles.css?v=20261217t1820">
 </head>
 <body>
 
@@ -44,11 +50,12 @@
       </span>
     </a>
 
-    <div class="quote" id="quote" title="A line to start with">
+    <button class="quote" id="quote" type="button" title="Another line">
       <span class="quote-rule" aria-hidden="true"></span>
       <span class="quote-text" id="quoteText">Small steps, repeated.</span>
       <span class="quote-rule" aria-hidden="true"></span>
-    </div>
+      <span class="sr-only">Show another line</span>
+    </button>
 
     <div class="mast-actions">
       <button class="cmd-btn" id="cmdBtn" type="button" aria-label="Open command palette">
@@ -67,7 +74,7 @@
 
 <footer class="foot">
   <div class="foot-inner">
-    <span>Files pulled from <a href="https://batechu.com/lms" target="_blank" rel="noopener">BATU LMS</a> · <span id="synced">syncing</span> · <span class="foot-build" title="Build this page is running">build <b id="buildTag">20261217t1750</b></span></span>
+    <span>Files pulled from <a href="https://batechu.com/lms" target="_blank" rel="noopener">BATU LMS</a> · <span id="synced">syncing</span> · <button type="button" class="foot-build" id="buildBtn" title="Copy the build id">build <b id="buildTag">20261217t1820</b></button></span>
     <span class="foot-keys">
       <button type="button" id="helpBtn"><kbd>?</kbd> Shortcuts</button>
     </span>
@@ -228,10 +235,13 @@
   <dl class="keys">
     <div><dt><kbd>⌘K</kbd> / <kbd>Ctrl K</kbd></dt><dd>Jump to any course, week or file</dd></div>
     <div><dt><kbd>/</kbd></dt><dd>Search the course you are in</dd></div>
-    <div><dt><kbd>j</kbd> <kbd>k</kbd> or <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Move between files</dd></div>
-    <div><dt><kbd>Space</kbd></dt><dd>Mark the file done or not done</dd></div>
-    <div><dt><kbd>o</kbd></dt><dd>Open the file</dd></div>
+    <div><dt><kbd>j</kbd> <kbd>k</kbd> or <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Previous and next file, straight down the course</dd></div>
+    <div><dt><kbd>Space</kbd></dt><dd>Mark the file done or not done, no mouse</dd></div>
+    <div><dt><kbd>o</kbd> or <kbd>↵</kbd></dt><dd>Open the selected file</dd></div>
     <div><dt><kbd>f</kbd></dt><dd>Study the selected file with the timer</dd></div>
+    <div><dt><kbd>w</kbd></dt><dd>Focus the week you are in, or show them all again</dd></div>
+    <div><dt><kbd>s</kbd></dt><dd>Filter and sort panel</dd></div>
+    <div><dt><kbd>c</kbd></dt><dd>Clear every filter</dd></div>
     <div><dt><kbd>t</kbd></dt><dd>Switch between light and dark</dd></div>
     <div><dt><kbd>Esc</kbd></dt><dd>Close whatever is open</dd></div>
   </dl>
@@ -239,8 +249,26 @@
 
 <div class="peek" id="peek" hidden aria-hidden="true"></div>
 
+<!-- Filter and sort panel -->
+<div class="fpanel" id="fpanel" role="dialog" aria-label="Filter and sort" hidden>
+  <div class="fpanel-head">
+    <h2>Filter &amp; sort</h2>
+    <button type="button" class="dock-close" id="fpanelClose" aria-label="Close">×</button>
+  </div>
+  <div class="fpanel-body" id="fpanelBody"></div>
+  <div class="fpanel-foot">
+    <span id="fpanelCount">All files</span>
+    <button type="button" class="btn btn-small" id="fpanelClear">Clear all</button>
+  </div>
+</div>
+
+<!-- Progress explainer -->
+<div class="pop" id="pop" role="dialog" aria-label="What this number measures" hidden>
+  <div class="pop-body" id="popBody"></div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="app.js?v=20261217t1750" defer></script>
+<script src="app.js?v=20261217t1820" defer></script>
 </body>
 </html>

@@ -47,7 +47,11 @@
     collapsed: new Set(LS.get('cw.collapsed', [])),
     seen: LS.get('cw.seen', null),
     filter: 'all',
+    ext: 'all',
+    doneFilter: 'all',
+    sort: 'order',
     query: '',
+    focusWeek: null,
     sel: -1,
     route: { name: 'home' },
     newGroups: [],
@@ -191,19 +195,23 @@
     if (!c) return;
     const w = aura.w, h = aura.h;
     c.clearRect(0, 0, w, h);
-    const s = (window.scrollY || 0) * 0.00022;
+    const sc = (window.scrollY || 0) * 0.0007;
+    const breathe = 1 + Math.sin(t * 0.4) * 0.06;
+    const boost = 1 + (aura.boost || 0) * 0.55;
     const blobs = [
-      [0.26 + Math.sin(t * 0.055) * 0.055, 0.16 + Math.cos(t * 0.043) * 0.04 + s * 0.5, 0.60, 0.11],
-      [aura.px, aura.py + s * 0.25, 0.48, 0.105],
-      [0.80 + Math.cos(t * 0.037) * 0.05, 0.60 + Math.sin(t * 0.048) * 0.05 - s * 0.35, 0.52, 0.07]
+      [0.20 + Math.sin(t * 0.055) * 0.08, 0.10 + Math.cos(t * 0.043) * 0.06 + sc * 0.5, 0.30 * breathe, 0.235],
+      [aura.px, aura.py + sc * 0.3, 0.26, 0.210],
+      [0.86 + Math.cos(t * 0.037) * 0.07, 0.66 + Math.sin(t * 0.048) * 0.07 - sc * 0.42, 0.28, 0.160],
+      [0.52 + Math.sin(t * 0.021 + 1.7) * 0.2, 1.06 + sc * 0.18, 0.34, 0.130]
     ];
     for (let i = 0; i < blobs.length; i++) {
       const b = blobs[i];
-      const col = aura.col[i] || '29,91,70';
+      const col = aura.col[i] || aura.col[0] || '29,91,70';
       const r = Math.max(1, b[2] * Math.max(w, h));
       const g = c.createRadialGradient(b[0] * w, b[1] * h, 0, b[0] * w, b[1] * h, r);
-      g.addColorStop(0, `rgba(${col},${b[3]})`);
-      g.addColorStop(0.55, `rgba(${col},${b[3] * 0.42})`);
+      const a = Math.min(0.42, b[3] * boost);
+      g.addColorStop(0, `rgba(${col},${a})`);
+      g.addColorStop(0.5, `rgba(${col},${a * 0.5})`);
       g.addColorStop(1, `rgba(${col},0)`);
       c.fillStyle = g;
       c.fillRect(0, 0, w, h);
@@ -212,8 +220,9 @@
   function auraLoop(ts) {
     aura.raf = requestAnimationFrame(auraLoop);
     if (document.hidden) return;
-    aura.px += (aura.tx - aura.px) * 0.05;
-    aura.py += (aura.ty - aura.py) * 0.05;
+    aura.px += (aura.tx - aura.px) * 0.075;
+    aura.py += (aura.ty - aura.py) * 0.075;
+    aura.boost = (aura.boost || 0) * 0.93;
     drawAura(ts / 1000);
   }
   function auraInit() {
@@ -228,6 +237,7 @@
       aura.tx = Math.max(0, Math.min(1, e.clientX / window.innerWidth));
       aura.ty = Math.max(0, Math.min(1, e.clientY / window.innerHeight));
     }, { passive: true });
+    window.addEventListener('scroll', () => { aura.boost = Math.min(1, (aura.boost || 0) + 0.3); }, { passive: true });
     requestAnimationFrame(auraLoop);
   }
   function auraTheme() { auraColors(); if (reduced()) drawAura(0); }
@@ -297,7 +307,8 @@
           <span>${f.ext === 'link' ? 'watch link' : (f.ext || 'file')}</span>
         </div>
         <div class="peek-state${done ? ' done' : ''}"><i></i>${done ? 'done' : 'not done yet'}</div>
-        <div class="peek-act"><span>${f.kind === 'link' ? 'Watch' : 'Open'}</span><span aria-hidden="true">↗</span></div>`;
+        <div class="peek-keys"><kbd>space</kbd> ${done ? 'unmark' : 'mark done'} <span>·</span> <kbd>o</kbd> open</div>
+        <div class="peek-act"><span>${f.kind === 'link' ? 'Watch' : 'Open'} in a new tab</span><span aria-hidden="true">↗</span></div>`;
       const r = row.getBoundingClientRect();
       peek.hidden = false;
       const w = peek.offsetWidth || 288;
@@ -393,9 +404,17 @@
     state.route = parseHash();
     state.sel = -1;
     state.filter = 'all';
+    state.ext = 'all';
+    state.doneFilter = 'all';
+    state.sort = 'order';
+    state.focusWeek = null;
     state.query = '';
     const anchor = state.route.name === 'course' && state.route.week ? state.route.week : null;
     const paint = () => {
+      const root = document.documentElement;
+      clearTimeout(paint._t);
+      paint._t = setTimeout(() => root.classList.remove('anim-on'), 900);
+      root.classList.add('anim-on');
       const view = $('#view');
       view.innerHTML = state.route.name === 'home'
         ? homeHTML()
@@ -433,7 +452,7 @@
       const empty = p.total === 0;
       const strip = c.weeks.map(w => {
         const wp = weekProgress(w);
-        return `<i style="--h:${wp.pct}" title="${esc(w.title)}"></i>`;
+        return `<i data-jump="${c.slug}/${w.slug}" style="--h:${wp.pct}" title="${esc(w.title)} · ${wp.pct}% · open"></i>`;
       }).join('');
       return `
       <a class="course-row" href="#/c/${c.slug}" style="--i:${Math.min(i, 14)}">
@@ -443,7 +462,7 @@
           <div class="course-note">${empty ? 'no files posted yet' : `${c.weeks.length} weeks · ${p.total} files`}</div>
         </div>
         <span class="leader" aria-hidden="true"></span>
-        <span class="weekstrip" aria-hidden="true">${strip}</span>
+        <span class="weekstrip">${strip}</span>
         <span class="course-done">${empty ? '' : `${p.done}/${p.total}`}</span>
         <span class="course-arrow" aria-hidden="true">→</span>
       </a>`;
@@ -458,12 +477,12 @@
         </div>
         <div class="home-meters">
           <div class="meter">
-            <div class="meter-num">${pct}%</div>
+            <button class="meter-num" type="button" data-pct="home" title="What this percentage measures">${pct}%</button>
             <div class="mono meter-label">${totals.done} of ${totals.files} files</div>
             <div class="bar"><i style="--p:${pct}%"></i></div>
           </div>
           <div class="meter">
-            <div class="meter-num">${totals.weeks}</div>
+            <div class="meter-num static">${totals.weeks}</div>
             <div class="mono meter-label">weeks</div>
           </div>
         </div>
@@ -527,23 +546,27 @@
     const weeks = c.weeks.map(w => {
       const wp = weekProgress(w);
       const collapsed = state.collapsed.has(w.slug);
+      const focused = state.focusWeek === w.slug;
       const sub = w.topic ? esc(w.topic) : kindSummary(w);
-      const files = w.files.map((f, fi) => fileRowHTML(f, fi)).join('');
+      const files = w.files.map((f, fi) => fileRowHTML(f, fi, w)).join('');
       return `
-      <section class="week${collapsed ? ' is-collapsed' : ''}" id="wk-${w.slug}" data-week="${w.slug}">
-        <div class="week-head" role="button" tabindex="0" aria-expanded="${!collapsed}" aria-controls="wkf-${w.slug}">
-          <div class="week-num">${pad2(w.n)}</div>
-          <div class="week-main">
-            <div class="week-title">${esc(w.title)} <span class="tag">${wp.total} file${wp.total === 1 ? '' : 's'}${wp.links ? ` + ${wp.links} link${wp.links === 1 ? '' : 's'}` : ''}</span></div>
-            <div class="week-sub">${sub}</div>
-          </div>
-          <span class="leader" aria-hidden="true"></span>
-          <div class="week-side">
-            <div class="bar"><i style="--p:${wp.pct}%"></i></div>
-            <span class="week-pct">${wp.pct}%</span>
-            <span class="week-caret" aria-hidden="true">
-              <svg width="10" height="10" viewBox="0 0 10 10"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <section class="week${collapsed ? ' is-collapsed' : ''}${focused ? ' is-focused' : ''}" id="wk-${w.slug}" data-week="${w.slug}">
+        <div class="week-head">
+          <button class="week-focus" type="button" aria-expanded="${!collapsed}" aria-controls="wkf-${w.slug}"
+                  title="${focused ? 'Show every week again' : 'Focus this week, collapsing the rest'}">
+            <span class="week-num">${pad2(w.n)}</span>
+            <span class="week-main">
+              <span class="week-title">${esc(w.title)} <span class="tag">${wp.total} file${wp.total === 1 ? '' : 's'}${wp.links ? ` + ${wp.links} link${wp.links === 1 ? '' : 's'}` : ''}</span></span>
+              <span class="week-sub">${sub}</span>
             </span>
+            <span class="leader" aria-hidden="true"></span>
+          </button>
+          <div class="week-side">
+            <div class="bar" aria-hidden="true"><i style="--p:${wp.pct}%"></i></div>
+            <button class="week-pct" type="button" data-pct="week" data-week="${w.slug}" title="What this percentage measures">${wp.pct}%</button>
+            <button class="week-caret" type="button" aria-expanded="${!collapsed}" title="${collapsed ? 'Open this week' : 'Collapse this week'}" aria-label="${collapsed ? 'Open' : 'Collapse'} ${esc(w.title)}">
+              <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </button>
           </div>
         </div>
         <div class="files-wrap" id="wkf-${w.slug}"><div class="files">${files}</div></div>
@@ -563,23 +586,38 @@
           </div>
         </div>
         <div class="course-meter">
-          <div class="course-meter-top"><span class="mono">Course progress</span><span class="course-meter-num">${p.pct}%</span></div>
+          <div class="course-meter-top"><span class="mono">Course progress</span><button class="course-meter-num" type="button" data-pct="course" title="What this percentage measures">${p.pct}%</button></div>
           <div class="bar"><i style="--p:${p.pct}%"></i></div>
         </div>
       </header>
       <div class="toolbar">
-        <label class="search">
-          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <div class="search">
+          <button class="search-go" id="searchGo" type="button" title="Focus the filter" aria-label="Focus the filter">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </button>
           <input id="search" type="search" placeholder="Filter files in ${esc(c.code)}" autocomplete="off" aria-label="Filter files">
-          <kbd>/</kbd>
-        </label>
+          <button class="search-clear" id="searchClear" type="button" title="Clear the filter" aria-label="Clear the filter" hidden>×</button>
+          <button class="search-key" id="searchKey" type="button" title="Focus the filter (press /)"><kbd>/</kbd></button>
+        </div>
         <div class="chips" role="group" aria-label="Filter by kind">${chips}</div>
         <div class="toolbar-right">
-          <button class="icon-btn" id="collapseAll" type="button" title="Collapse all weeks" aria-label="Collapse all weeks">
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5.5h10M2 9h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          <button class="tool-btn" id="foldBtn" type="button" aria-pressed="false" title="Fold every week" aria-label="Fold every week">
+            <span class="tb-ico" aria-hidden="true">
+              <svg class="ic-fold" width="13" height="13" viewBox="0 0 14 14"><path d="M3 2.6 7 6.2l4-3.6M3 11.4 7 7.8l4 3.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="ic-open" width="13" height="13" viewBox="0 0 14 14"><path d="M3 5.4 7 1.8l4 3.6M3 8.6 7 12.2l4-3.6" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span id="foldLabel">Fold all</span>
+          </button>
+          <button class="tool-btn" id="filterBtn" type="button" title="Filter and sort (s)" aria-label="Filter and sort" aria-expanded="false" aria-controls="fpanel">
+            <span class="tb-ico" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16"><path d="M2 4.5h12M2 11.5h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="6" cy="4.5" r="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.3"/><circle cx="10.5" cy="11.5" r="2" fill="var(--bg)" stroke="currentColor" stroke-width="1.3"/></svg>
+            </span>
+            <span>Filter</span>
+            <span class="filter-n" id="filterN" hidden></span>
           </button>
         </div>
       </div>
+      ${focusBarHTML(c)}
       ${courseNewBanner(c)}
       ${c.weeks.length ? `<div class="weeks" id="weeks">${weeks}</div>` : `
         <div class="empty">
@@ -605,13 +643,13 @@
     </div>`;
   }
 
-  function fileRowHTML(f, i = 0) {
+  function fileRowHTML(f, i = 0, w = null) {
     const done = state.done.has(f.id);
     const link = f.kind === 'link';
     return `
-    <div class="file-row${done ? ' is-done' : ''}${link ? ' is-link' : ''}" data-id="${f.id}" tabindex="0" role="listitem"
+    <div class="file-row${done ? ' is-done' : ''}${link ? ' is-link' : ''}" data-id="${f.id}" data-i="${i}" tabindex="0" role="listitem"
          style="--i:${Math.min(i, 16)}"
-         data-search="${esc((f.title + ' ' + kindLabel(f.kind)).toLowerCase())}">
+         data-search="${esc((f.title + ' ' + kindLabel(f.kind) + ' ' + (f.ext || '')).toLowerCase())}">
       ${link ? `<span class="check check-link" aria-hidden="true">
         <svg width="9" height="9" viewBox="0 0 10 10"><path d="M4 6l2-2M3.4 7.2 2.2 8.4a1.7 1.7 0 1 1-2.4-2.4L1 4.8M6.6 2.8 7.8 1.6a1.7 1.7 0 1 1 2.4 2.4L9 5.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
       </span>` : `<button class="check" type="button" aria-pressed="${done}" aria-label="Mark ${esc(f.title)} ${done ? 'not done' : 'done'}">
@@ -620,8 +658,8 @@
       <div class="file-main">
         <span class="file-kind" style="--kind:var(${kindVar(f.kind)})">${kindLabel(f.kind)}</span>
         <span class="file-title" dir="auto">${esc(f.title)}</span>
-        <span class="file-lead" aria-hidden="true"></span>
-        <span class="file-ext">${f.ext === 'link' ? 'link' : (f.ext || 'file')}</span>
+        <span class="file-lead" aria-hidden="true"><i class="file-hint">${f.ext === 'link' ? 'link' : (f.ext || 'file')} · ${esc(w ? w.title : '')}${done ? ' · done' : ''}</i></span>
+        <button class="file-ext" type="button" data-ext="${extKey(f)}" title="Show only ${f.ext === 'link' ? 'links' : esc(f.ext || 'files')}">${f.ext === 'link' ? 'link' : (f.ext || 'file')}</button>
       </div>
       <a class="file-open" href="${esc(f.url)}" target="_blank" rel="noopener" tabindex="-1">${link ? 'Watch' : 'Open'} <span aria-hidden="true">↗</span></a>
     </div>`;
@@ -642,6 +680,18 @@
 
     $$('.course-row').forEach(a => {
       a.addEventListener('click', () => { a.style.viewTransitionName = 'courseHero'; });
+    });
+
+    $$('.weekstrip i[data-jump]').forEach(cell => {
+      cell.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        location.hash = '#/c/' + cell.dataset.jump;
+      });
+    });
+
+    $$('[data-pct]').forEach(el => {
+      el.onclick = (e) => { e.stopPropagation(); togglePop(el); };
     });
 
     if (state.route.name === 'course') wireCourse();
@@ -682,25 +732,47 @@
   function wireCourse() {
     const course = state.route.course;
 
-    $$('.week-head').forEach(h => {
-      const toggle = () => {
-        const week = h.closest('.week');
-        const slug = week.dataset.week;
+    $$('.week').forEach(week => {
+      const slug = week.dataset.week;
+      const focusBtn = week.querySelector('.week-focus');
+      const caret = week.querySelector('.week-caret');
+
+      if (focusBtn) focusBtn.onclick = () => {
+        if (state.focusWeek === slug) setFocusWeek(null);
+        else setFocusWeek(slug);
+      };
+
+      if (caret) caret.onclick = (e) => {
+        e.stopPropagation();
         const collapse = !week.classList.contains('is-collapsed');
         animateWeek(week, collapse);
-        h.setAttribute('aria-expanded', String(!collapse));
+        setWeekOpenState(week, !collapse);
         if (collapse) state.collapsed.add(slug); else state.collapsed.delete(slug);
         LS.set('cw.collapsed', [...state.collapsed]);
+        updateFoldBtn();
+        sfx('move');
       };
-      h.onclick = (e) => { if (!e.target.closest('a')) toggle(); };
-      h.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
     });
 
     $$('.file-row').forEach(row => {
       const f = state.fileIndex.get(row.dataset.id);
-      row.querySelector('.check').onclick = (e) => { e.stopPropagation(); toggleDone(f, row); };
+      if (!f) return;
+      const check = row.querySelector('.check');
+      if (check && check.tagName === 'BUTTON') check.onclick = (e) => { e.stopPropagation(); toggleDone(f, row); };
+
+      const extBtn = row.querySelector('.file-ext');
+      if (extBtn) extBtn.onclick = (e) => {
+        e.stopPropagation();
+        const k = extBtn.dataset.ext;
+        state.ext = state.ext === k ? 'all' : k;
+        applyFilter();
+        refreshFilterUI();
+        toast(state.ext === 'all' ? 'Showing every format again' : 'Showing ' + extBtn.textContent.trim() + ' only');
+        sfx('move');
+      };
+
       row.addEventListener('click', (e) => {
-        if (e.target.closest('.file-open') || e.target.closest('.check')) return;
+        if (e.target.closest('.file-open') || e.target.closest('.check') || e.target.closest('.file-ext')) return;
         openFile(f, row);
       });
       row.addEventListener('keydown', (e) => {
@@ -709,53 +781,115 @@
       row.addEventListener('focus', () => { selectRow(row); });
     });
 
-    const chips = $$('.chip');
-    chips.forEach(ch => ch.onclick = () => {
+    $$('.chip').forEach(ch => ch.onclick = () => {
       state.filter = ch.dataset.filter;
-      chips.forEach(c => c.setAttribute('aria-pressed', String(c === ch)));
       applyFilter();
+      refreshFilterUI();
+      sfx('move');
     });
 
     const search = $('#search');
+    const focusSearch = () => {
+      if (!search) return;
+      search.focus();
+      search.select();
+      const field = $('.search');
+      if (field) {
+        field.classList.add('lift');
+        setTimeout(() => field.classList.remove('lift'), 560);
+      }
+      sfx('move');
+    };
     if (search) {
       search.value = state.query;
-      search.addEventListener('input', () => { state.query = search.value.trim().toLowerCase(); applyFilter(); });
-    }
-
-    const collapseAll = $('#collapseAll');
-    if (collapseAll) collapseAll.onclick = () => {
-      const weeks = $$('.week');
-      const anyOpen = weeks.some(w => !w.classList.contains('is-collapsed'));
-      weeks.forEach(w => {
-        animateWeek(w, anyOpen);
-        w.querySelector('.week-head').setAttribute('aria-expanded', String(!anyOpen));
-        if (anyOpen) state.collapsed.add(w.dataset.week); else state.collapsed.delete(w.dataset.week);
+      search.addEventListener('input', () => {
+        state.query = search.value.trim().toLowerCase();
+        applyFilter();
+        refreshFilterUI();
       });
-      LS.set('cw.collapsed', [...state.collapsed]);
-      collapseAll.title = anyOpen ? 'Expand all weeks' : 'Collapse all weeks';
+    }
+    const box = $('.search');
+    if (box) box.addEventListener('click', (e) => { if (!e.target.closest('button')) focusSearch(); });
+    const go = $('#searchGo'); if (go) go.onclick = focusSearch;
+    const key = $('#searchKey'); if (key) key.onclick = focusSearch;
+    const clr = $('#searchClear'); if (clr) clr.onclick = () => {
+      state.query = '';
+      if (search) { search.value = ''; search.focus(); }
+      applyFilter();
+      refreshFilterUI();
+      sfx('move');
     };
 
+    const fbtn = $('#filterBtn'); if (fbtn) fbtn.onclick = () => toggleFpanel();
+
+    const foldBtn = $('#foldBtn');
+    if (foldBtn) foldBtn.onclick = () => {
+      const weeks = $$('.week');
+      const allFolded = weeks.length > 0 && weeks.every(w => w.classList.contains('is-collapsed'));
+      const fold = !allFolded;
+      if (state.focusWeek) setFocusWeek(null, true);
+      weeks.forEach(w => {
+        animateWeek(w, fold);
+        setWeekOpenState(w, !fold);
+        if (fold) state.collapsed.add(w.dataset.week); else state.collapsed.delete(w.dataset.week);
+      });
+      LS.set('cw.collapsed', [...state.collapsed]);
+      updateFoldBtn();
+      toast(fold ? 'Every week folded' : 'Every week open again');
+      sfx('move');
+    };
+    const fx = $('#focusExit'); if (fx) fx.onclick = () => setFocusWeek(null);
+
+    $$('[data-pct]').forEach(el => {
+      el.onclick = (e) => { e.stopPropagation(); togglePop(el); };
+    });
+
     applyFilter();
+    refreshFilterUI();
+    updateFoldBtn();
+    if (state.focusWeek) setFocusWeek(state.focusWeek, true);
+  }
+
+  function updateFoldBtn() {
+    const btn = $('#foldBtn');
+    const weeks = $$('.week');
+    if (!btn || !weeks.length) return;
+    const allFolded = weeks.every(w => w.classList.contains('is-collapsed'));
+    btn.setAttribute('aria-pressed', String(allFolded));
+    const lab = $('#foldLabel');
+    if (lab) lab.textContent = allFolded ? 'Open all' : 'Fold all';
+    const title = allFolded ? 'Open every week' : 'Fold every week';
+    btn.title = title;
+    btn.setAttribute('aria-label', title);
   }
 
   function applyFilter() {
     const q = state.query;
     const kind = state.filter;
+    const ext = state.ext;
+    const doneF = state.doneFilter;
     let visible = 0;
+
     $$('.week').forEach(weekEl => {
       let shown = 0;
+      const subText = ((weekEl.querySelector('.week-sub') || {}).textContent || '').toLowerCase();
       $$('.file-row', weekEl).forEach(row => {
         const f = state.fileIndex.get(row.dataset.id);
-        const okKind = kind === 'all' || f.kind === kind;
-        const okText = !q || row.dataset.search.includes(q) || (weekEl.querySelector('.week-sub') || {}).textContent?.toLowerCase().includes(q);
-        const show = okKind && okText;
+        const isDone = f ? state.done.has(f.id) : false;
+        const okKind = kind === 'all' || (f && f.kind === kind);
+        const okExt = ext === 'all' || (f && extKey(f) === ext);
+        const okDone = doneF === 'all' || (doneF === 'done' ? isDone : !isDone);
+        const okText = !q || row.dataset.search.indexOf(q) >= 0 || subText.indexOf(q) >= 0;
+        const show = okKind && okExt && okDone && okText;
         row.style.display = show ? '' : 'none';
         if (show) shown++;
       });
+      sortRows(weekEl);
       const empty = shown === 0;
       weekEl.style.display = empty ? 'none' : '';
       if (shown) visible += shown;
     });
+
     const weeksBox = $('#weeks');
     if (!weeksBox) return;
     let emptyEl = $('#filterEmpty');
@@ -764,11 +898,16 @@
         emptyEl = document.createElement('div');
         emptyEl.id = 'filterEmpty';
         emptyEl.className = 'empty';
-        emptyEl.innerHTML = `<div class="display">No file matches that.</div><p>Try another word, or switch the filter back to all files.</p>`;
+        emptyEl.innerHTML = '<div class="display">No file matches that.</div>'
+          + '<p>Nothing in this course fits the filter you have on. Clear it to see every file again.</p>'
+          + '<button type="button" class="btn btn-small" id="emptyClear">Clear filters</button>';
         weeksBox.appendChild(emptyEl);
+        const b = $('#emptyClear');
+        if (b) b.onclick = clearFilters;
       }
     } else if (emptyEl) emptyEl.remove();
     state.sel = -1;
+    updateFilterCount();
   }
 
   function selectRow(row) {
@@ -842,6 +981,362 @@
       const pct = weekEl.querySelector('.week-pct');
       if (i) i.style.setProperty('--p', wp.pct + '%');
       if (pct) pct.textContent = wp.pct + '%';
+    });
+  }
+
+  /* ------------------------------------------------------------
+     Filters, sort, week focus, number explainers
+     ------------------------------------------------------------ */
+  function extKey(f) {
+    if (!f) return 'other';
+    if (f.kind === 'link') return 'link';
+    const e = String(f.ext || '').toLowerCase();
+    if (e === 'pdf') return 'pdf';
+    return 'other';
+  }
+
+  function courseOf() {
+    return state.route.name === 'course' ? state.route.course : null;
+  }
+
+  function activeFilterCount() {
+    let n = 0;
+    if (state.filter !== 'all') n++;
+    if (state.ext !== 'all') n++;
+    if (state.doneFilter !== 'all') n++;
+    if (state.sort !== 'order') n++;
+    if (state.query) n++;
+    return n;
+  }
+
+  function refreshFilterUI() {
+    const btn = $('#filterBtn');
+    const badge = $('#filterN');
+    const count = activeFilterCount();
+    if (btn) btn.classList.toggle('has-f', count > 0);
+    if (badge) { badge.hidden = count === 0; badge.textContent = String(count); }
+    $$('.chip').forEach(ch => ch.setAttribute('aria-pressed', String(ch.dataset.filter === state.filter)));
+    const clear = $('#searchClear');
+    if (clear) clear.hidden = !state.query;
+    const fp = $('#fpanel');
+    if (fp && !fp.hidden) paintFpanel();
+    updateFilterCount();
+  }
+
+  function updateFilterCount() {
+    const el = $('#fpanelCount');
+    if (!el) return;
+    const rows = $$('.file-row');
+    if (!rows.length) { el.textContent = ''; return; }
+    const shown = rows.filter(r => r.style.display !== 'none').length;
+    el.textContent = shown === rows.length ? rows.length + ' files' : shown + ' of ' + rows.length + ' files';
+  }
+
+  function sortRows(weekEl) {
+    const box = weekEl.querySelector('.files');
+    if (!box) return;
+    const rows = Array.prototype.slice.call(box.children).filter(el => el.classList.contains('file-row'));
+    if (rows.length < 2) return;
+    const key = (row) => {
+      const f = state.fileIndex.get(row.dataset.id) || {};
+      return {
+        i: Number(row.dataset.i) || 0,
+        done: state.done.has(row.dataset.id) ? 1 : 0,
+        t: String(f.title || '').toLowerCase()
+      };
+    };
+    rows.sort((a, b) => {
+      const A = key(a), B = key(b);
+      if (state.sort === 'az') return A.t.localeCompare(B.t, undefined, { numeric: true }) || A.i - B.i;
+      if (state.sort === 'todo') return A.done - B.done || A.i - B.i;
+      return A.i - B.i;
+    });
+    const frag = document.createDocumentFragment();
+    rows.forEach(r => frag.appendChild(r));
+    box.appendChild(frag);
+  }
+
+  function paintFpanel() {
+    const c = courseOf();
+    const body = $('#fpanelBody');
+    if (!c || !body) return;
+    const files = courseFiles(c).map(x => x.f);
+    const n = { all: files.length, pdf: 0, link: 0, other: 0 };
+    let done = 0;
+    for (const f of files) {
+      n[extKey(f)]++;
+      if (state.done.has(f.id)) done++;
+    }
+    const grp = (label, opts) => '<div class="fg">'
+      + '<span class="fg-label">' + label + '</span>'
+      + '<div class="fg-opts">'
+      + opts.map(o => '<button type="button" class="fopt" data-set="' + o.k + '" data-val="' + o.v + '" aria-pressed="' + o.on + '">'
+        + '<span>' + o.l + '</span>'
+        + (o.n == null ? '' : '<b>' + o.n + '</b>')
+        + '</button>').join('')
+      + '</div></div>';
+
+    body.innerHTML =
+      grp('Format', [
+        { k: 'ext', v: 'all', l: 'Everything', n: n.all, on: state.ext === 'all' },
+        { k: 'ext', v: 'pdf', l: 'PDF', n: n.pdf, on: state.ext === 'pdf' },
+        { k: 'ext', v: 'link', l: 'Links', n: n.link, on: state.ext === 'link' },
+        { k: 'ext', v: 'other', l: 'Other', n: n.other, on: state.ext === 'other' }
+      ]) +
+      grp('Status', [
+        { k: 'doneFilter', v: 'all', l: 'All', n: files.length, on: state.doneFilter === 'all' },
+        { k: 'doneFilter', v: 'todo', l: 'Not done', n: files.length - done, on: state.doneFilter === 'todo' },
+        { k: 'doneFilter', v: 'done', l: 'Done', n: done, on: state.doneFilter === 'done' }
+      ]) +
+      grp('Sort', [
+        { k: 'sort', v: 'order', l: 'Course order', on: state.sort === 'order' },
+        { k: 'sort', v: 'todo', l: 'Not done first', on: state.sort === 'todo' },
+        { k: 'sort', v: 'az', l: 'A to Z', on: state.sort === 'az' }
+      ]) +
+      '<div class="fg"><span class="fg-label">Weeks</span><div class="fg-opts">'
+      + '<button type="button" class="fopt" data-weeks="expand"><span>Open every week</span></button>'
+      + '<button type="button" class="fopt" data-weeks="collapse"><span>Fold every week</span></button>'
+      + '</div></div>';
+    updateFilterCount();
+  }
+
+  function openFpanel() {
+    const p = $('#fpanel');
+    const btn = $('#filterBtn');
+    if (!p || !btn) return;
+    paintFpanel();
+    p.hidden = false;
+    const r = btn.getBoundingClientRect();
+    const w = p.offsetWidth;
+    const h = p.offsetHeight;
+    const left = Math.min(window.innerWidth - w - 12, Math.max(12, r.right - w));
+    let top = r.bottom + 8;
+    if (top + h > window.innerHeight - 12) top = Math.max(70, window.innerHeight - h - 12);
+    p.style.left = left + 'px';
+    p.style.top = top + 'px';
+    requestAnimationFrame(() => p.classList.add('in'));
+    btn.setAttribute('aria-expanded', 'true');
+    sfx('open');
+  }
+
+  function closeFpanel() {
+    const p = $('#fpanel');
+    const btn = $('#filterBtn');
+    if (!p || p.hidden) return;
+    p.classList.remove('in');
+    setTimeout(() => { if (!p.classList.contains('in')) p.hidden = true; }, 170);
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleFpanel() {
+    const p = $('#fpanel');
+    if (!p) return;
+    if (p.hidden) openFpanel(); else closeFpanel();
+  }
+
+  function clearFilters() {
+    state.filter = 'all';
+    state.ext = 'all';
+    state.doneFilter = 'all';
+    state.sort = 'order';
+    state.query = '';
+    const s = $('#search');
+    if (s) s.value = '';
+    applyFilter();
+    refreshFilterUI();
+    closeFpanel();
+    toast('Every filter cleared');
+    sfx('close');
+  }
+
+  function setWeekOpenState(week, open) {
+    const fb = week.querySelector('.week-focus');
+    const car = week.querySelector('.week-caret');
+    if (fb) fb.setAttribute('aria-expanded', String(open));
+    if (car) {
+      car.setAttribute('aria-expanded', String(open));
+      car.title = open ? 'Collapse this week' : 'Open this week';
+    }
+  }
+
+  function focusBarHTML(c) {
+    const slug = state.focusWeek;
+    const w = slug ? c.weeks.find(x => x.slug === slug) : null;
+    return '<div class="focusbar" id="focusBar"' + (w ? '' : ' hidden') + '>'
+      + '<span class="mono">Focused</span>'
+      + '<b id="focusBarName">' + (w ? esc(w.title) : '') + '</b>'
+      + '<span class="focusbar-note">the other weeks are folded away</span>'
+      + '<button type="button" id="focusExit">Show all weeks <kbd>esc</kbd></button>'
+      + '</div>';
+  }
+
+  function setFocusWeek(slug, silent) {
+    state.focusWeek = slug || null;
+    $$('.week').forEach(w => {
+      const isTarget = w.dataset.week === slug;
+      const collapse = slug ? !isTarget : state.collapsed.has(w.dataset.week);
+      animateWeek(w, collapse);
+      w.classList.toggle('is-focused', !!slug && isTarget);
+      setWeekOpenState(w, !collapse);
+      const fb = w.querySelector('.week-focus');
+      if (fb) fb.title = isTarget ? 'Show every week again' : 'Focus this week, collapsing the rest';
+    });
+
+    updateFoldBtn();
+    const bar = $('#focusBar');
+    if (bar) bar.hidden = !slug;
+    const nm = $('#focusBarName');
+    if (nm && slug) {
+      const c = courseOf();
+      const w = c && c.weeks.find(x => x.slug === slug);
+      nm.textContent = w ? w.title : slug;
+    }
+
+    if (!slug) {
+      if (!silent) { toast('Showing every week'); sfx('close'); }
+      return;
+    }
+    if (silent) return;
+    const c = courseOf();
+    const w = c && c.weeks.find(x => x.slug === slug);
+    toast('Focused on ' + (w ? w.title : 'one week') + ' · esc shows them all');
+    sfx('open');
+    const el = document.getElementById('wk-' + slug);
+    if (el) {
+      /* the other weeks are still folding; measure once they have */
+      const land = () => {
+        const top = el.getBoundingClientRect().top + window.scrollY - 196;
+        window.scrollTo({ top: Math.max(0, top), behavior: reduced() ? 'auto' : 'smooth' });
+      };
+      if (reduced()) land();
+      else setTimeout(land, 380);
+    }
+  }
+
+  function focusWeekFromSelection() {
+    if (state.focusWeek) { setFocusWeek(null); return; }
+    const active = document.activeElement;
+    const row = (active && active.classList && active.classList.contains('file-row'))
+      ? active
+      : ($('.file-row.is-sel') || visibleRows()[0]);
+    const week = row && row.closest('.week');
+    if (!week) { toast('No week under the cursor'); return; }
+    setFocusWeek(week.dataset.week);
+  }
+
+  function pctExplain(kind, slug) {
+    if (kind === 'week') {
+      const c = courseOf();
+      const w = c && c.weeks.find(x => x.slug === slug);
+      if (!w) return '';
+      const wp = weekProgress(w);
+      return '<div class="pop-k">Week progress</div>'
+        + '<div class="pop-big">' + wp.pct + '%</div>'
+        + '<p><b>' + wp.done + '</b> of <b>' + wp.total + '</b> files in ' + esc(w.title) + ' are marked done'
+        + (wp.links ? ', plus ' + wp.links + ' link' + (wp.links === 1 ? '' : 's') + ' that do not count towards it' : '')
+        + '. The bar beside the number is the same figure, so both fill as you tick files off.</p>';
+    }
+    if (kind === 'course') {
+      const c = courseOf();
+      if (!c) return '';
+      const p = courseProgress(c);
+      return '<div class="pop-k">Course progress</div>'
+        + '<div class="pop-big">' + p.pct + '%</div>'
+        + '<p><b>' + p.done + '</b> of <b>' + p.total + '</b> files in ' + esc(c.name) + ' are marked done. '
+        + 'It is done divided by files, across every week of the course'
+        + (p.links ? ', with ' + p.links + ' link' + (p.links === 1 ? '' : 's') + ' left out of the count' : '') + '.</p>';
+    }
+    const t = state.data.courses.reduce((a, c) => {
+      const p = courseProgress(c);
+      a.done += p.done;
+      a.total += p.total;
+      return a;
+    }, { done: 0, total: 0 });
+    const pct = t.total ? Math.round((t.done / t.total) * 100) : 0;
+    return '<div class="pop-k">The whole term</div>'
+      + '<div class="pop-big">' + pct + '%</div>'
+      + '<p><b>' + t.done + '</b> of <b>' + t.total + '</b> files across ' + state.data.courses.length
+      + ' courses are marked done. Links are not counted.</p>';
+  }
+
+  function closePop() {
+    const p = $('#pop');
+    if (!p || p.hidden) return;
+    p.classList.remove('in');
+    setTimeout(() => { if (!p.classList.contains('in')) p.hidden = true; }, 150);
+    $$('[data-pct]').forEach(el => el.setAttribute('aria-expanded', 'false'));
+  }
+
+  function showPop(anchor, html) {
+    const p = $('#pop');
+    const body = $('#popBody');
+    if (!p || !body || !html) return;
+    body.innerHTML = html;
+    p.hidden = false;
+    const r = anchor.getBoundingClientRect();
+    const w = p.offsetWidth;
+    const h = p.offsetHeight;
+    const left = Math.min(window.innerWidth - w - 12, Math.max(12, r.left - 6));
+    let top = r.bottom + 8;
+    if (top + h > window.innerHeight - 12) top = Math.max(70, r.top - h - 8);
+    p.style.left = left + 'px';
+    p.style.top = top + 'px';
+    requestAnimationFrame(() => p.classList.add('in'));
+    anchor.setAttribute('aria-expanded', 'true');
+    sfx('open');
+  }
+
+  function togglePop(anchor) {
+    const open = anchor.getAttribute('aria-expanded') === 'true';
+    if (open) { closePop(); return; }
+    showPop(anchor, pctExplain(anchor.dataset.pct, anchor.dataset.week));
+  }
+
+  function wireFpanel() {
+    const p = $('#fpanel');
+    if (!p) return;
+    p.addEventListener('click', (e) => {
+      const opt = e.target.closest && e.target.closest('[data-set]');
+      if (opt) {
+        const k = opt.dataset.set;
+        const v = opt.dataset.val;
+        if (k === 'ext') state.ext = v;
+        else if (k === 'doneFilter') state.doneFilter = v;
+        else if (k === 'sort') state.sort = v;
+        applyFilter();
+        refreshFilterUI();
+        sfx('move');
+        return;
+      }
+      const wk = e.target.closest && e.target.closest('[data-weeks]');
+      if (wk) {
+        const collapse = wk.dataset.weeks === 'collapse';
+        if (state.focusWeek) setFocusWeek(null, true);
+        $$('.week').forEach(w => {
+          animateWeek(w, collapse);
+          setWeekOpenState(w, !collapse);
+          if (collapse) state.collapsed.add(w.dataset.week); else state.collapsed.delete(w.dataset.week);
+        });
+        LS.set('cw.collapsed', [...state.collapsed]);
+        updateFoldBtn();
+        sfx('move');
+        return;
+      }
+      if (e.target.closest && e.target.closest('#fpanelClear')) { clearFilters(); return; }
+      if (e.target.closest && e.target.closest('#fpanelClose')) { closeFpanel(); return; }
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      if (p.hidden) return;
+      if (e.target.closest && (e.target.closest('#fpanel') || e.target.closest('#filterBtn'))) return;
+      closeFpanel();
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      const pop = $('#pop');
+      if (!pop || pop.hidden) return;
+      if (e.target.closest && (e.target.closest('#pop') || e.target.closest('[data-pct]'))) return;
+      closePop();
     });
   }
 
@@ -1730,9 +2225,12 @@
       }
       if (e.key === 'Escape') {
         if (!$('#focusMode').hidden) return exitFocus();
+        if (!$('#pop').hidden) return closePop();
+        if (!$('#fpanel').hidden) return closeFpanel();
         if (!$('#palette').hidden) return closePalette();
         if (!$('#help').hidden) return closeHelp();
-        if (!$('#dockPanel').hidden) { $('#dockPanel').hidden = true; return; }
+        if (state.focusWeek) return setFocusWeek(null);
+        if (!$('#dockPanel').hidden) { $('#dockPanel').hidden = true; $('#dockOpen').setAttribute('aria-expanded', 'false'); return; }
         if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
         return;
       }
@@ -1749,6 +2247,9 @@
         return;
       }
       if (state.route.name !== 'course') return;
+      if (e.key.toLowerCase() === 's') { e.preventDefault(); toggleFpanel(); return; }
+      if (e.key.toLowerCase() === 'c') { e.preventDefault(); clearFilters(); return; }
+      if (e.key.toLowerCase() === 'w') { e.preventDefault(); focusWeekFromSelection(); return; }
 
       if (e.key === 'j' || e.key === 'ArrowDown' || e.key === 'k' || e.key === 'ArrowUp') {
         const rows = visibleRows();
@@ -1775,7 +2276,14 @@
     $('#themeToggle').onclick = toggleTheme;
 
     $('#cmdBtn').onclick = openPalette;
-    $('#scrim').onclick = closePalette;
+    const helpBtn = $('#helpBtn');
+    if (helpBtn) helpBtn.onclick = openHelp;
+    const helpClose = $('#helpClose');
+    if (helpClose) helpClose.onclick = closeHelp;
+    $('#scrim').onclick = () => {
+      if (!$('#help').hidden) return closeHelp();
+      closePalette();
+    };
     const pi = $('#paletteInput');
     pi.addEventListener('input', () => { paletteSel = 0; renderPalette(pi.value); });
     pi.addEventListener('keydown', (e) => {
@@ -1849,7 +2357,22 @@
     });
     wireTimer();
     wireKeys();
+    wireFpanel();
     loadTimer();
+
+    const quoteBtn = $('#quote');
+    if (quoteBtn) quoteBtn.onclick = rotateQuote;
+
+    const buildBtn = $('#buildBtn');
+    if (buildBtn) buildBtn.onclick = async () => {
+      const txt = 'build ' + BUILD;
+      try {
+        await navigator.clipboard.writeText(txt);
+        toast('Copied "' + txt + '"');
+      } catch (err) {
+        toast(txt);
+      }
+    };
 
     try {
       const res = await fetch('data.json', { cache: 'no-cache' });
