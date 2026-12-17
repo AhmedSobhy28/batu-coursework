@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Coursework — BATU 2026/27</title>
+<meta name="description" content="Every lecture, sheet, tutorial and assignment for the term, in the order the course runs. Mark files done, keep your place, and study with a timer.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E5B47'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='19' fill='%23F6F3EC' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<script>
+(function () {
+  var root = document.documentElement;
+  var mode = 'auto';
+  try { mode = localStorage.getItem('cw.theme') || 'auto'; } catch (e) {}
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.themeMode = mode;
+  root.dataset.theme = mode === 'auto' ? (dark ? 'dark' : 'light') : mode;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#view">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="#/" aria-label="Coursework — all courses">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span class="brand-text">
+        <span class="brand-name">Coursework</span>
+        <span class="brand-sub">BATU · 2026/27</span>
+      </span>
+    </a>
+
+    <div class="quote" id="quote" title="A line to start with">
+      <span class="quote-rule" aria-hidden="true"></span>
+      <span class="quote-text" id="quoteText">Small steps, repeated.</span>
+      <span class="quote-rule" aria-hidden="true"></span>
+    </div>
+
+    <div class="mast-actions">
+      <button class="cmd-btn" id="cmdBtn" type="button" aria-label="Open command palette">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span>Jump to</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" data-mode="auto" aria-pressed="false">Auto</button>
+        <button type="button" data-mode="light" aria-pressed="false">Light</button>
+        <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>Files pulled from <a href="https://batechu.com/lms" target="_blank" rel="noopener">BATU LMS</a> · <span id="synced">syncing</span></span>
+    <span class="foot-keys">
+      <button type="button" id="helpBtn"><kbd>?</kbd> Shortcuts</button>
+    </span>
+  </div>
+</footer>
+
+<!-- Command palette -->
+<div class="scrim" id="scrim" hidden></div>
+<div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Jump to a course, week or file" hidden>
+  <div class="palette-input">
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.4 10.4 14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <input id="paletteInput" type="text" placeholder="Search courses, weeks and files…" autocomplete="off" spellcheck="false" aria-label="Search">
+    <kbd class="palette-esc">esc</kbd>
+  </div>
+  <div class="palette-results" id="paletteResults" role="listbox" aria-label="Results"></div>
+  <div class="palette-foot">
+    <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+    <span><kbd>↵</kbd> open</span>
+    <span><kbd>⌘K</kbd> close</span>
+  </div>
+</div>
+
+<!-- Focus timer -->
+<aside class="dock" id="dock" aria-label="Study timer">
+  <button class="dock-pill" id="dockPill" type="button" aria-expanded="false">
+    <span class="dock-ring" id="dockRing" aria-hidden="true"></span>
+    <span class="dock-time" id="dockTime">25:00</span>
+    <span class="dock-label" id="dockLabel">Focus</span>
+  </button>
+  <div class="dock-panel" id="dockPanel" hidden>
+    <div class="dock-head">
+      <span class="dock-title" id="dockTitle">Focus session</span>
+      <button class="dock-close" id="dockClose" type="button" aria-label="Close timer">×</button>
+    </div>
+    <div class="dock-big" id="dockBig">25:00</div>
+    <div class="dock-phase" id="dockPhase">Ready</div>
+    <p class="dock-file" id="dockFile">Not tied to a file</p>
+    <div class="dock-actions">
+      <button type="button" class="btn btn-primary" id="dockStart">Start</button>
+      <button type="button" class="btn" id="dockReset">Reset</button>
+      <button type="button" class="btn" id="dockBind">Tie to file</button>
+    </div>
+    <div class="dock-presets" role="group" aria-label="Session length">
+      <button type="button" data-min="25">25</button>
+      <button type="button" data-min="45">45</button>
+      <button type="button" data-min="15">15</button>
+      <span>min</span>
+    </div>
+    <p class="dock-count" id="dockCount">0 sessions today</p>
+  </div>
+</aside>
+
+<!-- Shortcuts -->
+<div class="sheet" id="help" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" hidden>
+  <div class="sheet-head">
+    <h2>Keyboard</h2>
+    <button type="button" class="dock-close" id="helpClose" aria-label="Close">×</button>
+  </div>
+  <dl class="keys">
+    <div><dt><kbd>⌘K</kbd> / <kbd>Ctrl K</kbd></dt><dd>Jump to any course, week or file</dd></div>
+    <div><dt><kbd>/</kbd></dt><dd>Search the course you are in</dd></div>
+    <div><dt><kbd>j</kbd> <kbd>k</kbd> or <kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Move between files</dd></div>
+    <div><dt><kbd>Space</kbd></dt><dd>Mark the file done or not done</dd></div>
+    <div><dt><kbd>o</kbd></dt><dd>Open the file</dd></div>
+    <div><dt><kbd>f</kbd></dt><dd>Study the selected file with the timer</dd></div>
+    <div><dt><kbd>t</kbd></dt><dd>Cycle theme: auto, light, dark</dd></div>
+    <div><dt><kbd>Esc</kbd></dt><dd>Close whatever is open</dd></div>
+  </dl>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
