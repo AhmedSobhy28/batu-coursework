@@ -5,6 +5,11 @@
 
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const BUILD = (() => {
+    const src = (document.currentScript && document.currentScript.src) || '';
+    const m = src.match(/[?&]v=([^&]+)/);
+    return m ? m[1] : 'dev';
+  })();
   const LS = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
@@ -87,12 +92,26 @@
      Theme
      ------------------------------------------------------------ */
   const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function resolvedTheme() {
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  }
   function applyTheme(mode) {
     const dark = media.matches;
     document.documentElement.dataset.themeMode = mode;
     document.documentElement.dataset.theme = mode === 'auto' ? (dark ? 'dark' : 'light') : mode;
-    $$('.theme-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+    const btn = $('#themeToggle');
+    if (btn) {
+      const next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+      const label = `Switch to ${next} theme`;
+      btn.setAttribute('aria-label', label);
+      btn.title = label;
+    }
     try { localStorage.setItem('cw.theme', mode); } catch {}
+  }
+  function toggleTheme() {
+    const next = resolvedTheme() === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
   }
   function currentMode() { return document.documentElement.dataset.themeMode || 'auto'; }
   media.addEventListener('change', () => { if (currentMode() === 'auto') applyTheme('auto'); });
@@ -133,6 +152,15 @@
     }, 2200);
   }
 
+  function bump(sel) {
+    const el = $(sel);
+    if (!el || reduced()) return;
+    el.classList.remove('bump');
+    void el.offsetWidth;
+    el.classList.add('bump');
+    setTimeout(() => el.classList.remove('bump'), 620);
+  }
+
   /* ------------------------------------------------------------
      Routing
      ------------------------------------------------------------ */
@@ -154,21 +182,26 @@
     state.sel = -1;
     state.filter = 'all';
     state.query = '';
-    const view = $('#view');
-    view.innerHTML = state.route.name === 'home'
-      ? homeHTML()
-      : courseHTML(state.route.course);
-    wireView();
-    if (state.route.name === 'course' && state.route.week) {
-      const el = document.getElementById('wk-' + state.route.week);
-      if (el) setTimeout(() => {
-        el.scrollIntoView({ block: 'start', behavior: 'smooth' });
-        el.classList.add('is-current');
-        setTimeout(() => el.classList.remove('is-current'), 1600);
-      }, 60);
-    } else {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    }
+    const anchor = state.route.name === 'course' && state.route.week ? state.route.week : null;
+    const paint = () => {
+      const view = $('#view');
+      view.innerHTML = state.route.name === 'home'
+        ? homeHTML()
+        : courseHTML(state.route.course);
+      wireView();
+      if (anchor) {
+        const el = document.getElementById('wk-' + anchor);
+        if (el) setTimeout(() => {
+          el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          el.classList.add('is-current');
+          setTimeout(() => el.classList.remove('is-current'), 1600);
+        }, 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+    if (!anchor && document.startViewTransition && !reduced()) document.startViewTransition(paint);
+    else paint();
   }
 
   /* ------------------------------------------------------------
@@ -191,7 +224,7 @@
         return `<i style="--h:${wp.pct}" title="${esc(w.title)}"></i>`;
       }).join('');
       return `
-      <a class="course-row" href="#/c/${c.slug}">
+      <a class="course-row" href="#/c/${c.slug}" style="--i:${Math.min(i, 14)}">
         <span class="course-idx">${pad2(i + 1)}</span>
         <div class="course-main">
           <div class="course-name" dir="auto">${esc(c.name)}</div>
@@ -283,7 +316,7 @@
       const wp = weekProgress(w);
       const collapsed = state.collapsed.has(w.slug);
       const sub = w.topic ? esc(w.topic) : kindSummary(w);
-      const files = w.files.map(f => fileRowHTML(f)).join('');
+      const files = w.files.map((f, fi) => fileRowHTML(f, fi)).join('');
       return `
       <section class="week${collapsed ? ' is-collapsed' : ''}" id="wk-${w.slug}" data-week="${w.slug}">
         <div class="week-head" role="button" tabindex="0" aria-expanded="${!collapsed}" aria-controls="wkf-${w.slug}">
@@ -301,7 +334,7 @@
             </span>
           </div>
         </div>
-        <div class="files" id="wkf-${w.slug}">${files}</div>
+        <div class="files-wrap" id="wkf-${w.slug}"><div class="files">${files}</div></div>
       </section>`;
     }).join('');
 
@@ -360,11 +393,12 @@
     </div>`;
   }
 
-  function fileRowHTML(f) {
+  function fileRowHTML(f, i = 0) {
     const done = state.done.has(f.id);
     const link = f.kind === 'link';
     return `
     <div class="file-row${done ? ' is-done' : ''}${link ? ' is-link' : ''}" data-id="${f.id}" tabindex="0" role="listitem"
+         style="--i:${Math.min(i, 16)}"
          data-search="${esc((f.title + ' ' + kindLabel(f.kind)).toLowerCase())}">
       ${link ? `<span class="check check-link" aria-hidden="true">
         <svg width="9" height="9" viewBox="0 0 10 10"><path d="M4 6l2-2M3.4 7.2 2.2 8.4a1.7 1.7 0 1 1-2.4-2.4L1 4.8M6.6 2.8 7.8 1.6a1.7 1.7 0 1 1 2.4 2.4L9 5.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
@@ -385,12 +419,6 @@
      Interaction
      ------------------------------------------------------------ */
   function wireView() {
-    // theme switch
-    $$('.theme-switch button').forEach(b => {
-      b.setAttribute('aria-pressed', String(b.dataset.mode === currentMode()));
-      b.onclick = () => { applyTheme(b.dataset.mode); toast(`Theme: ${b.dataset.mode}`); };
-    });
-
     const banner = $('#bannerClose');
     if (banner) banner.onclick = () => {
       const el = $('#newBanner');
@@ -403,6 +431,24 @@
     if (state.route.name === 'course') wireCourse();
   }
 
+  function animateWeek(week, collapse) {
+    const wrap = week.querySelector('.files-wrap');
+    if (!wrap) { week.classList.toggle('is-collapsed', collapse); return; }
+    if (reduced()) { wrap.style.height = ''; week.classList.toggle('is-collapsed', collapse); return; }
+    const start = wrap.getBoundingClientRect().height;
+    let end = 0;
+    if (!collapse) {
+      wrap.style.height = 'auto';
+      end = wrap.getBoundingClientRect().height;
+    }
+    wrap.style.height = start + 'px';
+    void wrap.offsetHeight;
+    week.classList.toggle('is-collapsed', collapse);
+    wrap.style.height = end + 'px';
+    clearTimeout(wrap._t);
+    wrap._t = setTimeout(() => { wrap.style.height = ''; }, 360);
+  }
+
   function wireCourse() {
     const course = state.route.course;
 
@@ -410,9 +456,10 @@
       const toggle = () => {
         const week = h.closest('.week');
         const slug = week.dataset.week;
-        const collapsed = week.classList.toggle('is-collapsed');
-        h.setAttribute('aria-expanded', String(!collapsed));
-        if (collapsed) state.collapsed.add(slug); else state.collapsed.delete(slug);
+        const collapse = !week.classList.contains('is-collapsed');
+        animateWeek(week, collapse);
+        h.setAttribute('aria-expanded', String(!collapse));
+        if (collapse) state.collapsed.add(slug); else state.collapsed.delete(slug);
         LS.set('cw.collapsed', [...state.collapsed]);
       };
       h.onclick = (e) => { if (!e.target.closest('a')) toggle(); };
@@ -450,7 +497,7 @@
       const weeks = $$('.week');
       const anyOpen = weeks.some(w => !w.classList.contains('is-collapsed'));
       weeks.forEach(w => {
-        w.classList.toggle('is-collapsed', anyOpen);
+        animateWeek(w, anyOpen);
         w.querySelector('.week-head').setAttribute('aria-expanded', String(!anyOpen));
         if (anyOpen) state.collapsed.add(w.dataset.week); else state.collapsed.delete(w.dataset.week);
       });
@@ -514,7 +561,7 @@
     btn.setAttribute('aria-pressed', String(nowDone));
     btn.setAttribute('aria-label', `Mark ${f.title} ${nowDone ? 'not done' : 'done'}`);
     updateProgress();
-    if (state.timer.fileId === f.id && nowDone) { /* keep the timer running */ }
+    if (timer.fileId === f.id && nowDone) { /* keep the timer running */ }
   }
 
   function openFile(f, row) {
@@ -642,7 +689,7 @@
         : it.type === 'week' ? `<svg width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="2" width="9" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 4.5h9" stroke="currentColor" stroke-width="1.2"/></svg>`
           : it.type === 'course' ? `<svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 3h8M2 6h8M2 9h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`
             : `<svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 6h6M6 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>`;
-      html += `<div class="pitem${i === paletteSel ? ' sel' : ''}" data-i="${i}" role="option" aria-selected="${i === paletteSel}">
+      html += `<div class="pitem${i === paletteSel ? ' sel' : ''}" data-i="${i}" style="--i:${Math.min(i, 18)}" role="option" aria-selected="${i === paletteSel}">
         <span class="pi">${icon}</span>
         <span class="pt" dir="auto">${esc(it.label)}</span>
         <span class="pm">${esc(it.meta || '')}</span>
@@ -760,6 +807,8 @@
     $('#dockPhaseTop').textContent = phaseWord;
     $('#dockPhase').textContent = state;
     $('#dockStart').textContent = timer.running ? 'Pause' : (timer.remaining === 0 ? 'Again' : 'Start');
+    const dt = $('#dockToggle');
+    if (dt) dt.setAttribute('aria-label', timer.running ? 'Pause the timer' : 'Start the timer');
     $('#dockLabel').textContent = timer.running ? (timer.phase === 'focus' ? 'Focusing' : 'Break') : 'Focus';
     $('#dockFile').textContent = timer.fileLabel || 'Not tied to a file';
     $('#focusFile').textContent = timer.fileLabel || 'Not tied to a file';
@@ -802,12 +851,14 @@
       timer.remaining = Math.max(0, (timer.endAt - Date.now()) / 1000);
       timer.running = false; timer.endAt = null;
       saveTimer(); paintTimer();
+      bump('#dockBig'); bump('#focusTime');
       return;
     }
     if (timer.remaining <= 0) timer.remaining = timer.duration;
     timer.endAt = Date.now() + timer.remaining * 1000;
     timer.running = true;
     saveTimer(); paintTimer();
+    bump('#dockBig'); bump('#focusTime');
   }
 
   function resetTimer() {
@@ -818,15 +869,18 @@
 
   function setDuration(seconds, opts = {}) {
     const value = Math.max(10, Math.min(23 * 3600 + 3599, Math.round(seconds)));
+    const restart = (secs) => {
+      timer.remaining = secs;
+      if (timer.running) timer.endAt = Date.now() + secs * 1000;
+    };
     if (opts.breakLength) {
       timer.breakDuration = value;
-      if (timer.phase === 'break' && !timer.running) timer.remaining = value;
+      if (timer.phase === 'break') restart(value);
     } else {
       timer.duration = value;
-      if (!timer.running && timer.phase === 'focus') timer.remaining = value;
-      if (timer.remaining === 0) timer.remaining = value;
+      if (timer.phase === 'focus' || timer.remaining === 0) restart(value);
     }
-    saveTimer(); paintTimer();
+    saveTimer(); paintTimer(); bump('#dockBig'); bump('#focusTime');
   }
 
   function applyCustomInputs() {
@@ -858,6 +912,7 @@
       timer.remaining = timer.duration;
     }
     saveTimer(); paintTimer();
+    bump('#dockBig'); bump('#focusTime');
   }
 
   /* --- sound: short, low, never startling ------------------- */
@@ -918,14 +973,18 @@
   }
 
   function wireTimer() {
-    $('#dockPill').onclick = () => {
+    $('#dockToggle').onclick = startTimer;
+    $('#dockOpen').onclick = () => {
       const panel = $('#dockPanel');
       const open = panel.hidden;
       panel.hidden = !open;
-      $('#dockPill').setAttribute('aria-expanded', String(open));
+      $('#dockOpen').setAttribute('aria-expanded', String(open));
       if (open) paintTimer();
     };
-    $('#dockClose').onclick = () => { $('#dockPanel').hidden = true; $('#dockPill').setAttribute('aria-expanded', 'false'); };
+    $('#dockClose').onclick = () => {
+      $('#dockPanel').hidden = true;
+      $('#dockOpen').setAttribute('aria-expanded', 'false');
+    };
     $('#dockStart').onclick = startTimer;
     $('#dockReset').onclick = resetTimer;
     $('#dockBind').onclick = bindTimerToSelection;
@@ -1015,9 +1074,7 @@
       }
       if (e.key === '?') { e.preventDefault(); openHelp(); return; }
       if (e.key.toLowerCase() === 't') {
-        const order = ['auto', 'light', 'dark'];
-        const next = order[(order.indexOf(currentMode()) + 1) % 3];
-        applyTheme(next); toast(`Theme: ${next}`);
+        toggleTheme();
         return;
       }
       if (state.route.name !== 'course') return;
@@ -1041,8 +1098,10 @@
       const f = state.fileIndex.get(row.dataset.id);
       if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); toggleDone(f, row); }
       if (e.key === 'o') { e.preventDefault(); openFile(f, row); }
-      if (e.key === 'f') { e.preventDefault(); selectRow(row); bindTimerToSelection(); $('#dockPanel').hidden = false; }
+      if (e.key === 'f') { e.preventDefault(); selectRow(row); bindTimerToSelection(); $('#dockPanel').hidden = false; $('#dockOpen').setAttribute('aria-expanded', 'true'); }
     });
+
+    $('#themeToggle').onclick = toggleTheme;
 
     $('#cmdBtn').onclick = openPalette;
     $('#scrim').onclick = closePalette;
@@ -1104,6 +1163,8 @@
      ------------------------------------------------------------ */
   async function boot() {
     applyTheme(currentMode());
+    const tag = $('#buildTag');
+    if (tag) tag.textContent = BUILD;
     startQuotes();
     wireTimer();
     wireKeys();
