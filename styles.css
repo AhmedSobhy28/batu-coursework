@@ -1664,3 +1664,28 @@ html[data-theme="dark"] .route-base{stroke:color-mix(in srgb,var(--ink) 36%,tran
   .file-lead{display:none}
   .file-row{gap:6px;padding:5px 7px}
 }
+
+/* ============================================================
+   Round 8: one column, at every width. The bar, the crumbs and the
+   progress row live in the same column as the road - no element
+   reaches the viewport edge, and the rounded ends stay visible.
+   ============================================================ */
+.crumbs,.course-head,.toolbar,.newbanner,.focusbar{
+  max-width:var(--col);
+  margin-left:auto;margin-right:auto;
+}
+.toolbar{
+  flex-wrap:wrap;
+  gap:10px 12px;
+  padding:11px 0 12px;
+  border-bottom:1px solid var(--line);
+}
+.toolbar .search{flex:1 1 160px;max-width:none}
+.toolbar .chips{flex:1 1 100%;order:3;min-width:0}
+.toolbar .toolbar-right{margin-left:auto;flex:0 0 auto}
+/* the strip travels with the road instead of pinning under a taller bar */
+.focusbar{position:static;top:auto}
+@media (max-width:600px){
+  .toolbar .search{flex:1 1 100%}
+  .toolbar .toolbar-right{margin-left:0;flex:1 1 100%;justify-content:flex-end}
+}
