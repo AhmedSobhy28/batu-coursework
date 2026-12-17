@@ -678,69 +678,122 @@
   }
 
   /* ------------------------------------------------------------
-     Timer
+     Focus timer
      ------------------------------------------------------------ */
+  const SOUNDS = ['none', 'chime', 'bell', 'tick'];
+
   const timer = {
     duration: 25 * 60,
+    breakDuration: 5 * 60,
     remaining: 25 * 60,
     endAt: null,
     running: false,
     phase: 'focus',
     fileId: null,
     fileLabel: '',
+    sound: LS.get('cw.sound', 'chime'),
+    volume: LS.get('cw.volume', 0.25),
     sessions: LS.get('cw.sessions', { date: '', n: 0 })
   };
+
+  const pad2n = (n) => String(Math.max(0, Math.floor(n))).padStart(2, '0');
+  function timeHTML(total) {
+    const text = hms(total);
+    return text.split('').map(ch => ch === ':'
+      ? '<span class="tm-c">:</span>'
+      : `<span class="tm-d">${ch}</span>`).join('');
+  }
+  function hms(total) {
+    const s = Math.max(0, Math.round(total));
+    return `${pad2n(Math.floor(s / 3600))}:${pad2n(Math.floor((s % 3600) / 60))}:${pad2n(s % 60)}`;
+  }
+  function hmsShort(total) {
+    const s = Math.max(0, Math.round(total));
+    const h = Math.floor(s / 3600);
+    const body = `${pad2n(Math.floor((s % 3600) / 60))}:${pad2n(s % 60)}`;
+    return h ? `${h}:${body}` : body;
+  }
 
   function loadTimer() {
     const saved = LS.get('cw.timer', null);
     if (saved) {
       timer.duration = saved.duration || 1500;
+      timer.breakDuration = saved.breakDuration || 300;
       timer.phase = saved.phase || 'focus';
       timer.fileId = saved.fileId || null;
       timer.fileLabel = saved.fileLabel || '';
       if (saved.endAt) {
         const left = Math.round((saved.endAt - Date.now()) / 1000);
         if (left > 0) { timer.endAt = saved.endAt; timer.running = true; timer.remaining = left; }
-        else { timer.endAt = null; timer.running = false; timer.remaining = 0; setTimeout(completePhase, 400); }
+        else { timer.endAt = null; timer.running = false; timer.remaining = 0; setTimeout(completePhase, 500); }
       } else {
         timer.remaining = saved.remaining != null ? saved.remaining : timer.duration;
       }
     }
     paintTimer();
   }
+
   function saveTimer() {
     LS.set('cw.timer', {
-      duration: timer.duration, phase: timer.phase, fileId: timer.fileId,
-      fileLabel: timer.fileLabel, endAt: timer.endAt, remaining: timer.remaining
+      duration: timer.duration, breakDuration: timer.breakDuration, phase: timer.phase,
+      fileId: timer.fileId, fileLabel: timer.fileLabel, endAt: timer.endAt, remaining: timer.remaining
     });
   }
 
-  function fmt(s) {
-    s = Math.max(0, Math.round(s));
-    return `${pad2(Math.floor(s / 60))}:${pad2(s % 60)}`;
+  function leftSeconds() {
+    return timer.running ? Math.max(0, (timer.endAt - Date.now()) / 1000) : timer.remaining;
   }
 
   function paintTimer() {
-    const left = timer.running ? Math.max(0, (timer.endAt - Date.now()) / 1000) : timer.remaining;
-    const label = fmt(left);
+    const left = leftSeconds();
+    const big = hms(left);
     const dock = $('#dock');
-    $('#dockTime').textContent = label;
-    $('#dockBig').textContent = label;
-    $('#dockStart').textContent = timer.running ? 'Pause' : (timer.remaining === 0 ? 'Start again' : 'Start');
-    $('#dockPhase').textContent = timer.running
-      ? (timer.phase === 'focus' ? 'Focusing' : 'On a break')
-      : (timer.remaining === 0 ? 'Session complete' : (timer.phase === 'focus' ? 'Ready' : 'Break'));
+
+    $('#dockTime').textContent = hmsShort(left);
+    $('#dockBig').innerHTML = timeHTML(left);
+    $('#focusTime').innerHTML = timeHTML(left);
+
+    const phaseWord = timer.phase === 'focus' ? 'Focus' : 'Break';
+    const state = timer.running ? (timer.phase === 'focus' ? 'Focusing' : 'On a break')
+      : (timer.remaining === 0 ? 'Session complete' : 'Ready');
+
+    $('#dockPhaseTop').textContent = phaseWord;
+    $('#dockPhase').textContent = state;
+    $('#dockStart').textContent = timer.running ? 'Pause' : (timer.remaining === 0 ? 'Again' : 'Start');
     $('#dockLabel').textContent = timer.running ? (timer.phase === 'focus' ? 'Focusing' : 'Break') : 'Focus';
     $('#dockFile').textContent = timer.fileLabel || 'Not tied to a file';
+    $('#focusFile').textContent = timer.fileLabel || 'Not tied to a file';
+    $('#focusPhase').textContent = timer.running
+      ? (timer.phase === 'focus' ? 'Focusing' : 'On a break')
+      : (timer.remaining === 0 ? 'Session complete' : `${phaseWord} ready`);
+    $('#focusToggle').textContent = timer.running ? 'Pause' : 'Start';
     dock.classList.toggle('is-running', timer.running && timer.phase === 'focus');
+
     const q = timer.duration ? 1 - Math.max(0, Math.min(1, left / timer.duration)) : 0;
     $('#dockRing').style.setProperty('--q', q.toFixed(3));
-    $$('.dock-presets button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.min * 60 === timer.duration)));
+
+    const sessionMin = Math.round(timer.duration / 60);
+    $$('#sessionPresets button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.min === sessionMin && timer.duration % 60 === 0)));
+    $$('#breakPresets button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.min * 60 === timer.breakDuration)));
+
+    const active = document.activeElement;
+    if (!active || !active.closest || !active.closest('.timer-custom')) {
+      const d = timer.duration;
+      $('#inH').value = d >= 3600 ? Math.floor(d / 3600) : '';
+      $('#inM').value = Math.floor((d % 3600) / 60) || '';
+      $('#inS').value = d % 60 || '';
+    }
+
+    $$('#sounds button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sound === timer.sound)));
+    const vol = $('#volume');
+    if (vol && document.activeElement !== vol) vol.value = String(Math.round(timer.volume * 100));
+
     const today = new Date().toISOString().slice(0, 10);
     const n = timer.sessions.date === today ? timer.sessions.n : 0;
     $('#dockCount').textContent = `${n} session${n === 1 ? '' : 's'} today`;
+
     document.title = timer.running
-      ? `${label} · ${timer.phase === 'focus' ? 'Focus' : 'Break'} — Coursework`
+      ? `${hmsShort(left)} · ${timer.phase === 'focus' ? 'Focus' : 'Break'} — Coursework`
       : 'Coursework — BATU 2026/27';
   }
 
@@ -755,13 +808,35 @@
     timer.endAt = Date.now() + timer.remaining * 1000;
     timer.running = true;
     saveTimer(); paintTimer();
-    toast(timer.phase === 'focus' ? 'Focus started — put the phone away.' : 'Break started.');
   }
 
   function resetTimer() {
     timer.running = false; timer.endAt = null;
-    timer.remaining = timer.duration;
+    timer.remaining = timer.phase === 'focus' ? timer.duration : timer.breakDuration;
     saveTimer(); paintTimer();
+  }
+
+  function setDuration(seconds, opts = {}) {
+    const value = Math.max(10, Math.min(23 * 3600 + 3599, Math.round(seconds)));
+    if (opts.breakLength) {
+      timer.breakDuration = value;
+      if (timer.phase === 'break' && !timer.running) timer.remaining = value;
+    } else {
+      timer.duration = value;
+      if (!timer.running && timer.phase === 'focus') timer.remaining = value;
+      if (timer.remaining === 0) timer.remaining = value;
+    }
+    saveTimer(); paintTimer();
+  }
+
+  function applyCustomInputs() {
+    const h = Math.min(23, Math.max(0, parseInt($('#inH').value || '0', 10) || 0));
+    const m = Math.min(59, Math.max(0, parseInt($('#inM').value || '0', 10) || 0));
+    const s = Math.min(59, Math.max(0, parseInt($('#inS').value || '0', 10) || 0));
+    const total = h * 3600 + m * 60 + s;
+    if (total < 10) return toast('Give it at least ten seconds.');
+    setDuration(total);
+    toast(`Session set to ${hms(total)}`);
   }
 
   function completePhase() {
@@ -772,36 +847,74 @@
         ? { date: today, n: timer.sessions.n + 1 }
         : { date: today, n: 1 };
       LS.set('cw.sessions', timer.sessions);
-      chime();
-      toast('Focus done. Take five.');
+      playSound(timer.sound);
+      toast('Focus done. Take the break.');
       timer.phase = 'break';
-      timer.duration = (timer.sessions.n % 4 === 0) ? 15 * 60 : 5 * 60;
-      timer.remaining = timer.duration;
+      timer.remaining = timer.breakDuration;
     } else {
-      chime();
+      playSound(timer.sound);
       toast('Break over. Back to it.');
       timer.phase = 'focus';
-      timer.duration = 25 * 60;
       timer.remaining = timer.duration;
     }
     saveTimer(); paintTimer();
   }
 
+  /* --- sound: short, low, never startling ------------------- */
   let audioCtx = null;
-  function chime() {
+  function audio() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function tone(ctx, { freq, type = 'sine', at = 0, dur = 1.2, gain = 0.2, glideTo = null }) {
+    const t0 = ctx.currentTime + at;
+    const osc = ctx.createOscillator();
+    const amp = ctx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    if (glideTo) osc.frequency.exponentialRampToValueAtTime(glideTo, t0 + dur * 0.6);
+    amp.gain.setValueAtTime(0.0001, t0);
+    amp.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), t0 + 0.035);
+    amp.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(amp); amp.connect(ctx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.05);
+  }
+  function playSound(name) {
+    if (!name || name === 'none') return;
+    const v = Math.max(0, Math.min(1, timer.volume));
+    if (v <= 0.001) return;
     try {
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const t = audioCtx.currentTime;
-      [523.25, 659.25].forEach((f, i) => {
-        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'sine'; o.frequency.value = f;
-        g.gain.setValueAtTime(0, t + i * 0.16);
-        g.gain.linearRampToValueAtTime(0.08, t + i * 0.16 + 0.03);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.16 + 0.9);
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(t + i * 0.16); o.stop(t + i * 0.16 + 1);
-      });
+      const ctx = audio();
+      if (name === 'chime') {
+        tone(ctx, { freq: 523.25, dur: 1.5, gain: 0.16 * v });
+        tone(ctx, { freq: 659.25, at: 0.18, dur: 1.6, gain: 0.13 * v });
+      } else if (name === 'bell') {
+        tone(ctx, { freq: 440, type: 'triangle', dur: 2.6, gain: 0.14 * v });
+        tone(ctx, { freq: 880, type: 'sine', at: 0.01, dur: 1.9, gain: 0.06 * v });
+        tone(ctx, { freq: 1320, type: 'sine', at: 0.02, dur: 1.2, gain: 0.03 * v });
+      } else if (name === 'tick') {
+        tone(ctx, { freq: 720, glideTo: 380, type: 'sine', dur: 0.12, gain: 0.22 * v });
+      }
     } catch {}
+  }
+
+  /* --- full screen ------------------------------------------ */
+  function enterFocus() {
+    const el = $('#focusMode');
+    el.hidden = false;
+    requestAnimationFrame(() => el.classList.add('in'));
+    document.body.style.overflow = 'hidden';
+    LS.set('cw.full', 1);
+    $('#dockPanel').hidden = true;
+    paintTimer();
+  }
+  function exitFocus() {
+    const el = $('#focusMode');
+    el.classList.remove('in');
+    document.body.style.overflow = '';
+    LS.set('cw.full', 0);
+    setTimeout(() => { el.hidden = true; }, 340);
   }
 
   function wireTimer() {
@@ -810,29 +923,63 @@
       const open = panel.hidden;
       panel.hidden = !open;
       $('#dockPill').setAttribute('aria-expanded', String(open));
+      if (open) paintTimer();
     };
     $('#dockClose').onclick = () => { $('#dockPanel').hidden = true; $('#dockPill').setAttribute('aria-expanded', 'false'); };
     $('#dockStart').onclick = startTimer;
     $('#dockReset').onclick = resetTimer;
     $('#dockBind').onclick = bindTimerToSelection;
-    $$('.dock-presets button').forEach(b => b.onclick = () => {
-      if (timer.running) return toast('Pause first to change the length.');
-      timer.duration = +b.dataset.min * 60;
-      timer.remaining = timer.duration;
-      saveTimer(); paintTimer();
+    $('#dockFull').onclick = enterFocus;
+    $('#focusToggle').onclick = startTimer;
+    $('#focusReset').onclick = resetTimer;
+    $('#focusExit').onclick = exitFocus;
+
+    $$('#sessionPresets button').forEach(b => b.onclick = () => {
+      setDuration(+b.dataset.min * 60);
+      toast(`Session ${b.dataset.min} min`);
     });
+    $$('#breakPresets button').forEach(b => b.onclick = () => {
+      setDuration(+b.dataset.min * 60, { breakLength: true });
+      toast(`Break ${b.dataset.min} min`);
+    });
+    ['#inH', '#inM', '#inS'].forEach(sel => {
+      const el = $(sel);
+      el.addEventListener('change', applyCustomInputs);
+      el.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); applyCustomInputs(); } });
+      el.addEventListener('blur', applyCustomInputs);
+    });
+
+    $$('#sounds button').forEach(b => b.onclick = () => {
+      timer.sound = b.dataset.sound;
+      LS.set('cw.sound', timer.sound);
+      paintTimer();
+      if (timer.sound !== 'none') playSound(timer.sound);
+    });
+    $('#previewSound').onclick = () => {
+      if (timer.sound === 'none') return toast('Sound is off.');
+      playSound(timer.sound);
+    };
+    const vol = $('#volume');
+    vol.oninput = () => {
+      timer.volume = Math.max(0, Math.min(1, +vol.value / 100));
+      LS.set('cw.volume', timer.volume);
+    };
+    vol.onchange = () => { if (timer.sound !== 'none') playSound(timer.sound); };
+
     setInterval(() => {
       if (!timer.running) return;
-      const left = (timer.endAt - Date.now()) / 1000;
-      if (left <= 0) { completePhase(); return; }
+      if ((timer.endAt - Date.now()) / 1000 <= 0) { completePhase(); return; }
       paintTimer();
     }, 500);
+
+    if (LS.get('cw.full', 0)) enterFocus();
   }
 
   function bindTimerToSelection() {
     const row = $('.file-row.is-sel') || visibleRows()[0];
     if (!row) return toast('Open a course first, then pick a file.');
     const f = state.fileIndex.get(row.dataset.id);
+    if (f.kind === 'link') return toast('That is a link, not a file to study.');
     timer.fileId = f.id;
     timer.fileLabel = `${f.title} · ${f.courseCode} ${f.weekTitle}`;
     saveTimer(); paintTimer();
@@ -852,6 +999,7 @@
         return;
       }
       if (e.key === 'Escape') {
+        if (!$('#focusMode').hidden) return exitFocus();
         if (!$('#palette').hidden) return closePalette();
         if (!$('#help').hidden) return closeHelp();
         if (!$('#dockPanel').hidden) { $('#dockPanel').hidden = true; return; }
