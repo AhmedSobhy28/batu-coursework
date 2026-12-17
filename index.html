@@ -24,9 +24,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261217t1655">
+<link rel="stylesheet" href="styles.css?v=20261217t1730">
 </head>
 <body>
+
+<canvas class="aura" id="aura" aria-hidden="true"></canvas>
+<div class="spine" id="spine" aria-hidden="true"><i id="spineFill"></i><b id="spineDot"></b></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
 <a class="skip" href="#view">Skip to content</a>
 
@@ -63,7 +67,7 @@
 
 <footer class="foot">
   <div class="foot-inner">
-    <span>Files pulled from <a href="https://batechu.com/lms" target="_blank" rel="noopener">BATU LMS</a> · <span id="synced">syncing</span> · <span class="foot-build" title="Build this page is running">build <b id="buildTag">20261217t1655</b></span></span>
+    <span>Files pulled from <a href="https://batechu.com/lms" target="_blank" rel="noopener">BATU LMS</a> · <span id="synced">syncing</span> · <span class="foot-build" title="Build this page is running">build <b id="buildTag">20261217t1730</b></span></span>
     <span class="foot-keys">
       <button type="button" id="helpBtn"><kbd>?</kbd> Shortcuts</button>
     </span>
@@ -79,6 +83,7 @@
     <kbd class="palette-esc">esc</kbd>
   </div>
   <div class="palette-results" id="paletteResults" role="listbox" aria-label="Results"></div>
+  <div class="palette-preview" id="palettePreview"></div>
   <div class="palette-foot">
     <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
     <span><kbd>↵</kbd> open</span>
@@ -101,7 +106,10 @@
 
   <div class="dock-panel" id="dockPanel" hidden>
     <div class="dock-head">
-      <span class="dock-title" id="dockPhaseTop">Focus</span>
+      <div class="modes" id="modes" role="tablist" aria-label="Timer mode">
+        <button type="button" role="tab" data-mode="session" aria-selected="true">Session</button>
+        <button type="button" role="tab" data-mode="stopwatch" aria-selected="false">Stopwatch</button>
+      </div>
       <div class="dock-head-actions">
         <button class="dock-ico" id="dockFull" type="button" aria-label="Fill the screen" title="Fill the screen">
           <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true"><path d="M5 1H1v4M9 1h4v4M5 13H1V9M9 13h4V9" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
@@ -118,26 +126,32 @@
 
     <div class="timer-actions">
       <button type="button" class="btn btn-primary" id="dockStart">Start</button>
+      <button type="button" class="btn" id="dockLap" hidden>Lap</button>
       <button type="button" class="btn" id="dockReset">Reset</button>
       <button type="button" class="btn btn-quiet" id="dockBind" title="Attach the file you have selected">Tie to file</button>
     </div>
+    <div class="laps" id="laps" hidden></div>
 
-    <div class="timer-group">
-      <span class="timer-label">Session</span>
+    <div class="timer-group" id="grpSession">
+      <span class="timer-label">Presets</span>
       <div class="presets" id="sessionPresets" role="group" aria-label="Session length in minutes">
         <button type="button" data-min="15">15</button>
         <button type="button" data-min="25">25</button>
         <button type="button" data-min="45">45</button>
         <button type="button" data-min="60">60</button>
       </div>
-      <div class="timer-custom" aria-label="Custom session length">
-        <label><input id="inH" type="number" min="0" max="23" inputmode="numeric" placeholder="00" aria-label="Hours"><span>h</span></label>
-        <label><input id="inM" type="number" min="0" max="59" inputmode="numeric" placeholder="00" aria-label="Minutes"><span>m</span></label>
-        <label><input id="inS" type="number" min="0" max="59" inputmode="numeric" placeholder="00" aria-label="Seconds"><span>s</span></label>
+      <div class="custom" id="customLen">
+        <label class="custom-hint" for="inH">Type your own length</label>
+        <div class="custom-fields">
+          <label class="cf"><input id="inH" type="number" min="0" max="9" inputmode="numeric" placeholder="0" aria-label="Hours"><span>h</span></label>
+          <label class="cf"><input id="inM" type="number" min="0" max="59" inputmode="numeric" placeholder="00" aria-label="Minutes"><span>m</span></label>
+          <label class="cf"><input id="inS" type="number" min="0" max="59" inputmode="numeric" placeholder="00" aria-label="Seconds"><span>s</span></label>
+          <button type="button" class="btn btn-small custom-set" id="customSet">Set</button>
+        </div>
       </div>
     </div>
 
-    <div class="timer-group">
+    <div class="timer-group" id="grpBreak">
       <span class="timer-label">Break</span>
       <div class="presets" id="breakPresets" role="group" aria-label="Break length in minutes">
         <button type="button" data-min="5">5</button>
@@ -147,8 +161,8 @@
       </div>
     </div>
 
-    <div class="timer-group">
-      <span class="timer-label">Sound</span>
+    <div class="timer-group" id="grpAlert">
+      <span class="timer-label">Alert</span>
       <div class="sounds" id="sounds" role="group" aria-label="End-of-session sound">
         <button type="button" data-sound="none">None</button>
         <button type="button" data-sound="chime">Soft chime</button>
@@ -164,6 +178,27 @@
       </div>
     </div>
 
+    <div class="timer-group">
+      <span class="timer-label">Ambience</span>
+      <div class="amb" id="amb" role="group" aria-label="Background sound">
+        <button type="button" data-amb="none">None</button>
+        <button type="button" data-amb="rain">Rain</button>
+        <button type="button" data-amb="wind">Wind</button>
+        <button type="button" data-amb="waves">Waves</button>
+        <button type="button" data-amb="birds">Birds</button>
+      </div>
+      <div class="sound-row">
+        <button type="button" class="btn btn-small mute-btn" id="muteAll" aria-pressed="false" title="Mute every sound">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5h2L6.5 2v8L4 7.5H2z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/><path class="wave" d="M8.2 4.2a2.6 2.6 0 0 1 0 3.6" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><path class="slash" d="M1.4 10.6 10.6 1.4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          <span id="muteLabel">Mute</span>
+        </button>
+        <label class="vol">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4.5h2L6.5 2v8L4 7.5H2z" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round"/></svg>
+          <input id="ambVol" type="range" min="0" max="100" step="5" value="35" aria-label="Ambience volume">
+        </label>
+      </div>
+    </div>
+
     <p class="dock-count" id="dockCount">0 sessions today</p>
   </div>
 </aside>
@@ -172,8 +207,10 @@
 <div class="focus-mode" id="focusMode" hidden aria-label="Focus mode">
   <div class="focus-inner">
     <p class="focus-file" id="focusFile">Not tied to a file</p>
+    <div class="focus-ring" id="focusRing" aria-hidden="true"><i></i></div>
     <div class="focus-time" id="focusTime">00:25:00</div>
     <p class="focus-phase" id="focusPhase">Focus</p>
+    <p class="focus-sound" id="focusSound" hidden></p>
     <div class="focus-actions">
       <button type="button" class="focus-btn" id="focusToggle">Start</button>
       <button type="button" class="focus-btn" id="focusReset">Reset</button>
@@ -200,8 +237,10 @@
   </dl>
 </div>
 
+<div class="peek" id="peek" hidden aria-hidden="true"></div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="app.js?v=20261217t1655" defer></script>
+<script src="app.js?v=20261217t1730" defer></script>
 </body>
 </html>
