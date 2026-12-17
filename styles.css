@@ -1524,6 +1524,9 @@ html[data-theme="dark"] .route-base{stroke:color-mix(in srgb,var(--ink) 36%,tran
 /* ============================================================
    Round 7: one road. A narrow column, one line, nodes riding it.
    ============================================================ */
+/* the page-scroll rail drew a second vertical line at the page edge, beside
+   the road. One line is the page, so the rail stands down. */
+.spine{display:none !important}
 :root{--col:640px;--amp:96px;--famp:72px;--tile:44px}
 
 .road{
@@ -1568,6 +1571,7 @@ html[data-theme="dark"] .route-base{stroke:color-mix(in srgb,var(--ink) 36%,tran
 .week-title{display:block;font-size:16px;line-height:1.24;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .week[data-side="r"] .week-title{justify-content:flex-end}
 .week-title .tag{display:none}
+.week-sub{min-height:28px}
 .week-sub .kb{white-space:nowrap}
 .week-sub .kd{opacity:.55}
 .week-sub{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;margin-top:3px;font-size:10.5px;line-height:1.32;white-space:normal;overflow:hidden}
