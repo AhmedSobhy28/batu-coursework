@@ -16,8 +16,10 @@
     lecture: { label: 'Lecture', varName: '--k-lecture' },
     sheet: { label: 'Sheet', varName: '--k-sheet' },
     tutorial: { label: 'Tutorial', varName: '--k-tutorial' },
-    assignment: { label: 'Assignment', varName: '--k-assign' }
+    assignment: { label: 'Assignment', varName: '--k-assign' },
+    link: { label: 'Watch', varName: '--k-link' }
   };
+  const isFile = (f) => f.kind !== 'link';
 
   const QUOTES = [
     'Small steps, repeated.',
@@ -56,18 +58,24 @@
     return out;
   }
   function courseProgress(c) {
-    let total = 0, done = 0;
-    for (const w of c.weeks) for (const f of w.files) { total++; if (state.done.has(f.id)) done++; }
-    return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+    let total = 0, done = 0, links = 0;
+    for (const w of c.weeks) for (const f of w.files) {
+      if (!isFile(f)) { links++; continue; }
+      total++; if (state.done.has(f.id)) done++;
+    }
+    return { total, done, links, pct: total ? Math.round((done / total) * 100) : 0 };
   }
   function weekProgress(w) {
-    let done = 0;
-    for (const f of w.files) if (state.done.has(f.id)) done++;
-    return { total: w.files.length, done, pct: w.files.length ? Math.round((done / w.files.length) * 100) : 0 };
+    let done = 0, total = 0, links = 0;
+    for (const f of w.files) {
+      if (!isFile(f)) { links++; continue; }
+      total++; if (state.done.has(f.id)) done++;
+    }
+    return { total, done, links, pct: total ? Math.round((done / total) * 100) : 0 };
   }
   function kindSummary(w) {
     const counts = {};
-    for (const f of w.files) counts[f.kind] = (counts[f.kind] || 0) + 1;
+    for (const f of w.files) { if (!isFile(f)) continue; counts[f.kind] = (counts[f.kind] || 0) + 1; }
     return Object.entries(counts)
       .map(([k, n]) => `${n} ${n === 1 ? KINDS[k].label.toLowerCase() : KINDS[k].label.toLowerCase() + 's'}`)
       .join(' · ');
@@ -263,6 +271,7 @@
     for (const k of Object.keys(KINDS)) counts[k] = 0;
     for (const w of c.weeks) for (const f of w.files) counts[f.kind] = (counts[f.kind] || 0) + 1;
 
+
     const chips = ['all', ...Object.keys(KINDS)]
       .map(k => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === 'all'}">
         ${k === 'all' ? '' : `<span class="swatch" style="color:var(${kindVar(k)})"></span>`}
@@ -280,7 +289,7 @@
         <div class="week-head" role="button" tabindex="0" aria-expanded="${!collapsed}" aria-controls="wkf-${w.slug}">
           <div class="week-num">${pad2(w.n)}</div>
           <div class="week-main">
-            <div class="week-title">${esc(w.title)} <span class="tag">${wp.total} file${wp.total === 1 ? '' : 's'}</span></div>
+            <div class="week-title">${esc(w.title)} <span class="tag">${wp.total} file${wp.total === 1 ? '' : 's'}${wp.links ? ` + ${wp.links} link${wp.links === 1 ? '' : 's'}` : ''}</span></div>
             <div class="week-sub">${sub}</div>
           </div>
           <span class="leader" aria-hidden="true"></span>
@@ -304,7 +313,7 @@
           <h1 class="course-h1" dir="auto">${esc(c.name)}</h1>
           <div class="course-meta">
             <span>${c.weeks.length} weeks</span><i></i>
-            <span>${p.total} files</span><i></i>
+            <span>${p.total} files${p.links ? ` · ${p.links} links` : ''}</span><i></i>
             <span>${p.done} done</span>
           </div>
         </div>
@@ -353,19 +362,22 @@
 
   function fileRowHTML(f) {
     const done = state.done.has(f.id);
+    const link = f.kind === 'link';
     return `
-    <div class="file-row${done ? ' is-done' : ''}" data-id="${f.id}" tabindex="0" role="listitem"
+    <div class="file-row${done ? ' is-done' : ''}${link ? ' is-link' : ''}" data-id="${f.id}" tabindex="0" role="listitem"
          data-search="${esc((f.title + ' ' + kindLabel(f.kind)).toLowerCase())}">
-      <button class="check" type="button" aria-pressed="${done}" aria-label="Mark ${esc(f.title)} ${done ? 'not done' : 'done'}">
+      ${link ? `<span class="check check-link" aria-hidden="true">
+        <svg width="9" height="9" viewBox="0 0 10 10"><path d="M4 6l2-2M3.4 7.2 2.2 8.4a1.7 1.7 0 1 1-2.4-2.4L1 4.8M6.6 2.8 7.8 1.6a1.7 1.7 0 1 1 2.4 2.4L9 5.2" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></svg>
+      </span>` : `<button class="check" type="button" aria-pressed="${done}" aria-label="Mark ${esc(f.title)} ${done ? 'not done' : 'done'}">
         <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5.2l2.3 2.3L8.5 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
+      </button>`}
       <div class="file-main">
         <span class="file-kind" style="--kind:var(${kindVar(f.kind)})">${kindLabel(f.kind)}</span>
         <span class="file-title" dir="auto">${esc(f.title)}</span>
         <span class="file-lead" aria-hidden="true"></span>
         <span class="file-ext">${f.ext === 'link' ? 'link' : (f.ext || 'file')}</span>
       </div>
-      <a class="file-open" href="${esc(f.url)}" target="_blank" rel="noopener" tabindex="-1">Open <span aria-hidden="true">↗</span></a>
+      <a class="file-open" href="${esc(f.url)}" target="_blank" rel="noopener" tabindex="-1">${link ? 'Watch' : 'Open'} <span aria-hidden="true">↗</span></a>
     </div>`;
   }
 
@@ -558,14 +570,20 @@
 
   function score(hay, q) {
     if (!q) return 1;
-    if (hay.includes(q)) return 100 - hay.indexOf(q);
-    let i = 0, s = 0;
-    for (const ch of q) {
-      const at = hay.indexOf(ch, i);
-      if (at === -1) return 0;
-      s += 1; i = at + 1;
+    const tokens = q.split(/\s+/).filter(Boolean);
+    let total = 0;
+    for (const token of tokens) {
+      const at = hay.indexOf(token);
+      if (at >= 0) { total += 100 - Math.min(at, 80); continue; }
+      let i = 0, hit = 0;
+      for (const ch of token) {
+        const p = hay.indexOf(ch, i);
+        if (p === -1) return 0;
+        hit++; i = p + 1;
+      }
+      total += hit;
     }
-    return s;
+    return total;
   }
 
   function openPalette() {
