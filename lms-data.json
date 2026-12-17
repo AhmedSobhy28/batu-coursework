@@ -1,0 +1,1466 @@
+{
+ "schema": 2,
+ "generated": "2026-12-17T14:18:17Z",
+ "term": "2026/2027",
+ "source": "batechu.com/lms",
+ "counts": {
+  "courses": 7,
+  "weeks": 53,
+  "files": 134,
+  "links": 6
+ },
+ "courses": [
+  {
+   "slug": "ccna-rs-ii",
+   "code": "CCNA",
+   "name": "CCNA R&S II",
+   "weeks": [
+    {
+     "slug": "week-1-221",
+     "n": 1,
+     "title": "Week 1",
+     "topic": null,
+     "files": [
+      {
+       "id": "fe7666748a75",
+       "title": "lec 1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/CxA8Ou9NrjuVe8NuM9UDB1mkRKUsTyUuhEV2kj4p.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "ff7b14ef4aa4",
+       "title": "sheet 1",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/81qGyJGPiIrmwVahKqN1Opj3FtXFgkb7A1OPEUPz.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-2-241",
+     "n": 2,
+     "title": "Week 2",
+     "topic": null,
+     "files": [
+      {
+       "id": "f18cf265445e",
+       "title": "lec 2",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/8MO0loYCNZMBeAX4AeMMJ19rMUGxdrlLg4wUiQi0.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f10ca7b9657f",
+       "title": "sheet 2",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/y6Ae3LBVyUrrfKjSq8iQ8RjZKcd2ALwB954Wo6lF.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-3-225",
+     "n": 3,
+     "title": "Week 3",
+     "topic": null,
+     "files": [
+      {
+       "id": "f0a3df88e919",
+       "title": "lec3",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/8hQiAKJSxbUTvq1X3BXTwoJVJP4PjX32HhWh87YL.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fc8a005a5c92",
+       "title": "sheet 3",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/EtNXOGcl9hzATES9Xqcjzzqz9x6mbwYgLrbVzpN3.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f06f85f6f562",
+       "title": "ASS1",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/6PLePTjB84Y0TLhWs6xZ9VHQb1Q7wUNyBylhZHRp.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-4-253",
+     "n": 4,
+     "title": "Week 4",
+     "topic": null,
+     "files": [
+      {
+       "id": "f42f325ab071",
+       "title": "lec 4",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/GLNzPzSyYtRncSzibkOQYnclIPnMq7hslYKrW8PX.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f055bb5738f2",
+       "title": "sheet 4",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/ExbJpIKrzudZqtBh9BLupGA8HV0q4xPxxkLEOdkm.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f39b4d621b01",
+       "title": "lab",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/s60FyOLwct5cITQDEEh9WsePlp6BjRR6bzIdRKgX.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f67d85ca64c2",
+       "title": "lab2",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/S6gL8BuWe62wqZCv1IUyIpy5f5aDZDqlurhTeiOR.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f1042a78cc88",
+       "title": "lec 5",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/P1L0e9a8jCM9j24rKOCEE8rEhMtFIpU9OUiDwEcu.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-5-248",
+     "n": 5,
+     "title": "Week 5",
+     "topic": null,
+     "files": [
+      {
+       "id": "f8d5be22a45c",
+       "title": "lec 5",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/wKH11F6YEZF6ik4UDmhXLBfAB6QU225DefCv14HZ.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fcdea634265f",
+       "title": "sheet 5",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/P9gABtncSb99QELk51oUpBSgp3SfYFDGVMnv2tm9.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f54fa077e614",
+       "title": "Assignment",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/KMRv0EyZliRFCBy2wXVAh4y0vkZtaKoL027n3Fpr.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f30a286582ea",
+       "title": "Assignment (2)",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/rsbbnLpIGENX5859Sh8cZP6TARHa2cNBhdTaVnxm.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-6-246",
+     "n": 6,
+     "title": "Week 6",
+     "topic": null,
+     "files": [
+      {
+       "id": "f36c9767ab70",
+       "title": "Lec 6",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/HYTLbCSrCp9IwvSjTu2DTJuOS65e1NcmdWvCrs4Y.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f2dd8f56c7b3",
+       "title": "lec",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/lookzaiTrBDNc9VNkuvH2PsNaHAlHdWCxjZ2F0FF.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-7-214",
+     "n": 7,
+     "title": "Week 7",
+     "topic": null,
+     "files": [
+      {
+       "id": "f97f65c3ab89",
+       "title": "Lec7",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/kMhqGmx1WZyMbe2NqHppeEcT7sWzAqWaKGbXIPJv.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f88c00edad57",
+       "title": "Sheet",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/gTiiaaq9RnRlvsc6VgSXNE7AZiS7WkpZNJNMylHk.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-8-207",
+     "n": 8,
+     "title": "Week 8",
+     "topic": null,
+     "files": [
+      {
+       "id": "f8a85ff863a0",
+       "title": "lec part 1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/jguubYy1dcwuQRkT1M50z3DF5sdbO59cZqOX10rK.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f2f2815ceb7a",
+       "title": "lec part 2",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/6eKOBhKTfH9NCPRWZbwXKzyh2qBzJPTqPPFgMzRS.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f822aa1d6e93",
+       "title": "sheet vlan",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/VoalMeWCV7RwpQ4ZvDMwyqn37VQ9u3GkUSrvT66V.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f9471fd78b5d",
+       "title": "sheet scale vlan",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/EwC2iBTjKVjW7vczqDuIZ5KX586RYObVimf91mzn.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-9-208",
+     "n": 9,
+     "title": "Week 9",
+     "topic": null,
+     "files": [
+      {
+       "id": "f61394dbb166",
+       "title": "lec",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/yJW6ZB3Ie2o2TUYUUfmfhMq8qGVkySjG2avJVrvz.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f2d0555bf93a",
+       "title": "sheet",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/OEfaPQqsf9hAdwVS0wZ8A6Qh1ZGFANGyGQn5sWzD.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f8dc15a37fde",
+       "title": "video",
+       "kind": "link",
+       "url": "https://youtu.be/C-d1jeDQis8?si=I9hSoatPYAOWdZdk",
+       "ext": "link"
+      }
+     ]
+    },
+    {
+     "slug": "week-10-159",
+     "n": 10,
+     "title": "Week 10",
+     "topic": null,
+     "files": [
+      {
+       "id": "f1a226e11878",
+       "title": "Lec part1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/kwyL3ATmxnJDkAKfF1eF36S4dTmhkPt6PEdVkyU8.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f3fae5098941",
+       "title": "Lec part2",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/0awMInYVYYEY7dEtiAdWDPP9yHhLppPx8UUZlVaV.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f098bd0addc8",
+       "title": "Video part1",
+       "kind": "link",
+       "url": "https://youtu.be/Qr_5r4oVk1g?si=J4wlIzruUTFhSGsy",
+       "ext": "link"
+      },
+      {
+       "id": "fcf489710e1a",
+       "title": "Video part2",
+       "kind": "link",
+       "url": "https://youtu.be/pjzKGk6DsMI?si=-0dZwg7G4RG2l7Zx",
+       "ext": "link"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "computer-architecture-1",
+   "code": "CA",
+   "name": "Computer Architecture",
+   "weeks": [
+    {
+     "slug": "week-1-241",
+     "n": 1,
+     "title": "Week 1",
+     "topic": null,
+     "files": [
+      {
+       "id": "f474fb5bb307",
+       "title": "Lecture 1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/rKf0GGZWvuFkxesl1WS4YvAM2BssVtqzYpLcUXCm.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f696d8f96e9e",
+       "title": "Tutorial 1",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/HDPQOZdWNy74iVyUePrTb2TssY18ezzr8As9Odwp.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week2-42",
+     "n": 2,
+     "title": "Week 2",
+     "topic": null,
+     "files": [
+      {
+       "id": "f3e8097f2906",
+       "title": "Lecture 2",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/qHhx3j2FtDTHGufgcp0ARZipCU6ZglfsbuLKcWxv.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fb41576279e5",
+       "title": "Tutorial2",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/lrtA4Q9ObvJ3B34ziccwtsNkqZvNVhS0nThDKShh.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f9905fa7b9ee",
+       "title": "Assignment 1",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/yNZOCawClPNBYc6XJCpVrr9xCSnKhqRZbsefagEF.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f82e1636b7d5",
+       "title": "Week2_notes",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/mDppxuahSbQHMyMC0r848TAQnEJmU1manQuqrk2i.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-3-278",
+     "n": 3,
+     "title": "Week 3",
+     "topic": null,
+     "files": [
+      {
+       "id": "fc39c081c41e",
+       "title": "Lecture 3",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/GYe4qg4XAxUaif1Nhmhjtiwa8eQpU2JrfRsoDp67.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f6a36a404cad",
+       "title": "Tutorial 3",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/BDZGyq1dQXXT6uIoBtHWhZIc9OegVLi0LOZjzuhi.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fb2c8f788ce4",
+       "title": "week3_notes",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/SFCAH2o6rvIfOu8wi5zGj6Em00OrzUvyYEYW9MoY.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fc1294d5169c",
+       "title": "tutorial 1&2",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/Jsz91hV4svBhOAIa1A2FvDuFj3mdT4zXSxQi8u2x.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-4-290",
+     "n": 4,
+     "title": "Week 4",
+     "topic": null,
+     "files": [
+      {
+       "id": "fc611d110044",
+       "title": "Continue_Lecture3",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/0oG21SwbqahEBdPRrCIH9ZX5cCNsJJ2flvPotvVM.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fc5793df8cfe",
+       "title": "Tutorial4",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/mKMqJlKAwyutEIrdpNf6RbVsXxq9CQ4HpNzNEdO8.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f17f367ccc95",
+       "title": "CA tutorial 3&4",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/fHO65rt3GCPkUB5LdOUhy6ABxnCIONMxX05aHkS4.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-5-274",
+     "n": 5,
+     "title": "Week 5",
+     "topic": null,
+     "files": [
+      {
+       "id": "f163a3c8a273",
+       "title": "lecture5",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/ghXhlXxmN1Ca8TpLPAHbeDVYxyIVr24ySTdxuuI7.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f3412d4b461c",
+       "title": "Tutorial5",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/dN50oD3APc2Iedha5bIl5ub2ltYalQM74dIPuTaw.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f5f45418ec9b",
+       "title": "Assignment2",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/BYTj0cEQucL1Db6Znnop5ff1XZwjIYurxfpchoaS.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f678526b6964",
+       "title": "Lecture4,5Notes",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/D4YunKMLZ7J2ixuJAK2B1W0cZvfxMw0HTyCoA9ht.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-6-304",
+     "n": 6,
+     "title": "Week 6",
+     "topic": null,
+     "files": [
+      {
+       "id": "f0830a82f6ec",
+       "title": "Lecture 6",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/pGekH1zYAG2jhtshkzspVqgpGrnG30i0P8nxkTox.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f0bb554caa94",
+       "title": "Tutorial 6",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/lLzdx7iOisK3J69gUxhd3CjTG4adq6yPAYznLdHq.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-7-241",
+     "n": 7,
+     "title": "Week 7",
+     "topic": null,
+     "files": [
+      {
+       "id": "f53164cf14d6",
+       "title": "Lecture 7",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/K1XZDSZ8iNk4mL7uXVpo4vVaxJVCUOMa4OnUi9Cm.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fa7f716f3362",
+       "title": "Tutorial 7",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/X19lFjUFz3gOXvdo1LQi1zIYeEoiudOOggcXDxP7.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-8-242",
+     "n": 8,
+     "title": "Week 8",
+     "topic": null,
+     "files": [
+      {
+       "id": "ff3a1c15078e",
+       "title": "Lecture 8",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/CzVi3FJ8lvgilu5XZjFibXJdK64tyE27qJgbvICL.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "ff4ecd20a8ff",
+       "title": "Tutorial 8",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/UyLUOySwCsJXiH67engPLD6Fl8hVbsM4L9b50oay.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fd7529c0c33f",
+       "title": "Cloud Computing",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/M4Lmjjyy2G6JHImV66EP2MmFCUk334YI9tRx3AgR.pdf",
+       "ext": "pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "data-communication-1",
+   "code": "DC",
+   "name": "Data Communication",
+   "weeks": [
+    {
+     "slug": "week-1-325",
+     "n": 1,
+     "title": "Week 1",
+     "topic": null,
+     "files": [
+      {
+       "id": "f5476b921f4e",
+       "title": "Lecture 1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/EMmSESd5TeJlU5O3UGhOx8cfu7dCqNGQbpCen4W8.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-2-304",
+     "n": 2,
+     "title": "Week 2",
+     "topic": null,
+     "files": [
+      {
+       "id": "f449dca60328",
+       "title": "lecture 2",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/eufMxW0EUpTIXPSikQiVvncK3hz3f85NQgBWtj8q.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-3-258",
+     "n": 3,
+     "title": "Week 3",
+     "topic": null,
+     "files": [
+      {
+       "id": "f515638471da",
+       "title": "Lecture 3",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/imrXR6JuuJl9ISo8JUmKkUYjcwRwqYUHNKCvoFCo.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fd1f730b9722",
+       "title": "Assignment (1)",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/M4amrBJcJaAcqG1qx3W18tgn7QvoSYjN6d05XrDo.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-4-242",
+     "n": 4,
+     "title": "Week 4",
+     "topic": null,
+     "files": [
+      {
+       "id": "fc8b87b99507",
+       "title": "Lecture 4",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/wsdOMo5Zs6GfCGAUP8KmcisEvkkcwJ8bk9GZgoPs.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-5-241",
+     "n": 5,
+     "title": "Week 5",
+     "topic": null,
+     "files": [
+      {
+       "id": "f279feda9a16",
+       "title": "Lecture 5",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/ZGVnu9sdfOPeWjinQaChfiK1Qbm6ty6kbG2buBwy.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fbc3e2561088",
+       "title": "Assignment(2)",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/klqJHGE5EY6hIzhSmCSi93zAGN87XPkTZDy1RVzE.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "sheets-form-1-4",
+     "n": 6,
+     "title": "Week 6",
+     "topic": "sheets form 1 - 4",
+     "files": [
+      {
+       "id": "fb9d6b4fed5e",
+       "title": "Tutorial-2-Dr-Maha-Fathi",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/KvbOQdQ9XDpkSXJu1lp4ULiIjyupzsZSJNgK5nA0.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f4d44b1a1054",
+       "title": "Tutorial-1-Dr-Maha-Fathi",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/0vaPyAydZBO1Iro9XandaXV6qty1ebFqv3ovEbMc.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f8d0ed5d75c6",
+       "title": "Tutorial-3-Dr-Maha-Fathi",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/9F9p1YDUL9Rr2ZVejYqTH2XZ5TiE2aHypWQhyACI.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f45c71ae3b8d",
+       "title": "Tutorial-4-Dr-Maha-Fathi",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/RXw6OYatmWZXrJRMtjtMBURE1jVpHuHHx0PPcRh1.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "revisionlec1-lec5",
+     "n": 7,
+     "title": "Week 7",
+     "topic": "Revision(Lec1-Lec5)",
+     "files": [
+      {
+       "id": "f91204b6127d",
+       "title": "R.Lec1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/ziPjkBviQLWRltfLD4qb10EewMIP4mSHFd1DF20B.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f95c64abd639",
+       "title": "R.Lec2",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/9NM5HyEoy6CwRGR02lYIam07FLFG73JkdxbSABcS.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f5110a0edcd6",
+       "title": "R.Lec3",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/4UYaNWyUsoPuGFfYofXLjBKtZgdjRZKewI4hYOW2.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f6a0dc02fe1e",
+       "title": "R.Lec4",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/biVFSV3EmvZEBXDyc43MKzEULB7K8XEchOt2wdy8.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fae7f08d69a8",
+       "title": "R.Lec5",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/c1PlziMvHJK8FKALylHSJyO0Ea4SAsFyXARaIoWf.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-7-256",
+     "n": 8,
+     "title": "Week 8",
+     "topic": "Week 7",
+     "files": [
+      {
+       "id": "f9eb5adae442",
+       "title": "lecture 6",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/oSPP3I7aYx2qwGzWzYq4abNMqPW9JGNbUzZ6sYpp.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-8-240",
+     "n": 9,
+     "title": "Week 9",
+     "topic": "Week 8",
+     "files": [
+      {
+       "id": "f532e32dab0c",
+       "title": "Mini-projects",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/o2DcPTZy8E1Tu1bb0zHt7EWMek20jh1SRMbIpCiu.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f2b51a13253d",
+       "title": "Project",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/XNYp6j7B5vt8HNOeawrVHgSINpv08Xb00UccDtxi.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-9-229",
+     "n": 10,
+     "title": "Week 10",
+     "topic": "Week 9",
+     "files": [
+      {
+       "id": "fafaa1a63bdf",
+       "title": "Lecture 7",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/S293TrKzyXIthpUSuDQAZUkhve7CvKwj8p3odkDc.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-10-167",
+     "n": 11,
+     "title": "Week 11",
+     "topic": "Week 10",
+     "files": [
+      {
+       "id": "fb903e0a9217",
+       "title": "Lecture 8",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/PjByibA34WiioR7xowthXRR8ktbAFaMiroq7VxUZ.pdf",
+       "ext": "pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "java-programming-ii-1",
+   "code": "JAVA",
+   "name": "Java Programming II",
+   "weeks": [
+    {
+     "slug": "week-1-231",
+     "n": 1,
+     "title": "Week 1",
+     "topic": null,
+     "files": [
+      {
+       "id": "f09710171675",
+       "title": "Lecture 1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/D6jKLJ8NtKFHWqKIwxuhenDgf7fOSe13vfQ4rkCS.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f33974884527",
+       "title": "Lecture 1- Sheet",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/Z5PuG5RjXioIm7YIsIoLODR8kSawziqQSPgoKmIk.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-2-212",
+     "n": 2,
+     "title": "Week 2",
+     "topic": null,
+     "files": [
+      {
+       "id": "fdf27dd633a7",
+       "title": "Lecture 2",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/vz9iIJuILlERCIhDmdRi9WmWzgadERPZTFj3eURk.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f2d3ee59fa30",
+       "title": "Lecture 2- Sheet",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/4bJmhCtTlRVFUntLnRqYdWiApq67qlF4V7QcCHgb.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-3-198",
+     "n": 3,
+     "title": "Week 3",
+     "topic": null,
+     "files": [
+      {
+       "id": "f34020c8302b",
+       "title": "Lecture 3",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/SL9iHSsD02fQhx7kkqN6e5GoDhQjz8ZCNJM5kLBO.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f4b011a2e0d9",
+       "title": "Lecture 3- Sheet",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/QZkSTiO57RIfoUZkpWcuCdooFWOU0FTWUQzgbpZX.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f6e45e4f7466",
+       "title": "Assignment 1",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/Q1lhV02tTcYMXJwAyzeJlyFgkUzM6ZJliwv4hFSb.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-4-191",
+     "n": 4,
+     "title": "Week 4",
+     "topic": null,
+     "files": [
+      {
+       "id": "f41d84668d46",
+       "title": "Lecture 4",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/uM46fI7hJPWSLYevHRZ5AGKgqbI0JHKXXR3FXELx.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f6c91d6c91d3",
+       "title": "Lecture 4- Sheet",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/K26zmEFfWTFpd92XcYK0XsUdWKUIVM8K2GuRjqic.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-5-187",
+     "n": 5,
+     "title": "Week 5",
+     "topic": null,
+     "files": [
+      {
+       "id": "f7febc88600e",
+       "title": "Lecture 5",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/9pCG766vbQuv5tbsqYFklp0tTMMrKXWfYttVS1CW.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fe3f899ed607",
+       "title": "Assignment 2",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/3WOVKFsKii4YUGeUeOolxuPsITWjYVqAUP7DF1Dv.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f06ccb0f153a",
+       "title": "Swing in Java - GUI",
+       "kind": "link",
+       "url": "https://www.youtube.com/playlist?list=PLhiFu-f80eo9sLKqZ-lwvAf1i9zY7RAQs",
+       "ext": "link"
+      },
+      {
+       "id": "f3e7a89e7fb1",
+       "title": "JavaFX IntelliJ IDEA دورة",
+       "kind": "link",
+       "url": "https://www.youtube.com/playlist?list=PLhiFu-f80eo8DQKvzFn81AA30L7dk57iE",
+       "ext": "link"
+      }
+     ]
+    },
+    {
+     "slug": "week-6-177",
+     "n": 6,
+     "title": "Week 6",
+     "topic": null,
+     "files": [
+      {
+       "id": "fd748b0b8b32",
+       "title": "Projects",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/xbhxJjjtzsY9k6HTbCrPdj1M6GpSzqDv3fe3mK4z.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f449ef4cacd4",
+       "title": "Lecture 6",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/XPW10wFrbolQwyFPDFEre3ogtRtqKBpCskNn4reC.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f71bb2fba496",
+       "title": "Lecture 6- Sheet",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/c2WDctxuybJUAAMM0mD8ca0MbMp9luhBPMkAwPWK.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-7-192",
+     "n": 7,
+     "title": "Week 7",
+     "topic": null,
+     "files": [
+      {
+       "id": "f94edac64097",
+       "title": "Lecture 7",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/3LmFKcpvK75fZmIdUsQLd2MDT0rhEuHV7NWskfl0.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f1dadcc5c9df",
+       "title": "Assignment 3",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/a1Mu1hR2yqyPWixfFCcIG1B5u9d9anVpxmjKQcwP.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fb6e1f976b24",
+       "title": "Lecture 7- Sheet",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/xoRifv3Bl1kdEj0luIRXT0zEdmQNxqbO9DAgK4Xw.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-8-151",
+     "n": 8,
+     "title": "Week 8",
+     "topic": null,
+     "files": [
+      {
+       "id": "f4711f646f6a",
+       "title": "Lecture 8",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/PRoQiilYAXVqRkEYGZnSsT6LvwdtJjDZiVTNN8L3.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f9913a40811d",
+       "title": "Lecture 8 - Sheet",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/Df6f4ILNaqHM0Jz3Xa4lkW8KqheLlMgsJp0zXrKU.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f8b62a9549ca",
+       "title": "Assignment 4",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/tvB1wepgCWFytFMvPlbxl4VyBdVyP7QytmtVz9rE.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-9-183",
+     "n": 9,
+     "title": "Week 9",
+     "topic": null,
+     "files": [
+      {
+       "id": "f2aebf2201fe",
+       "title": "Lecture 9",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/Baz4QUAIJLx6tY5KcZqQFkUEhfLYHwTPIec0cv77.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f4fd3f054619",
+       "title": "Lecture 9 - Sheet",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/YmLBMQcH1Gohdaa3tQk8KKffb2bpIerFqzlY3WYc.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "ff1fac46e090",
+       "title": "Assignment 5",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/IztKtR9UMzSmQrtVPSMLe1OWvbryDqqadkny4Huc.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-10-134",
+     "n": 10,
+     "title": "Week 10",
+     "topic": null,
+     "files": [
+      {
+       "id": "f30e7f39cb39",
+       "title": "Lecture 10",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/torx7eV5D8OICFf1BrCC5S1MLZMBTUCPj9GdldqE.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f83502137a11",
+       "title": "Lecture 10 - Sheet",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/jQEhKpbLx2WBbcs0tPfJXrxDotaQlmgGBCe2UulQ.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-11-75",
+     "n": 11,
+     "title": "Week 11",
+     "topic": null,
+     "files": [
+      {
+       "id": "fd4cd0652cd1",
+       "title": "Assignment 6",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/RsR2TOi4Nzru8MxUnJrB6JnUDYk89AVaqnB1RRN3.pdf",
+       "ext": "pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "microprocessor-network",
+   "code": "MICRO",
+   "name": "Microprocessor (Network)",
+   "weeks": [
+    {
+     "slug": "introduction-to-microprocessors",
+     "n": 1,
+     "title": "Week 1",
+     "topic": "Introduction to Microprocessors",
+     "files": [
+      {
+       "id": "f40169c541e9",
+       "title": "L1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/1SuBzpILlfwtVGVCMRcyr5J28peHp9jvETrWLK5T.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f4d137e5ff61",
+       "title": "Microprocessor Tutorial 1",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/yx0ZvpboFUdsrnOXopW0roOKuLlQWiAcrPkPHcnC.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "80868088-mp-arc-operation-and-prog-model",
+     "n": 2,
+     "title": "Week 2",
+     "topic": "8086/8088 MP ARC, Operation, and Prog Model",
+     "files": [
+      {
+       "id": "f23d27bde477",
+       "title": "L 2_1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/UjMgY1WRTblEpwuhAOL0HWeI8MxedutBwk37Gcs6.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f82b07d63719",
+       "title": "Tutorial 1",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/Et0eQk1XnChOmnZDbN2c08DV9dN3SfFjQAvHIFQ7.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f60c21f8b509",
+       "title": "Tutorial 1 answers",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/IRp4gZP96zZLAIVtuhblWgiOt7idPVFsNPY50oGB.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "8086-memory-seg-addressing-and-data-rep",
+     "n": 3,
+     "title": "Week 3",
+     "topic": "8086 Memory Seg, Addressing, and Data Rep.",
+     "files": [
+      {
+       "id": "fdcac5b2daaf",
+       "title": "L 2_2",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/RF6xH0n6T0M8jGTIuHqynsBfxTwvEDn94xKtJa06.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f83f6c5717a2",
+       "title": "Assignment 1",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/D3oLzVUjSuBLc7odu7IvrRir8tOwRzp0Px9G89IS.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "microprocessor-data-addressing-modes-1",
+     "n": 4,
+     "title": "Week 4",
+     "topic": "Microprocessor Data Addressing Modes",
+     "files": [
+      {
+       "id": "f8fff4fadb6c",
+       "title": "Lecure 4 part 1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/C9vs1Xk8iGcnVXJkEl8xgx4f1luosZjYwWSVecNz.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fe4ded1f5f95",
+       "title": "Assignment 2",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/kCyoRMNQgOMfue3qNF4jRLtcPJYzbcFPW5Rfu6u1.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f60e7b7ac3df",
+       "title": "Tutorial 2",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/oZSZHTt69OQclyWBwqfHbFNeWFE1ZOOk5ynhXwAq.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f5700d8f9bc6",
+       "title": "Tutorial 2 answers",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/XDKRqv4zHz3rHZC3j7cABoiGtnNIDkczWVfNuq6H.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f3b49ff465a7",
+       "title": "Microprocessor Tutorial 2 (1)",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/htT2vsCAIz6Xqhd54mu7tIIyvY2imfOtct6ArRKK.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fd8842b414a5",
+       "title": "Micro_Tutorial 3",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/RAk6CyyZ1yVuynfr7VFwx5gsGM4kA8R25XWouCoX.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "program-memory-addressing-stack-operations-memory-organization",
+     "n": 5,
+     "title": "Week 5",
+     "topic": "Program Memory Addressing, Stack Operations & Memory Organization",
+     "files": [
+      {
+       "id": "f18ef49364c1",
+       "title": "Lecture 4 Part 2",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/MMPxMW7R0E6qSdVdNETPNbwkrlNSZhDwnVzTNYVa.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fd47e9c26b3e",
+       "title": "Tutorial 3",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/iVN5nghg1wsBItd1HP8iX9rDieyv0ErrCE1EJ7xm.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f1ee201ac45b",
+       "title": "Tutorial 3 part2",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/lbKlEwFBEEo3TdCeqfkOrkrHElYEbZCpr1BzvzRu.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fe823c986f00",
+       "title": "Tutorial 3 part2 answers",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/z0wiRuk2MgaOKvSMx0fDPkx17St8lCYzvi0213DM.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "digital-io-programming-in-arduino",
+     "n": 6,
+     "title": "Week 6",
+     "topic": "Digital I/O Programming in Arduino",
+     "files": [
+      {
+       "id": "fc70789aed1c",
+       "title": "Lecture 6",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/LO6ylJYYE5kibAgoH76HttWom9Ea81jnWPdta7Bs.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "midterm-revision-1",
+     "n": 7,
+     "title": "Week 7",
+     "topic": "Midterm Revision",
+     "files": [
+      {
+       "id": "f3ba8a3271d6",
+       "title": "L7 Revision",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/Z8afkcobo0nppjaGQTJtZRQMLXgIoFfSyNvTkJsg.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "digital-io-programming-in-arduino-and-embedded-c-atmega32-1",
+     "n": 8,
+     "title": "Week 8",
+     "topic": "Digital I/O Programming in Arduino and Embedded C (ATmega32)",
+     "files": [
+      {
+       "id": "f4c209bc21e9",
+       "title": "Lecture 6",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/Vp9KaSYk5RhUg0Pss2TS2dkOy8WzsG2FJyvxTedO.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f492b8ad6228",
+       "title": "Sheet 6",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/dnhuwIaZSWQGJZYdch9Ig2seXqgvYuY7bjNEdyxJ.pdf",
+       "ext": "pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "network-administration",
+   "code": "NETADM",
+   "name": "Network Administration",
+   "weeks": [
+    {
+     "slug": "week-1-214",
+     "n": 1,
+     "title": "Week 1",
+     "topic": null,
+     "files": [
+      {
+       "id": "f0c954dbed5a",
+       "title": "Introduction to Communications and Networking",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/i9JP2fLMWjBbux96vmqK5k66gmqnjuFoejI60NU1.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fecca52c573c",
+       "title": "sheet1",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/ahgARJmLzXAOWeYUKZMmMTiajcv4TK5tmSXK0A2K.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f435926ad03c",
+       "title": "bank quastion 1",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/GB07gWyrDquVLyzbPsl9zjeesr68yoaTv4H8ZgcE.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-2-329",
+     "n": 2,
+     "title": "Week 2",
+     "topic": null,
+     "files": [
+      {
+       "id": "f2711861ffa6",
+       "title": "Application Layer",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/C7k1sFdy3ezm980lHUxuireZIu45vnN9wCExNixj.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "ff5f914bb309",
+       "title": "assignment",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/oNp9xYo6hsEWEs997Ijkoh4ut0ShQf2tBnVdEtML.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f32c4cbef40d",
+       "title": "bank question 2",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/7dDP3cyeB1O3Q8BuFF5S86t3qG3yuGFZGwkld7T9.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-3-335",
+     "n": 3,
+     "title": "Week 3",
+     "topic": null,
+     "files": [
+      {
+       "id": "f98521bdae6e",
+       "title": "Network Layer",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/q4JE2u0QCJvIYBcXtelfLhHX1A9C6lFVQaDVly1l.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fb52127ea54a",
+       "title": "Addressing Tutorial",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/cIH0gWyn5CYmJTGETOU7lMqRRy3aE2i6kc1ZQCoh.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fa006b1e01eb",
+       "title": "DHCP Server in Windows Server",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/x4bKBW2lErbVwYrCcfM5EVr2jHexNMjBiREnLJea.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f28c530bb31d",
+       "title": "bank question 3",
+       "kind": "sheet",
+       "url": "https://batechu.com/files/materials/PaHlArbBh1Clm5USgRubeBhoebxfFIsdYbBpHD4g.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-4-338",
+     "n": 4,
+     "title": "Week 4",
+     "topic": null,
+     "files": [
+      {
+       "id": "f1b2c78f021d",
+       "title": "DNS- ASSIN",
+       "kind": "assignment",
+       "url": "https://batechu.com/files/materials/EsTJcRh6XKy2Za9AX1EGlJQ3rZGLAIIZ60xknAIz.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f5615007f956",
+       "title": "DNS- Lec-Link",
+       "kind": "link",
+       "url": "https://drive.google.com/file/d/18filOTA-jQYFqkZ0IJH_rer8kScZMIli/view?usp=sharing",
+       "ext": "link"
+      }
+     ]
+    },
+    {
+     "slug": "week-5-337",
+     "n": 5,
+     "title": "Week 5",
+     "topic": null,
+     "files": [
+      {
+       "id": "f9284d850473",
+       "title": "DNS - Part 2",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/IKTKdFSLobJ4IB6kMlgcF0WAK1dzWWukipWkuG1z.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fafb45d51166",
+       "title": "DNS- Exersice",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/goNxErAysXJ11bvxhULRoyEFldanyP7kScsPHL1N.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "fbe50c0ad88a",
+       "title": "tut",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/aZgU4eZp1rq0NyJdOexgL1EjUXdM2Br1oDW8blZ0.pdf",
+       "ext": "pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "hkok-alansan-o-kanon-alaaml-almsry-1",
+   "code": "HR",
+   "name": "حقوق الانسان و قانون العمل المصري",
+   "weeks": []
+  }
+ ]
+}
