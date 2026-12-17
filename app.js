@@ -17,7 +17,7 @@
     sheet: { label: 'Sheet', varName: '--k-sheet' },
     tutorial: { label: 'Tutorial', varName: '--k-tutorial' },
     assignment: { label: 'Assignment', varName: '--k-assign' },
-    link: { label: 'Watch', varName: '--k-link' }
+    link: { label: 'Watch', plural: 'Links', varName: '--k-link' }
   };
   const isFile = (f) => f.kind !== 'link';
 
@@ -275,7 +275,7 @@
     const chips = ['all', ...Object.keys(KINDS)]
       .map(k => `<button class="chip" type="button" data-filter="${k}" aria-pressed="${k === 'all'}">
         ${k === 'all' ? '' : `<span class="swatch" style="color:var(${kindVar(k)})"></span>`}
-        ${k === 'all' ? 'All files' : KINDS[k].label + 's'}
+        ${k === 'all' ? 'All files' : (KINDS[k].plural || KINDS[k].label + 's')}
         <span class="n">${counts[k] || 0}</span>
       </button>`).join('');
 
