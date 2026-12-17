@@ -91,6 +91,14 @@
       .map(([k, n]) => `${n} ${n === 1 ? KINDS[k].label.toLowerCase() : KINDS[k].label.toLowerCase() + 's'}`)
       .join(' · ');
   }
+  /* the week's counts, wrapped so a line never breaks inside "2 assignments" */
+  function kindSummaryHTML(w) {
+    const counts = {};
+    for (const f of w.files) { if (!isFile(f)) continue; counts[f.kind] = (counts[f.kind] || 0) + 1; }
+    return Object.entries(counts)
+      .map(([k, n]) => `<span class="kb">${n} ${n === 1 ? KINDS[k].label.toLowerCase() : KINDS[k].label.toLowerCase() + 's'}</span>`)
+      .join('<span class="kd"> \u00b7 </span>');
+  }
   function kindLabel(k) { return (KINDS[k] || { label: 'File' }).label; }
   function kindVar(k) { return (KINDS[k] || { varName: '--k-other' }).varName; }
 
@@ -569,7 +577,7 @@
       const collapsed = hasFoldPref ? state.collapsed.has(w.slug) : w.slug !== hereSlug;
       const focused = state.focusWeek === w.slug;
       const side = wi % 2 === 0 ? 'l' : 'r';
-      const sub = w.topic ? esc(w.topic) : kindSummary(w);
+      const sub = w.topic ? esc(w.topic) : kindSummaryHTML(w);
       const files = w.files.map((f, fi) => fileRowHTML(f, fi, w)).join('');
       return `
       <section class="week${collapsed ? ' is-collapsed' : ''}${focused ? ' is-focused' : ''}${hereSlug === w.slug ? ' is-here' : ''}" id="wk-${w.slug}" data-week="${w.slug}" data-side="${side}" data-wp="${wp.pct}">
@@ -1424,18 +1432,39 @@
     return 'M' + a.x + ',' + a.y + 'C' + a.x + ',' + c1y + ' ' + b.x + ',' + c2y + ' ' + b.x + ',' + b.y;
   }
 
+  /* one road: every leg is a smooth S with vertical tangents at its nodes,
+     so the line swings between stations instead of turning a corner */
   function roadLeg(a, b) {
-    const dx = b.x - a.x;
-    if (Math.abs(dx) <= 90) return roadCubic(a, b);
-    const ym = (a.bottom + b.top) / 2;
-    const sgn = dx > 0 ? 1 : -1;
-    const r = Math.max(4, Math.min(16, Math.abs(ym - a.y) * 0.7, Math.abs(b.y - ym) * 0.7, Math.abs(dx) * 0.4));
-    return 'M' + a.x + ',' + a.y
-      + 'L' + a.x + ',' + (ym - r)
-      + 'Q' + a.x + ',' + ym + ' ' + (a.x + sgn * r) + ',' + ym
-      + 'L' + (b.x - sgn * r) + ',' + ym
-      + 'Q' + b.x + ',' + ym + ' ' + b.x + ',' + (ym + r)
-      + 'L' + b.x + ',' + b.y;
+    return roadCubic(a, b);
+  }
+
+  /* the nodes in order, plus a lead-in from the top of the road and a tail
+     out of the bottom, so the line runs off the page instead of stopping */
+  function roadPts() {
+    const el = $('#road');
+    const box = el.getBoundingClientRect();
+    const pts = roadNodes().map(n => {
+      const r = n.el.getBoundingClientRect();
+      const rr = n.row.getBoundingClientRect();
+      return {
+        x: +(r.left - box.left + r.width / 2).toFixed(1),
+        y: +(r.top - box.top + r.height / 2).toFixed(1),
+        top: +(rr.top - box.top).toFixed(1),
+        bottom: +(rr.bottom - box.top).toFixed(1),
+        t: n.t, kind: n.kind
+      };
+    });
+    if (!pts.length) return { pts, all: pts };
+    const first = pts[0], last = pts[pts.length - 1];
+    const h = +box.height.toFixed(1);
+    /* the lead-in and tail keep the road's rhythm, so it reads as a road
+       that carries on above and below the viewport */
+    const swing = pts.length > 1 ? pts[1].x - pts[0].x : 0;
+    const back = pts.length > 1 ? pts[pts.length - 2].x - last.x : 0;
+    const all = [{ x: +(first.x + swing * 0.7).toFixed(1), y: 0, t: 0, lead: true }]
+      .concat(pts)
+      .concat([{ x: +(last.x + back * 0.7).toFixed(1), y: h, t: last.t, lead: true }]);
+    return { pts, all };
   }
 
   function roadBuild() {
@@ -1454,23 +1483,14 @@
     svg.setAttribute('width', w);
     svg.setAttribute('height', h);
 
-    const nodes = roadNodes();
-    road.pts = nodes.map(n => {
-      const r = n.el.getBoundingClientRect();
-      const rr = n.row.getBoundingClientRect();
-      return {
-        x: +(r.left - box.left + r.width / 2).toFixed(1),
-        y: +(r.top - box.top + r.height / 2).toFixed(1),
-        top: +(rr.top - box.top).toFixed(1),
-        bottom: +(rr.bottom - box.top).toFixed(1),
-        t: n.t
-      };
-    });
+    const geo = roadPts();
+    road.pts = geo.pts;
+    road.all = geo.all;
 
     let d = '';
     const segs = [];
-    for (let i = 0; i < road.pts.length - 1; i++) {
-      const seg = roadLeg(road.pts[i], road.pts[i + 1]);
+    for (let i = 0; i < road.all.length - 1; i++) {
+      const seg = roadLeg(road.all[i], road.all[i + 1]);
       segs.push(seg);
       d += seg;
     }
@@ -1488,7 +1508,7 @@
     road.total = road.lens.reduce((a, b) => a + b, 0);
 
     let fill = 0;
-    for (let i = 0; i < road.lens.length; i++) fill += road.lens[i] * (road.pts[i] ? road.pts[i].t : 0);
+    for (let i = 0; i < road.lens.length; i++) fill += road.lens[i] * (road.all[i] ? road.all[i].t : 0);
     road.fill = fill;
 
     if (!road.drawn) road.f = roadDrawFraction();
@@ -1518,9 +1538,9 @@
 
   function roadFill() {
     if (!road.el || !road.total) return;
-    const nodes = roadNodes();
+    const all = roadPts().all;
     let fill = 0;
-    for (let i = 0; i < road.lens.length; i++) fill += road.lens[i] * (nodes[i] ? nodes[i].t : 0);
+    for (let i = 0; i < road.lens.length; i++) fill += road.lens[i] * (all[i] ? all[i].t : 0);
     road.fill = fill;
     roadPaint();
   }
