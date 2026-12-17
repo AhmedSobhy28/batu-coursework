@@ -1478,7 +1478,10 @@ html[data-theme="dark"] .route-base{stroke:color-mix(in srgb,var(--ink) 30%,tran
   flex:0 0 auto;padding:0;
 }
 .week[data-side="r"] .week-side{right:auto;left:0;justify-content:flex-start}
-.week-side .bar{width:54px;flex:0 0 auto}
+.week-side .bar{
+  width:54px;flex:0 0 auto;
+  background:color-mix(in srgb,var(--muted) 34%,transparent);
+}
 
 /* the filled node carries its number: heavier digits, less green around them */
 .week.is-here .week-num{
