@@ -296,14 +296,23 @@
           <span>${esc(f.courseCode)} · ${esc(f.weekTitle)}</span>
           <span>${f.ext === 'link' ? 'watch link' : (f.ext || 'file')}</span>
         </div>
-        <div class="peek-state${done ? ' done' : ''}"><i></i>${done ? 'done' : 'not done yet'}</div>`;
+        <div class="peek-state${done ? ' done' : ''}"><i></i>${done ? 'done' : 'not done yet'}</div>
+        <div class="peek-act"><span>${f.kind === 'link' ? 'Watch' : 'Open'}</span><span aria-hidden="true">↗</span></div>`;
       const r = row.getBoundingClientRect();
       peek.hidden = false;
-      const h = peek.offsetHeight || 140;
-      const below = r.top - h - 18 < 110;
+      const w = peek.offsetWidth || 288;
+      const h = peek.offsetHeight || 176;
+      const m = 14, gap = 8, headLimit = 78;
+      let top = r.bottom + gap, below = true;
+      if (top + h > window.innerHeight - m) {
+        const above = r.top - h - gap;
+        if (above > headLimit) { top = above; below = false; }
+        else { top = Math.max(headLimit, window.innerHeight - h - m); }
+      }
+      const left = Math.min(window.innerWidth - w - m, Math.max(m, r.left + 62));
       peek.classList.toggle('below', below);
-      peek.style.left = Math.min(window.innerWidth - 286, Math.max(14, r.left + 64)) + 'px';
-      peek.style.top = (below ? r.bottom + 8 : Math.max(90, r.top - 10)) + 'px';
+      peek.style.left = left + 'px';
+      peek.style.top = top + 'px';
       requestAnimationFrame(() => peek.classList.add('in'));
     };
     document.addEventListener('pointerover', (e) => {
@@ -1429,7 +1438,7 @@
   function buildWaves(ctx, out, buf) {
     const src = loopNoise(ctx, buf);
     const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 780; lp.Q.value = 0.5;
-    const g = ctx.createGain(); g.gain.value = 0.17;
+    const g = ctx.createGain(); g.gain.value = 0.21;
     src.connect(lp); lp.connect(g); g.connect(out);
     const lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 0.075;
     const lg = ctx.createGain(); lg.gain.value = 0.14;
@@ -1443,7 +1452,7 @@
   function buildBirds(ctx, out, buf) {
     const src = loopNoise(ctx, buf);
     const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1100; bp.Q.value = 0.5;
-    const g = ctx.createGain(); g.gain.value = 0.045;
+    const g = ctx.createGain(); g.gain.value = 0.16;
     src.connect(bp); bp.connect(g); g.connect(out);
     const chirp = () => {
       if (!amb.running || !amb.ctx) return;
@@ -1461,7 +1470,7 @@
         o.frequency.exponentialRampToValueAtTime(base * 1.32, at + dur * 0.45);
         o.frequency.exponentialRampToValueAtTime(base * 0.88, at + dur);
         eg.gain.setValueAtTime(0.0001, at);
-        eg.gain.exponentialRampToValueAtTime(0.08 + Math.random() * 0.06, at + 0.008);
+        eg.gain.exponentialRampToValueAtTime(0.17 + Math.random() * 0.1, at + 0.008);
         eg.gain.exponentialRampToValueAtTime(0.0001, at + dur);
         o.connect(eg);
         if (pn) { eg.connect(pn); pn.connect(out); } else { eg.connect(out); }

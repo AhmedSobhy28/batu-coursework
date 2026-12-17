@@ -772,7 +772,7 @@ html[data-theme="dark"] .aura{mix-blend-mode:screen;opacity:.7}
 @media (max-width:1080px){.spine{display:none}}
 
 .cursor-ring{
-  position:fixed;left:0;top:0;z-index:200;pointer-events:none;
+  position:fixed;left:0;top:0;z-index:55;pointer-events:none;
   width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;
   border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
   opacity:0;transition:opacity .35s var(--ease),width .3s var(--ease-out),
@@ -797,15 +797,21 @@ html[data-theme="dark"] .aura{mix-blend-mode:screen;opacity:.7}
 .week:hover .week-head{transform:translateX(3px)}
 
 .peek{
-  position:fixed;z-index:85;width:270px;pointer-events:none;
-  padding:13px 15px 14px;border:1px solid var(--line-2);border-radius:var(--r-md);
+  position:fixed;z-index:85;width:288px;pointer-events:none;
+  padding:13px 15px 0;border:1px solid var(--line-2);border-radius:var(--r-md);
   background:var(--surface-2);box-shadow:var(--shadow-2);
-  opacity:0;transform:translateY(calc(-100% + 8px)) scale(.985);
+  opacity:0;transform:translateY(-6px) scale(.985);
   transition:opacity .16s var(--ease),transform .3s var(--ease-out);
 }
-.peek.in{opacity:1;transform:translateY(-100%) scale(1)}
-.peek.below{transform:translateY(-8px) scale(.985)}
-.peek.below.in{transform:translateY(0) scale(1)}
+.peek.in{opacity:1;transform:none}
+.peek.below{transform:translateY(6px) scale(.985)}
+.peek.below.in{transform:none}
+.peek-act{
+  margin:11px -15px 0;padding:9px 15px 10px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--accent);
+}
 .peek-kind{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--kind,var(--faint))}
 .peek-title{font-family:var(--font-display);font-size:19px;line-height:1.15;margin-top:6px;letter-spacing:-.01em}
 .peek-meta{margin-top:10px;display:grid;gap:4px;font-family:var(--font-mono);font-size:10px;
