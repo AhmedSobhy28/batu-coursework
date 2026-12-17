@@ -1747,3 +1747,13 @@ html[data-theme="dark"] .toolbar{background:color-mix(in srgb,var(--bg) 80%,var(
   .toolbar .chip{padding:0 10px;gap:6px;font-size:11.5px}
   .toolbar .chip .n{font-size:9.5px}
 }
+/* on a phone the labels give way so the field stays usable on one line */
+@media (max-width:600px){
+  .toolbar #foldLabel{display:none}
+  .toolbar #filterBtn > span:nth-child(2){display:none}
+  .toolbar .tool-btn{padding:0 9px}
+  .toolbar .search{flex:1 1 130px}
+}
+@media (max-width:600px){
+  .toolbar .chips{flex:1 1 60px}
+}
