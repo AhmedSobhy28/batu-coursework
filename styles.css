@@ -1456,3 +1456,64 @@ html[data-theme="dark"] .route-base{stroke:color-mix(in srgb,var(--ink) 30%,tran
   .week[data-side="r"] .week-title{justify-content:flex-start}
   .focusbar{position:static}
 }
+
+/* ============================================================
+   Round 6: one week = one object, sitting at its station
+   ============================================================ */
+.week{padding:3px 0 7px}
+.week-head{
+  position:relative;
+  display:grid;
+  width:min(560px,56%);
+  grid-template-columns:var(--lane) minmax(0,1fr);
+  gap:0 16px;
+  align-items:start;
+}
+.week[data-side="l"] .week-head{margin-right:auto}
+.week[data-side="r"] .week-head{margin-left:auto;grid-template-columns:minmax(0,1fr) var(--lane)}
+.week-focus{grid-column:1/-1;grid-row:1}
+.week-side{
+  position:absolute;right:0;bottom:1px;left:auto;top:auto;
+  display:flex;align-items:center;gap:10px;
+  flex:0 0 auto;padding:0;
+}
+.week[data-side="r"] .week-side{right:auto;left:0;justify-content:flex-start}
+.week-side .bar{width:54px;flex:0 0 auto}
+
+/* the filled node carries its number: heavier digits, less green around them */
+.week.is-here .week-num{
+  padding:3px 7px;
+  font-weight:600;
+  letter-spacing:.01em;
+  box-shadow:0 0 0 3px var(--accent-soft),0 0 0 1px var(--accent);
+}
+
+/* a file row starts at its node, and the node is ticked into the row */
+.files{margin:12px 0 0 0}
+.file-row{
+  margin-left:calc(var(--file-lane) - 12px);
+  padding:9px 12px 9px 44px;
+}
+.file-row .check,.file-row .check-link{left:12px;background:var(--bg)}
+.file-row .check{width:19px;height:19px;margin-top:-9.5px;border-radius:6px}
+.file-row::after{
+  content:"";position:absolute;left:31px;top:50%;width:13px;height:1.5px;margin-top:-.75px;
+  background:var(--line-2);pointer-events:none;
+}
+.file-row.is-done::after{background:var(--accent)}
+.file-row::before{left:0;top:8px;bottom:8px}
+.file-row:hover .check::after{background:var(--accent)}
+
+@media (max-width:900px){
+  .week-head{width:auto;margin:0}
+  .week[data-side="r"] .week-head{margin:0}
+  .week-side,.week[data-side="r"] .week-side{
+    position:static;grid-column:1/-1;grid-row:2;
+    justify-content:flex-start;
+    padding:4px 0 0 0;margin-left:calc(var(--lane) + 12px);
+  }
+  .week-side .bar{width:auto;flex:1 1 auto;max-width:140px}
+}
+@media (max-width:600px){
+  .week-side,.week[data-side="r"] .week-side{padding-top:6px;margin-left:calc(var(--lane) + 12px)}
+}
