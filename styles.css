@@ -124,7 +124,7 @@ kbd{
 .masthead{
   position:sticky;top:0;z-index:60;
   border-bottom:1px solid var(--line);
-  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  background:var(--bg);
   backdrop-filter:blur(14px) saturate(140%);
   -webkit-backdrop-filter:blur(14px) saturate(140%);
 }
@@ -289,7 +289,7 @@ main{max-width:var(--max);margin:0 auto;padding:44px var(--pad) 140px;min-height
 .toolbar{
   position:sticky;top:68px;z-index:30;display:flex;align-items:center;gap:12px;
   padding:13px 0;border-bottom:1px solid var(--line);
-  background:color-mix(in srgb,var(--bg) 96%,transparent);
+  background:var(--bg);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 }
 .search{display:flex;align-items:center;gap:9px;flex:1 1 240px;min-width:0;max-width:340px;
