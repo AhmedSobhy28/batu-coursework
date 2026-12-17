@@ -1,12 +1,13 @@
 {
  "schema": 2,
- "generated": "2026-12-17T13:57:28Z",
+ "generated": "2026-12-17T14:22:29Z",
  "term": "2026/2027",
  "source": "batechu.com/lms",
  "counts": {
   "courses": 7,
   "weeks": 53,
-  "files": 134
+  "files": 134,
+  "links": 6
  },
  "courses": [
   {
@@ -265,6 +266,13 @@
        "kind": "sheet",
        "url": "https://batechu.com/files/materials/OEfaPQqsf9hAdwVS0wZ8A6Qh1ZGFANGyGQn5sWzD.pdf",
        "ext": "pdf"
+      },
+      {
+       "id": "f8dc15a37fde",
+       "title": "video",
+       "kind": "link",
+       "url": "https://youtu.be/C-d1jeDQis8?si=I9hSoatPYAOWdZdk",
+       "ext": "link"
       }
      ]
     },
@@ -287,6 +295,20 @@
        "kind": "lecture",
        "url": "https://batechu.com/files/materials/0awMInYVYYEY7dEtiAdWDPP9yHhLppPx8UUZlVaV.pdf",
        "ext": "pdf"
+      },
+      {
+       "id": "f098bd0addc8",
+       "title": "Video part1",
+       "kind": "link",
+       "url": "https://youtu.be/Qr_5r4oVk1g?si=J4wlIzruUTFhSGsy",
+       "ext": "link"
+      },
+      {
+       "id": "fcf489710e1a",
+       "title": "Video part2",
+       "kind": "link",
+       "url": "https://youtu.be/pjzKGk6DsMI?si=-0dZwg7G4RG2l7Zx",
+       "ext": "link"
       }
      ]
     }
@@ -892,6 +914,20 @@
        "kind": "assignment",
        "url": "https://batechu.com/files/materials/3WOVKFsKii4YUGeUeOolxuPsITWjYVqAUP7DF1Dv.pdf",
        "ext": "pdf"
+      },
+      {
+       "id": "f06ccb0f153a",
+       "title": "Swing in Java - GUI",
+       "kind": "link",
+       "url": "https://www.youtube.com/playlist?list=PLhiFu-f80eo9sLKqZ-lwvAf1i9zY7RAQs",
+       "ext": "link"
+      },
+      {
+       "id": "f3e7a89e7fb1",
+       "title": "JavaFX IntelliJ IDEA دورة",
+       "kind": "link",
+       "url": "https://www.youtube.com/playlist?list=PLhiFu-f80eo8DQKvzFn81AA30L7dk57iE",
+       "ext": "link"
       }
      ]
     },
@@ -1379,6 +1415,13 @@
        "kind": "assignment",
        "url": "https://batechu.com/files/materials/EsTJcRh6XKy2Za9AX1EGlJQ3rZGLAIIZ60xknAIz.pdf",
        "ext": "pdf"
+      },
+      {
+       "id": "f5615007f956",
+       "title": "DNS- Lec-Link",
+       "kind": "link",
+       "url": "https://drive.google.com/file/d/18filOTA-jQYFqkZ0IJH_rer8kScZMIli/view?usp=sharing",
+       "ext": "link"
       }
      ]
     },
@@ -1416,7 +1459,7 @@
   {
    "slug": "hkok-alansan-o-kanon-alaaml-almsry-1",
    "code": "HR",
-   "name": "Human Rights & Labour Law",
+   "name": "حقوق الانسان و قانون العمل المصري",
    "weeks": []
   }
  ]
