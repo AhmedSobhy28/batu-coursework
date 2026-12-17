@@ -560,14 +560,19 @@
         <span class="n">${counts[k] || 0}</span>
       </button>`).join('');
 
-    const weeks = c.weeks.map(w => {
+    const hereSlug = (c.weeks.find(w => weekProgress(w).pct < 100) || c.weeks[c.weeks.length - 1] || {}).slug;
+    /* a first visit shows the route, not ten open weeks: everything folds
+       except the week you are on, until you fold something yourself */
+    const hasFoldPref = LS.get('cw.collapsed', null) !== null;
+    const weeks = c.weeks.map((w, wi) => {
       const wp = weekProgress(w);
-      const collapsed = state.collapsed.has(w.slug);
+      const collapsed = hasFoldPref ? state.collapsed.has(w.slug) : w.slug !== hereSlug;
       const focused = state.focusWeek === w.slug;
+      const side = wi % 2 === 0 ? 'l' : 'r';
       const sub = w.topic ? esc(w.topic) : kindSummary(w);
       const files = w.files.map((f, fi) => fileRowHTML(f, fi, w)).join('');
       return `
-      <section class="week${collapsed ? ' is-collapsed' : ''}${focused ? ' is-focused' : ''}" id="wk-${w.slug}" data-week="${w.slug}">
+      <section class="week${collapsed ? ' is-collapsed' : ''}${focused ? ' is-focused' : ''}${hereSlug === w.slug ? ' is-here' : ''}" id="wk-${w.slug}" data-week="${w.slug}" data-side="${side}" data-wp="${wp.pct}">
         <div class="week-head">
           <button class="week-focus" type="button" aria-expanded="${!collapsed}" aria-controls="wkf-${w.slug}"
                   title="${focused ? 'Show every week again' : 'Focus this week, collapsing the rest'}">
@@ -576,7 +581,6 @@
               <span class="week-title">${esc(w.title)} <span class="tag">${wp.total} file${wp.total === 1 ? '' : 's'}${wp.links ? ` + ${wp.links} link${wp.links === 1 ? '' : 's'}` : ''}</span></span>
               <span class="week-sub">${sub}</span>
             </span>
-            <span class="leader" aria-hidden="true"></span>
           </button>
           <div class="week-side">
             <div class="bar" aria-hidden="true"><i style="--p:${wp.pct}%"></i></div>
@@ -636,7 +640,13 @@
       </div>
       ${focusBarHTML(c)}
       ${courseNewBanner(c)}
-      ${c.weeks.length ? `<div class="weeks" id="weeks">${weeks}</div>` : `
+      ${c.weeks.length ? `<div class="road" id="road">
+        <svg class="route" id="route" aria-hidden="true" focusable="false">
+          <path class="route-base" id="routeBase" d=""></path>
+          <path class="route-done" id="routeDone" d=""></path>
+        </svg>
+        <div class="weeks" id="weeks">${weeks}</div>
+      </div>` : `
         <div class="empty">
           <div class="display">Nothing posted here yet.</div>
           <p>When the lecturer uploads the first file, it appears here on the next sync.</p>
@@ -767,6 +777,7 @@
         if (collapse) state.collapsed.add(slug); else state.collapsed.delete(slug);
         LS.set('cw.collapsed', [...state.collapsed]);
         updateFoldBtn();
+        roadSettle();
         sfx('move');
       };
     });
@@ -852,6 +863,7 @@
       });
       LS.set('cw.collapsed', [...state.collapsed]);
       updateFoldBtn();
+      roadSettle();
       toast(fold ? 'Every week folded' : 'Every week open again');
       sfx('move');
     };
@@ -865,6 +877,17 @@
     refreshFilterUI();
     updateFoldBtn();
     if (state.focusWeek) setFocusWeek(state.focusWeek, true);
+    road.drawn = LS.get('cw.drawn', []).indexOf(course.slug) >= 0;
+    road.auto = false;
+    roadBuild();
+    window.addEventListener('scroll', roadOnScroll, { passive: true });
+    if (!road._resize) {
+      road._resize = () => {
+        clearTimeout(road._rt);
+        road._rt = setTimeout(() => { if (document.getElementById('road')) roadBuild(); }, 160);
+      };
+      window.addEventListener('resize', road._resize);
+    }
   }
 
   function updateFoldBtn() {
@@ -925,6 +948,7 @@
     } else if (emptyEl) emptyEl.remove();
     state.sel = -1;
     updateFilterCount();
+    roadBuild();
   }
 
   function selectRow(row) {
@@ -952,6 +976,9 @@
     btn.setAttribute('aria-pressed', String(nowDone));
     btn.setAttribute('aria-label', `Mark ${f.title} ${nowDone ? 'not done' : 'done'}`);
     updateProgress();
+    const wkEl = row.closest('.week');
+    if (wkEl && w) wkEl.dataset.wp = String(weekProgress(w).pct);
+    roadFill();
     sfx('check');
 
     if (nowDone && c) {
@@ -1071,6 +1098,7 @@
     const frag = document.createDocumentFragment();
     rows.forEach(r => frag.appendChild(r));
     box.appendChild(frag);
+    roadBuild();
   }
 
   function paintFpanel() {
@@ -1200,6 +1228,7 @@
     });
 
     updateFoldBtn();
+    roadSettle();
     const bar = $('#focusBar');
     if (bar) bar.hidden = !slug;
     const nm = $('#focusBarName');
@@ -1336,6 +1365,7 @@
         });
         LS.set('cw.collapsed', [...state.collapsed]);
         updateFoldBtn();
+        roadSettle();
         sfx('move');
         return;
       }
@@ -1355,6 +1385,187 @@
       if (e.target.closest && (e.target.closest('#pop') || e.target.closest('[data-pct]'))) return;
       closePop();
     });
+  }
+
+  /* ------------------------------------------------------------
+     The road: one route through every week node and file node
+     Vertical runs stay in the gutters, horizontal runs in the gaps
+     between rows, so the line never crosses a word.
+     ------------------------------------------------------------ */
+  const road = { el: null, svg: null, base: null, done: null, pts: [], lens: [], total: 0, fill: 0, f: 1, drawn: false, auto: false, raf: 0 };
+
+  function roadNodes() {
+    const out = [];
+    const weeksEl = $('#weeks');
+    if (!weeksEl) return out;
+    $$('.week', weeksEl).forEach(wk => {
+      if (wk.style.display === 'none') return;
+      const num = wk.querySelector('.week-num');
+      const head = wk.querySelector('.week-head');
+      if (!num || !head) return;
+      out.push({
+        el: num, row: head, t: Number(wk.dataset.wp || 0) / 100, kind: 'week'
+      });
+      if (wk.classList.contains('is-collapsed')) return;
+      $$('.file-row', wk).forEach(row => {
+        if (row.style.display === 'none' || !row.offsetParent) return;
+        const box = row.querySelector('.check');
+        if (!box) return;
+        out.push({ el: box, row: row, t: state.done.has(row.dataset.id) ? 1 : 0, kind: 'file' });
+      });
+    });
+    return out;
+  }
+
+  function roadCubic(a, b) {
+    const dy = b.y - a.y;
+    const c1y = a.y + dy * 0.46;
+    const c2y = b.y - dy * 0.46;
+    return 'M' + a.x + ',' + a.y + 'C' + a.x + ',' + c1y + ' ' + b.x + ',' + c2y + ' ' + b.x + ',' + b.y;
+  }
+
+  function roadLeg(a, b) {
+    const dx = b.x - a.x;
+    if (Math.abs(dx) <= 90) return roadCubic(a, b);
+    const ym = (a.bottom + b.top) / 2;
+    const sgn = dx > 0 ? 1 : -1;
+    const r = Math.max(4, Math.min(16, Math.abs(ym - a.y) * 0.7, Math.abs(b.y - ym) * 0.7, Math.abs(dx) * 0.4));
+    return 'M' + a.x + ',' + a.y
+      + 'L' + a.x + ',' + (ym - r)
+      + 'Q' + a.x + ',' + ym + ' ' + (a.x + sgn * r) + ',' + ym
+      + 'L' + (b.x - sgn * r) + ',' + ym
+      + 'Q' + b.x + ',' + ym + ' ' + b.x + ',' + (ym + r)
+      + 'L' + b.x + ',' + b.y;
+  }
+
+  function roadBuild() {
+    const el = $('#road');
+    const svg = $('#route');
+    const base = $('#routeBase');
+    const done = $('#routeDone');
+    if (!el || !svg || !base || !done) return;
+    road.el = el; road.svg = svg; road.base = base; road.done = done;
+
+    const box = el.getBoundingClientRect();
+    const w = Math.round(box.width);
+    const h = Math.round(box.height);
+    if (!w || !h) return;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    svg.setAttribute('width', w);
+    svg.setAttribute('height', h);
+
+    const nodes = roadNodes();
+    road.pts = nodes.map(n => {
+      const r = n.el.getBoundingClientRect();
+      const rr = n.row.getBoundingClientRect();
+      return {
+        x: +(r.left - box.left + r.width / 2).toFixed(1),
+        y: +(r.top - box.top + r.height / 2).toFixed(1),
+        top: +(rr.top - box.top).toFixed(1),
+        bottom: +(rr.bottom - box.top).toFixed(1),
+        t: n.t
+      };
+    });
+
+    let d = '';
+    const segs = [];
+    for (let i = 0; i < road.pts.length - 1; i++) {
+      const seg = roadLeg(road.pts[i], road.pts[i + 1]);
+      segs.push(seg);
+      d += seg;
+    }
+    base.setAttribute('d', d);
+    done.setAttribute('d', d);
+
+    const meas = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    meas.setAttribute('fill', 'none');
+    svg.appendChild(meas);
+    road.lens = segs.map(seg => {
+      meas.setAttribute('d', seg);
+      try { return meas.getTotalLength(); } catch (e) { return 0; }
+    });
+    meas.remove();
+    road.total = road.lens.reduce((a, b) => a + b, 0);
+
+    let fill = 0;
+    for (let i = 0; i < road.lens.length; i++) fill += road.lens[i] * (road.pts[i] ? road.pts[i].t : 0);
+    road.fill = fill;
+
+    if (!road.drawn) road.f = roadDrawFraction();
+    roadPaint();
+    roadAutoScroll();
+  }
+
+  function roadDrawFraction() {
+    if (!road.el) return 1;
+    const r = road.el.getBoundingClientRect();
+    if (!r.height) return 1;
+    const seen = (window.innerHeight * 0.82 - r.top) / r.height;
+    return Math.max(0, Math.min(1, seen));
+  }
+
+  function roadPaint() {
+    if (!road.base || !road.done) return;
+    const total = road.total;
+    if (!total) return;
+    const f = road.drawn ? 1 : road.f;
+    const visible = Math.min(road.fill, total * f);
+    road.base.setAttribute('stroke-dasharray', total + ' ' + total);
+    road.base.setAttribute('stroke-dashoffset', String(total * (1 - f)));
+    road.done.setAttribute('stroke-dasharray', total + ' ' + total);
+    road.done.setAttribute('stroke-dashoffset', String(total - visible));
+  }
+
+  function roadFill() {
+    if (!road.el || !road.total) return;
+    const nodes = roadNodes();
+    let fill = 0;
+    for (let i = 0; i < road.lens.length; i++) fill += road.lens[i] * (nodes[i] ? nodes[i].t : 0);
+    road.fill = fill;
+    roadPaint();
+  }
+
+  function roadScroll() {
+    if (!road.el || road.drawn) return;
+    road.f = roadDrawFraction();
+    roadPaint();
+    if (road.f >= 1) {
+      road.drawn = true;
+      const slug = state.route.course && state.route.course.slug;
+      if (slug) {
+        const seen = new Set(LS.get('cw.drawn', []));
+        seen.add(slug);
+        LS.set('cw.drawn', [...seen]);
+      }
+      window.removeEventListener('scroll', roadOnScroll);
+      roadPaint();
+    }
+  }
+  function roadOnScroll() {
+    if (road.raf) return;
+    road.raf = requestAnimationFrame(() => { road.raf = 0; roadScroll(); });
+  }
+
+  function roadSettle() {
+    roadBuild();
+    if (reduced()) return;
+    [90, 220, 380].forEach(ms => setTimeout(() => { if (document.getElementById('road')) roadBuild(); }, ms));
+  }
+
+  function roadAutoScroll() {
+    if (road.auto || !road.el) return;
+    road.auto = true;
+    if (state.route.week) return;
+    const c = state.route.course;
+    if (!c) return;
+    let target = c.weeks.find(w => weekProgress(w).pct < 100);
+    if (!target) target = c.weeks[c.weeks.length - 1];
+    if (!target) return;
+    if (c.weeks.indexOf(target) < 1) return;
+    const el = document.getElementById('wk-' + target.slug);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - Math.round(window.innerHeight * 0.32);
+    window.scrollTo({ top: Math.max(0, top), behavior: reduced() ? 'auto' : 'smooth' });
   }
 
   /* ------------------------------------------------------------

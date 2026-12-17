@@ -1338,3 +1338,121 @@ html[data-theme="dark"] .aura{mix-blend-mode:screen;opacity:.85}
 /* the caret rotates once, on the glyph, not twice */
 .week.is-collapsed .week-caret{transform:none}
 .week.is-collapsed .week-caret svg{transform:rotate(-90deg)}
+
+/* ============================================================
+   The road: weeks and files as nodes on one route
+   ============================================================ */
+.road{position:relative;--lane:44px;--file-lane:88px}
+.route{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:0;overflow:visible;
+}
+.route-base{fill:none;stroke:var(--line-2);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.route-done{
+  fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;
+  transition:stroke-dashoffset .6s var(--ease-out);
+}
+html[data-theme="dark"] .route-base{stroke:#2f3536}
+html[data-theme="dark"] .route-done{stroke:var(--accent);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 40%,transparent))}
+.weeks{position:relative;z-index:1}
+
+.week{border-bottom:0;padding:6px 0 10px;transition:none}
+.week-head{display:flex;align-items:flex-start;gap:18px;padding:0;cursor:default}
+.week-focus{
+  flex:1 1 auto;min-width:0;display:grid;grid-template-columns:var(--lane) minmax(0,1fr);
+  gap:18px;align-items:start;padding:0;border:0;background:none;text-align:left;cursor:pointer;
+}
+.week[data-side="r"] .week-focus{grid-template-columns:minmax(0,1fr) var(--lane)}
+.week[data-side="r"] .week-num{grid-column:2;grid-row:1}
+.week[data-side="r"] .week-main{grid-column:1;grid-row:1}
+.week-num{
+  justify-self:center;position:relative;z-index:2;
+  display:inline-block;width:max-content;
+  padding:5px 9px;border-radius:12px;
+  background:var(--bg);box-shadow:0 0 0 1.5px var(--line-2);
+  font-size:26px;line-height:1;color:var(--muted);
+  transition:color .2s var(--ease),box-shadow .2s var(--ease),background .2s var(--ease);
+}
+.week:hover .week-num{color:var(--ink);box-shadow:0 0 0 1.5px var(--line-2),0 4px 14px -8px rgba(21,20,15,.5)}
+.week.is-here .week-num{
+  color:var(--accent-ink);background:var(--accent);
+  box-shadow:0 0 0 4px var(--accent-soft),0 0 0 1.5px var(--accent);
+}
+.week.is-focused .week-num{color:var(--accent);box-shadow:0 0 0 1.5px var(--accent)}
+.week-focus:hover .week-title{color:var(--accent)}
+.week-main{min-width:0;padding-top:3px}
+.week-title{font-size:17px;transition:color .15s}
+.week-sub{margin-top:5px}
+.week-side{flex:0 0 168px;display:flex;align-items:center;gap:12px;padding-top:9px}
+
+.files{margin:0;border-top:0}
+.file-row{
+  grid-template-columns:minmax(0,1fr) auto;gap:14px;
+  padding:9px 12px 9px calc(var(--file-lane) + 24px);
+  border-bottom:0;border-radius:12px;position:relative;
+}
+.file-row .check{position:absolute;left:var(--file-lane);top:50%;margin-top:-8.5px;z-index:2}
+.file-row .check-link{position:absolute;left:var(--file-lane);top:50%;margin-top:-8.5px}
+.file-row:hover{transform:none;box-shadow:none;background:color-mix(in srgb,var(--surface) 85%,transparent)}
+.file-row:hover .file-main,.file-row.is-sel .file-main{transform:translateX(3px)}
+.file-main{transition:transform .18s var(--ease-out)}
+.file-row.is-sel{box-shadow:inset 2px 0 0 var(--accent)}
+.file-row::before{left:calc(var(--file-lane) - 14px);top:9px;bottom:9px}
+
+.week:not(.is-collapsed) .week-num{box-shadow:0 0 0 1.5px var(--accent-line)}
+
+@media (max-width:900px){
+  .road{--lane:34px;--file-lane:54px}
+  .week-focus{grid-template-columns:var(--lane) minmax(0,1fr);gap:12px}
+  .week[data-side="r"] .week-focus{grid-template-columns:var(--lane) minmax(0,1fr)}
+  .week[data-side="r"] .week-num{grid-column:1;grid-row:1}
+  .week[data-side="r"] .week-main{grid-column:2;grid-row:1}
+  .week-num{font-size:20px;padding:4px 7px;border-radius:10px}
+  .week-side{flex-basis:0;flex-wrap:wrap;justify-content:flex-end}
+}
+@media (max-width:600px){
+  .road{--lane:26px;--file-lane:40px}
+  .week-head{flex-wrap:wrap}
+  .week-focus{flex:1 1 100%}
+  .week-side{flex:1 1 100%;padding-left:calc(var(--lane) + 12px);padding-top:6px}
+  .week-num{font-size:17px;padding:3px 6px}
+  .file-row{padding-left:calc(var(--file-lane) + 16px)}
+}
+
+/* ============================================================
+   His mark
+   ============================================================ */
+.brand-mark{
+  position:relative;display:grid;place-items:center;
+  width:28px;height:24px;flex:0 0 auto;background:none;border-radius:0;
+}
+.brand-mark .mark{grid-area:1/1;width:auto;height:24px;display:block}
+.brand-mark .mark-cream{display:none}
+html[data-theme="dark"] .brand-mark .mark-navy{display:none}
+html[data-theme="dark"] .brand-mark .mark-cream{display:block}
+.brand:hover .mark{transform:translateY(-1px)}
+.brand .mark{transition:transform .2s var(--ease)}
+@media (max-width:600px){
+  .brand-mark{width:26px;height:22px}
+  .brand-mark .mark{height:22px}
+}
+
+/* the route reads as a drawn line, not a hairline */
+.route-base{stroke:color-mix(in srgb,var(--ink) 26%,transparent);stroke-width:2.5}
+.route-done{stroke-width:3}
+html[data-theme="dark"] .route-base{stroke:color-mix(in srgb,var(--ink) 30%,transparent)}
+
+/* a right-hand station's label sits beside its node, not across the page */
+.week[data-side="r"] .week-main{text-align:right}
+.week[data-side="r"] .week-title{justify-content:flex-end}
+.week{padding:10px 0 20px}
+.brand-mark .mark{height:26px}
+.brand-mark{width:31px;height:26px}
+@media (max-width:600px){.brand-mark .mark{height:22px}.brand-mark{width:27px;height:22px}}
+
+/* one column on a phone: every station on the left, labels left-aligned */
+@media (max-width:900px){
+  .week[data-side="r"] .week-main{text-align:left}
+  .week[data-side="r"] .week-title{justify-content:flex-start}
+  .focusbar{position:static}
+}
