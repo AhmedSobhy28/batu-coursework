@@ -23,14 +23,13 @@
   /* Reveal animations hide rows until they run. Arm them here, and disarm on a
      timer that does not depend on app.js: if the script dies or the animation
      never fires, the page falls back to plain, fully visible content. */
-  root.classList.add('anim-on');
   setTimeout(function () { root.classList.remove('anim-on'); }, 2600);
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;450;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261217t1820">
+<link rel="stylesheet" href="styles.css?v=20261217t1835">
 </head>
 <body>
 
@@ -74,7 +73,7 @@
 
 <footer class="foot">
   <div class="foot-inner">
-    <span>Files pulled from <a href="https://batechu.com/lms" target="_blank" rel="noopener">BATU LMS</a> · <span id="synced">syncing</span> · <button type="button" class="foot-build" id="buildBtn" title="Copy the build id">build <b id="buildTag">20261217t1820</b></button></span>
+    <span>Files pulled from <a href="https://batechu.com/lms" target="_blank" rel="noopener">BATU LMS</a> · <span id="synced">syncing</span> · <button type="button" class="foot-build" id="buildBtn" title="Copy the build id">build <b id="buildTag">20261217t1835</b></button></span>
     <span class="foot-keys">
       <button type="button" id="helpBtn"><kbd>?</kbd> Shortcuts</button>
     </span>
@@ -269,6 +268,6 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="app.js?v=20261217t1820" defer></script>
+<script src="app.js?v=20261217t1835" defer></script>
 </body>
 </html>

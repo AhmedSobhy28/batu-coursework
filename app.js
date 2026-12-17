@@ -41,6 +41,8 @@
     'The work is the shortcut.'
   ];
 
+  let firstPaint = true;
+
   const state = {
     data: null,
     done: new Set(LS.get('cw.done', [])),
@@ -410,11 +412,22 @@
     state.focusWeek = null;
     state.query = '';
     const anchor = state.route.name === 'course' && state.route.week ? state.route.week : null;
+    const first = firstPaint;
+    firstPaint = false;
+    let done = false;
     const paint = () => {
+      if (done) return;
+      done = true;
       const root = document.documentElement;
-      clearTimeout(paint._t);
-      paint._t = setTimeout(() => root.classList.remove('anim-on'), 900);
-      root.classList.add('anim-on');
+      /* The first paint is a cold landing on a bookmarked link: nothing to
+         transition from and nothing to stagger, so paint it visible at once. */
+      if (first) {
+        root.classList.remove('anim-on');
+      } else {
+        clearTimeout(paint._t);
+        paint._t = setTimeout(() => root.classList.remove('anim-on'), 900);
+        root.classList.add('anim-on');
+      }
       const view = $('#view');
       view.innerHTML = state.route.name === 'home'
         ? homeHTML()
@@ -431,8 +444,12 @@
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
-    if (!anchor && document.startViewTransition && !reduced()) document.startViewTransition(paint);
-    else paint();
+    if (!first && !anchor && document.startViewTransition && !reduced()) {
+      document.startViewTransition(paint);
+      setTimeout(() => { if (!done) paint(); }, 700);
+    } else {
+      paint();
+    }
   }
 
   /* ------------------------------------------------------------
