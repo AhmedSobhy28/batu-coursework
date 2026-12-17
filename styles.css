@@ -1689,3 +1689,25 @@ html[data-theme="dark"] .route-base{stroke:color-mix(in srgb,var(--ink) 36%,tran
   .toolbar .search{flex:1 1 100%}
   .toolbar .toolbar-right{margin-left:0;flex:1 1 100%;justify-content:flex-end}
 }
+
+/* ============================================================
+   Round 9: the bar is one panel, and the page reads as one block.
+   ============================================================ */
+.toolbar{
+  background:color-mix(in srgb,var(--bg) 86%,var(--surface));
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:10px 12px 12px;
+  margin-top:12px;
+  box-shadow:0 1px 0 rgba(21,20,15,.02);
+}
+html[data-theme="dark"] .toolbar{background:color-mix(in srgb,var(--bg) 80%,var(--surface));box-shadow:none}
+.toolbar .search{background:var(--bg)}
+/* one rule per block: the header gives up its border, the panel is the boundary */
+.course-head{border-bottom:0;padding-bottom:12px}
+@media (min-width:1200px){
+  :root{--col:700px;--amp:112px;--famp:80px}
+  .week-main{max-width:186px}
+  .file-title{max-width:138px}
+  .road{padding-top:46px}
+}
