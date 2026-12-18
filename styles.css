@@ -1757,3 +1757,30 @@ html[data-theme="dark"] .toolbar{background:color-mix(in srgb,var(--bg) 80%,var(
 @media (max-width:600px){
   .toolbar .chips{flex:1 1 60px}
 }
+
+/* ============================================================
+   Round 11: hover adds a halo, nothing else.
+   The tick circle keeps its exact shape, fill and border; the kind
+   square does not change; the hit area never paints.
+   ============================================================ */
+.file-row:hover .check,
+.file-row:focus-visible .check{
+  background:var(--bg);
+  border-color:var(--line-2);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 10%,transparent),
+             0 0 14px 4px color-mix(in srgb,var(--accent) 20%,transparent);
+}
+.file-row.is-done:hover .check,
+.file-row.is-done:focus-visible .check{
+  background:var(--accent);
+  border-color:var(--accent);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 12%,transparent),
+             0 0 14px 4px color-mix(in srgb,var(--accent) 22%,transparent);
+}
+.file-row:hover .check::after,
+.file-row.is-done:hover .check::after{background:transparent}
+.file-row:hover:not(.is-done) .file-kind{opacity:1}
+.file-row.is-done:hover .file-kind{opacity:.6}
+/* the PDF/kind tag beside the title keeps its rest colour on row hover
+   (its own :hover still tints it, because that is the tag's own control) */
+.file-row:hover .file-ext:not(:hover){color:var(--faint);background:none;border-color:transparent}
