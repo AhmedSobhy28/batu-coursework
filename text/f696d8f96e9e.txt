@@ -1,0 +1,59 @@
+Information Technology Department
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course: Computer Architecture  Lecturers: Dr. ………..
+Semester: 1st term 2025/2026.  Assistant: Eng ………., Eng……….,
+
+  Tutorial 1: Computer Architecture
+
+Q1. Choose the correct answer:
+
+1. What does computer architecture involve?
+ A. Logic
+ B. Physical Components
+ C. Data storage
+ D. Control
+
+2. What is one of the basic functions a computer can perform?
+ A. Data processing
+ B. Data encryption
+ C. Data visualization
+ D. Data analysis
+
+3. What is the purpose of the control unit in a computer?
+ A. To manage the computer's resources
+ B. To store data
+ C. To process data
+ D. To communicate with peripherals
+
+4. What is the IBM System/370 architecture known for?
+ A. Being introduced in 1970
+ B. Being the first computer
+ C. Having no upgrade options
+ D. Being a personal computer
+
+5. What is one objective of the course mentioned in the document?
+ A. Explain computer arithmetic hardware blocks
+ B. Design video games
+ C. Create mobile applications
+  Page 1 of 2
+
+  Information Technology Department
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+ D. Develop web pages
+________________________________________________________________________
+
+Q1. Answer the following questions:
+
+1. What are the four basic functions that a computer can perform?
+
+2. What is the significance of the IBM System/370 architecture introduced in 1970?
+
+3. Explain the difference between computer architecture and computer organization.
+
+4. What are the objectives of the course as outlined in the document?
+
+5. Why is it important to study computer organization and architecture?
+
+  Page 2 of 2

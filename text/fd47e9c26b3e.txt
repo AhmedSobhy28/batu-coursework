@@ -1,0 +1,179 @@
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course Title:  Lecturers: Prof. Mohamed E. NASSAR – Prof. Osama EL NAHASS
+Microprocessor  Prof. Hayman EL SAYED
+Course Code: ITS505  Assistant: Eng. Mohamed EL-FAYOUMI – Eng. Moustafa ABD EL WAHAB
+Semester: Fall 2025  Eng. Abd El Fatah EL HEFNY – Eng. Belal ADEL
+
+  Tutorial 3: Addressing Modes
+  (1) Which of the following instructions cannot be coded in the 8086/88 assembly
+  language:
+  a.  MOV AX,27  b.  MOV AL,978
+  c.  MOV DS, 9BF2  d.  MOV CX, 397
+  e.  MOV ST,9516  f.  MOV CS, 3490
+  g.  MOV DS, BX  h.  MOV BX, CS
+  i.  MOV AX, DL
+
+  a) MOV AX, 27 …………………………. Legal
+  b) MOV AL, 978 ………………………… illegal
+  AL max = 255
+  c) MOV DS, 9BF2H ………………. illegal
+  Become of direct immediate to seg. Reg
+  d) MOV CX, 397 …………………………….legal
+  e)  MOV SI, 9516…………………..legal
+  f)  MOV CS, 3490 …………………..illegal  (immediate to seg .Req)
+  g)
+  h)  MOV BX, CS …………………….. legal
+  i)  MOV AX, DL ……………………. Illegal  ( not the same size )
+
+  (2) Suppose that DS = 0200H, BX = 0200H and DI = 0300H. Determine the data memory
+  address accessed by each of the following instructions:
+  a) MOV AL, [2000H]  b) MOV AL, [BX]  c) MOV [DI], AL
+  a) MOV AL, [2000H]
+  This will access the address
+  PA = DS * 10H + 2000H
+  = 02000
+  04000H
+  b) MOV AL, [BX]
+  PA = DS*10H +BX
+  = 02000H + 0200H
+  = 02200H
+  c) MOV [DI], AL
+  PA = DS * 10H + DI
+  = 02000 + 0300
+  Page 1 of 4
+
+ ‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  = 02300H
+
+  (3) Assume memory locations of the following contents: DS:6826= 48 and DS:6827=22.
+  Show the content of BX after the execution of the instruction MOV BX,[6826].
+  Missing
+
+  (4) If Ax= 3245H, BX= 5632H, CX= 672BH, CS= 2000H, SI= 62F4H, find the result of each
+  line of the following program: (the memory map is shown below)
+  1) MOV DS, AX  Memory location  Data
+  2) MOV SI, 100H  32557H  2DH
+  3) MOV BX, 04H  32556H  24H
+  4) ADD AX,[SI]  32555H  3CH
+  32554H  8BH
+  32553H  79H
+  32552H  6FH
+  32551H  6AH
+  32550H  34H
+
+Ax= 3245H, BX= 5632H, cx= 672BH, CS= 2000H, SI= 62F4H
+  1) MOV DS , AX
+  ❖ DS= 3245H
+  2) MOV SI, 0100H
+  ❖ SI = 0100H
+  3) MOV BX, 04H
+  ❖ BX = 0004H
+  4) ADD  AX, [SI]
+  ❖ PA=DS*𝟏𝟎𝑯 + SI
+
+  = 32450+ 62F4
+  = 𝟑𝟐𝟓𝟓𝟎𝑯
+  ❖ AX= 𝟔𝑨𝟑𝟒𝑯 + 𝟑𝟐𝟒𝟓𝑯
+
+  = 9C79H
+  (5) What is wrong in the following instructions?
+  a) MOV BL, CX  b) MOV CS, SS  c) MOV [BX],[DI]
+  d) MOV [BX], 10H
+  a) MOV BL,CX
+  Out of size, they are not the same size
+  b) MOV CS, SS
+  No movement from seg.register to another seg.reg.
+  Page 2 of 4
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  c) MOV [BX], [DI]
+  We can't move from memory location to another memory location.
+  d) MOV[BX], 10H
+  Assemble will be confused !!
+  To store only 10H in DS : BX
+  Or 0100 in DS : BX
+  DS : BX + 1
+
+  (6) Identify the addressing modes, the source, and the destination operands in the following
+  instructions:
+  a) MOV DI, [SI]  b) MOV[BX]+XYZ, CX  c) MOV [DI] XYZ, AH
+  d) PUSH CX  e) MOV AX, CX  f) POP CS
+  g) MOV AL, 'A'  h) MOV AL, [200H]  i) MOV [300H], BL
+  j) MOV[SI],BX  k) MOV[BX+10H], AX  l) MOV CX, [BP]+98H
+  m) MOV AX, [DI][SI]  n) MOV [BP][DI],AH  o) MOV BX, [SI+20][BP]
+  a) MOV DI, [SI]
+  Register in direct addressing mode
+  Source : DS: SI, DS:SI+1
+  Destination: DI
+  b) MOV[BX]+XYZ, CX
+  Register Relative addressing mode
+  Source : CX
+  Destination : DS: BX+XYZ
+  DS : BX +XYZ +1
+  c) MOV [DI] XYZ, AH
+  Register Relative addressing mode
+  Source:AH
+  Destination: DS : DI: XYZ
+  d) PUSH CX:
+  STACK memory addressing mode
+  Source : cx
+  Destination :  SS:SP-1
+  Stack
+  SS:SP-2
+  e) MOV AX, CX:
+  Register addressing mode
+  Source : CX
+  Destination: AX
+  f) POP CS
+  Il legal , we cannot POP
+  g) MOV AL, 'A':
+  Immediate: addressing mode
+  Source : immediate data
+  Destination :AX
+  Page 3 of 4
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  h) MOV AL, [200H]
+  Direct addressing mode
+  Source: DS:0200H
+  Destination: AL
+  i) MOV [300H], BL:
+  Direct addressing mode
+  Source: BL
+  Destination: DS:0300H
+  j)MOV[SI],BX:
+  Register in direct addressing mode
+  Source: BX
+  Dstination: DS:SI, DS:SI+1
+
+  k) MOV[BX+10H], AX:
+  Register Relative addressing mode
+  Source : AX
+  Destination : DS:BX+10H
+  DS:BX+10H+1
+  l) MOV CX, [BP]+98H:
+  Register Relative addressing mode
+  Source : SS:BP+98H, SS:BP+98H +1
+  Destination : CX
+
+  m) MOV AX, [DI][SI]:
+
+  Il legal
+
+  n) MOV [BP][DI],AH:
+  Base plus index addressing mode.
+  Source : AH
+  Destination: SS:BP+DI
+  o) MOV BX, [SI+20][BP]:
+  Base plus index addressing mode.
+  Source : SS:BP+SI+20H
+  SS:BP+SI+20H+1
+  Destination: BX
+
+  ……BEST WISHES……
+
+  Page 4 of 4

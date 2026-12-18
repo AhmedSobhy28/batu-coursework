@@ -1,0 +1,204 @@
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course Title:  Lecturers: Prof. Mohamed E. NASSAR – Prof. Osama EL NAHASS
+Microprocessor  Prof. Hayman EL SAYED
+Course Code: ITS505  Assistant: Eng. Mohamed EL-FAYOUMI – Eng. Moustafa ABD EL WAHAB
+Semester: Fall 2025  Eng. Abd El Fatah EL HEFNY – Eng. Belal ADEL
+
+  Tutorial 2: The Microprocessor Architecture
+  (1) Review questions :
+  a) How much memory can be active at a given time in the 8086/8088
+  microprocessor?
+  b) Which part of the memory address space is used to:
+  1. Store instruction of a program?
+  2. Store the data used by the program?
+  3. Store temporary data?
+
+  1. a) Active memory at a given time is
+  4*64 k Byte = 256 Byte = 1/4 Maim Memory
+  b) 1- Code Segment
+  2- Data Segment
+  3- Stack Segment
+
+  (2) Calculate the physical address for each of the following cases :
+  a) CS = 2000H,  IP = 1000H
+  b) SS = 1234H,  SP = 0100H
+  c) DS = 1000H,  BX = 0010H
+  d) The memory address 0100:1234H
+
+  a) CS = 2000H, IP = 1000H
+  PA = CS * 10H + IP
+  = 20000H + 1000H
+  = 21000H
+  b) SS = 1234H, SP = 0100H
+  PA = SS * 10H + SP
+  = 12340H + 0100H
+  = 12440H
+  c) DS = 1000H, BX = 0010H
+  PA = DS * 10H + BX
+  = 10000H + 0010H
+  Page 1 of 5
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  = 10010H
+  d) Memo. Add 0100 : 1234H
+  PA = 0100 * 10H + 1234H
+  = 01000H + 1234H
+  = 02234H
+
+  (3) Find the memory address of the next instruction executed by the
+  microprocessor, When operated in the real mode for the following CSIP
+  combinations:
+  a) CS=1000H and IP=2000H
+  b) CS=2000H and IP=1000H
+  c) CS=2300H and IP=1A00H
+  d) CS=1A00H and IP=B000H
+  e) CS=3456H and IP=ABCDH
+
+  a) 10000H……………START
+  +2000
+
+  b) 20000H …………..STAR
+  +1000
+
+  c) 23000H ………… START
+  +1A00
+  24A00
+
+  d) 1A00H …………..START
+  1A000
+  +B000
+  25000 …
+
+  e) 34560H …………START
+  +ABCD
+  3F12D
+  Page 2 of 5
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  (4) Assume that BX = 4F56H, SP = 0100H and SS = 0200H. Explain what
+  happens when the PUSH BX is executed.
+
+  BX = 4F56H, SP = 0100H, SS = 0200H
+  What happens when Push BX is executed
+  Sol.
+  PA = SS * 10H + SP
+  = 02000 + 0100 = 02100H
+  How Push BX works?
+  It decrease SP then store
+  1- Decrease SP by 1  2- Save high byte of BX
+  3- Decrease SP by 1  4- Save low byte of BX
+
+  (5) If CS = 24F6 and IP = 634AH find:
+  a) The logical address.
+  b) The physical address.
+  c) The lower range of the code segment.
+  d) The upper range of the code segment.
+  CS = 24F6H, IP = 634AH
+  a) Logical address = 24F6H : 634AH
+  b) Physical address = CS * 10H + IP
+  = 24F60H + 634AH
+  = 2B2AAH
+  c) Lower range of code segment ''Start'' = CS * 10H = 24F60H
+  d) Upper range of code segment ''End'' = CS * 10H + FFFFH
+  = 24F60 + FFFFH = 34F5FH
+
+  (6) If SS=3500H and SP=FFFEH, calculate:
+  a) The physical address of the stack.
+  b) The logical address of the stack.
+  c) The lower range.
+  d) The upper range.
+
+  SS = 3500H, SP = FFFEH
+  a) Physical address of stack
+  = SS * 10H + SP
+  = 35000H + FFFEH
+  = 44FFEH
+  Page 3 of 5
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  b) Logical add. = 3500H : FFFEH
+  c) Lower range = 35000H
+  d) Upper range = 35000H + FFFFH = 44FFFH
+
+  (7) If CS=FFFFH, find the physical address of the lower range and upper
+  range of the code segment.
+
+  CS = FFFFH
+  Lower range = CS * 10H = FFFF0H
+  Upper range = FFFF0H + FFFFH = 0FFEFH
+  This is called (wrap around)
+
+  (8) If SS=0C00H and SP=FF00H, how many words of data are currently held
+  in the stack if SP=0000H at the start of a certain program?
+
+  SS = 0C00H, SP = FF00H
+  How many words of data are currently held in the stack if SP = 0000H
+  at the start of the program
+  Sol.
+  If SP was 0000H at start of the prog. & when we push data in the stack
+  SP should decrease then store
+  It starts storing in SP = FFFFH & decreasing
+  # of saved bytes = FFFFH – FF00H + 1 = 100H = 256 bytes
+  # of saved words =256/2 = 128 word
+
+  (9) State whether the following statements are true or false:
+  a) To make full use of stack, we initialize SP=0000H.
+  b) Code segment can be overlapped with extra segment.
+  c) Since there are four segments in the memory so the size of each one is calculated
+  by dividing the total memory by four.
+  d) All registers can be saved into stack.
+  e) The stack is a FIFO memory.
+  a) True  b) True  c) False  d) True  e) False
+
+  (10) If AX = 0000, BX = 0010, CX = 0020, DX = 3034, CS = 1200 ,
+  DS = 1000 , ES = 1030, SS = 1060, BP = 0040, SP = 0400, DI = 0060,
+  SI= 0050, IP= 0100, find :
+  a) Start and end of each segment
+  b) Physical address of top and bottom of stack
+  c) How many bytes are pushed to stack
+  d) Physical address of the next instruction
+  Page 4 of 5
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  a) Data segment  SS : 0000H
+  Start = DS * 10H = 10000H
+  END = Start + FFFFH = 1FFFFH
+  Code segment
+  Stack
+  Start = CS * 10H = 12000H
+  Like a
+  END = 12000H + FFFFH = 21FFFH  (Jar)
+  Stack segment
+  Start = SS * 10H = 10600H
+  END = 10600 + FFFFH  _
+  = 205FFH  SS : FFFFH  XX
+  Extra segment
+  Start = ES * 10H = 10300H
+  END = ES * 10H + FFFFH  Bottom
+  = 10300H + FFFFH
+  = 202FFH
+
+  b) Top of the stack = SS * 10H + SP = 10600H + 0400H = 10A00H
+  Bottom of the stack = SS * 10H + FFFFH
+
+  • Bottom of the stack = 205FFH
+
+  c) # Bytes in stack
+  SS : 0400H
+  = FFFFH – 0400H + 1
+  = FC00H
+  = 64512 Byte
+
+  d) Physical address of the next ins.  SS : FFFFH  XXH
+  = CS * 10H + IP
+  = 12000H + 0100H = 12100H
+  Bottom
+
+  ……BEST WISHES……
+
+  Page 5 of 5

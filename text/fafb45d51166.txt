@@ -1,0 +1,44 @@
+NETWORKS ADMINISTRATION • IN-CLASS / LMS QUIZ
+
+  Lec-4 Quiz: Network & Transport Layers
+  Multiple-Choice & Short-Answer Assessment + Instructor Answer Key
+
+  Part A: MCQ
+Q1. Which pair correctly matches the Network Layer and Transport Layer Protocol
+Data Units (PDUs)?
+  A) Frames and Packets
+  B) Packets and Segments
+  C) Segments and Frames
+  D) Bits and Packets
+Q2. In a recursive DNS query, what happens if the queried DNS server does not
+already have the answer cached?
+  A) It immediately returns NXDOMAIN without querying other servers.
+  B) It queries other DNS servers on the client's behalf until it obtains the final IP address
+  or a definitive error.
+  C) It modifies the client's static cache.DNS file on disk.
+  D) It sends an ARP broadcast across all subnets.
+Q3. What is the role of the cache.DNS (root hints) file on a DNS server?
+  A) To store all dynamically learned client queries permanently on disk.
+  B) To provide initial names and IP addresses of root name servers at startup so the
+  server can begin resolving external names.
+  C) To replace the TCP/IP subnet mask on client hosts.
+  D) To map MAC addresses to IPv6 addresses across routers.
+Q4. Where are dynamically learned DNS query results stored during normal server
+operation?
+  A) Inside cache.DNS on disk
+  B) In volatile RAM (memory cache) until their TTL expires
+  C) Inside the Ethernet frame trailer
+  D) In the switch MAC address table
+Q5. Which command flushes and rebuilds the DNS resolver cache on a Windows client?
+  A) arp -a
+  B) ipconfig /flushdns
+  C) route add
+  D) nslookup -ptr
+
+  Part B: Short-Answer Questions
+    Q6. Explain the difference between a Recursive Query and an Iterative Query in
+  DNS.
+    Q7. What does the TTL value (such as 3600000 in a root hints entry) represent,
+  and what are the four columns of a DNS resource record?
+    Q8. Why does a sender use ARP to get the default gateway's MAC address instead
+  of the remote host's MAC address when the destination is on another subnet?

@@ -1,0 +1,56 @@
+CCNA Routing Section C – Applied Scenarios
+12. Choose a Routing Method
+
+A small office has one router connected to the Internet through a single gateway. Recommend a simple
+routing approach for destinations that do not match a more specific route. Explain your choice.
+
+  Write a default-route command using a hypothetical next-hop address.
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+13. Static vs. Dynamic Routing
+
+A network has 15 routers and several links that may fail. Explain why a dynamic routing protocol may be
+easier to manage than manually configuring every route. Give one possible disadvantage.
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+14. Interpret a Routing Table
+
+Explain the route codes in this example: C 192.168.1.0/24 is directly connected; S 192.168.2.0/24 via
+10.0.0.2; O 192.168.3.0/24 via 10.0.0.6; S* 0.0.0.0/0 via 10.0.0.1.
+
+  What do C, S, O, and S* mean? Which route is the default route?
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+15. Compare OSPF and Static Routing
+
+Compare OSPF and static routing in terms of configuration, response to link failures, resource usage, and
+suitability for small or large networks.
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+___________________________________________

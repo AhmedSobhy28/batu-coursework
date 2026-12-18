@@ -1,0 +1,116 @@
+Course: JAVA (2)  Lecturer: Dr. Mohammed AbdelFattah
+Semester: 1st term 2026/2027.  Assistants: Engs./ Osama El-Samadony, Mostafa El-Mansy, Mohammed Osama,
+  Mohammed Saeed, Hazem Hamdy, Mena-Allah, Mariem Fathy, Mohammed Adel
+
+  Tutorial: Sheet 9
+
+🧩 Part A – True or False
+  Write T for True and F for False in the space provided.
+  1. An abstract class can have both abstract and non-abstract methods. ( ___ )
+
+  2. You can create an object directly from an abstract class. ( ___ )
+
+  3. An abstract method does not contain a body. ( ___ )
+
+  4. A class containing even one abstract method must be declared abstract. ( ___ )
+
+  5. Abstract classes in Java support constructors. ( ___ )
+
+  6. A private inner class can be accessed only within its outer class. ( ___ )
+
+  7. A static inner class can be accessed without creating an instance of the outer class. ( ___ )
+
+  8. Inner classes cannot access private members of the outer class. ( ___ )
+
+  9. An abstract class can implement an interface. ( ___ )
+
+  10.A static inner class can contain both static and non-static members. ( ___ )
+
+  P a g e 1 of 4
+
+🧠 Part B – Multiple Choice Questions
+  Circle the correct answer (a, b, c, or d).
+  1. Which keyword is used to create an abstract class?
+  a) virtual  b) abstract  c) override  d) static
+
+  2. Which of the following is TRUE about abstract methods?
+  a) They must have a body
+  b) They cannot appear in abstract classes
+  c) They must be overridden in subclasses
+  d) They can be private
+
+  3. What happens if a subclass does not implement all abstract methods of its superclass?
+  a) It becomes an interface
+  b) It must be declared abstract
+  c) It will compile with warnings only
+  d) It runs but does not compile
+
+  4. Which of the following is NOT allowed inside an abstract class?
+  a) Constructors
+  b) Method bodies
+  c) Object creation of the abstract class
+  d) Variables
+
+  5. Which type of inner class is associated with the outer class object?
+  a) Static inner class
+  b) Private inner class
+  c) Member inner class (non-static)
+  d) Local class only
+
+  P a g e 2 of 4
+
+  6. A static inner class:
+  a) Cannot access static members of outer class
+  b) Can be created without an object of the outer class
+  c) Must be private
+  d) Must contain only static methods
+
+  7. Which class type can access private members of its outer class?
+  a) Only private inner class
+  b) All inner classes
+  c) Only static inner class
+  d) None
+
+  8. Which of the following is TRUE about abstraction?
+  a) It hides complexity
+  b) It prevents inheritance
+  c) It is the same as encapsulation
+  d) It prevents method overriding
+
+  9. Can inner classes extend other classes?
+  a) Yes
+  b) No
+  c) Only static ones
+  d) Only private ones
+
+  10.Which syntax correctly creates an object of a non-static inner class?
+  a) Inner obj = new Inner();
+  b) Outer obj = new Inner();
+  c) Outer.Inner obj = new Outer.Inner();
+  d) Outer.Inner obj = new Outer().new Inner();
+
+  P a g e 3 of 4
+
+💻 Part C – Programming Tasks
+
+  Write short programs or code snippets for the following:
+
+  1. Create an abstract class named Shape with an abstract method area() and a subclass
+  Circle that implements it.
+
+  2. Abstract Method Implementation:
+  Create an abstract class Animal with abstract method sound() and a class Dog that
+  overrides it.
+
+  3. Private Inner Class:
+  Create a class Outer with a private inner class Inner that prints “Hello Inner”.
+  Write code to call the inner class from a method in the outer class.
+
+  4. Static Inner Class:
+  Create a static inner class Helper inside Utility and print a message from it without
+  creating an object of Utility.
+
+  5. Access Outer Class Variable:
+  Create an inner class that prints a private variable of the outer class.
+
+  P a g e 4 of 4

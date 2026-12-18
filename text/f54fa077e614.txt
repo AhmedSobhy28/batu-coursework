@@ -1,0 +1,75 @@
+CCNA Routing
+
+Section A – Routing Fundamentals
+1. Purpose of Routing
+
+Define routing. Explain how a router uses its routing table to forward a packet toward a destination network.
+
+  Include destination network, next hop or exit interface, and route selection.
+
+2. Compare the Four Routing Types
+
+Compare Directly Connected Routing, Static Routing, Default Routing, and Dynamic Routing. Explain how
+each route is learned or configured and give one example of each.
+
+  State one advantage or limitation of each type.
+
+3. Directly Connected Routes
+
+What is a directly connected route? Explain when it appears in a routing table and the role of the interface IP
+address and subnet mask.
+
+  Give an example using interface 192.168.1.1/24.
+
+4. Static Routing
+
+Explain static routing and write a Cisco IOS command to route traffic to 192.168.2.0/24 through next-hop
+address 10.0.0.2.
+
+  Explain the destination network, subnet mask, and next-hop address.
+
+5. Default Routing
+
+What is a default route, and when does a router use it? Write a Cisco IOS command for a default route using
+next hop 192.168.1.254.
+
+  Explain the meaning of 0.0.0.0 0.0.0.0.
+
+Section B – Dynamic Routing and OSPF
+6. Dynamic Routing
+
+Define dynamic routing. Explain how routers learn and update routes automatically, and mention two
+advantages and one limitation compared with static routing.
+
+  Give examples of dynamic routing protocols.
+
+7. OSPF Fundamentals
+
+What is OSPF? Explain the abbreviation, its purpose, and why it is classified as a link-state routing protocol.
+
+  Mention Hello packets, neighbor discovery, and link-state information.
+
+8. How OSPF Selects a Route
+
+Explain how OSPF calculates a best path. Describe the role of the SPF/Dijkstra algorithm and the OSPF
+cost metric.
+
+  If Path A has total cost 25 and Path B has total cost 40, which path is preferred and why?
+
+9. OSPF Area 0
+
+What is an OSPF area? Explain the purpose of Area 0 in a multiarea OSPF design and one benefit of
+dividing a large network into areas.
+
+10. Basic OSPF Configuration
+
+Write Cisco IOS commands to enable OSPF process 1 and advertise network 192.168.1.0/24 in Area 0.
+
+  Explain wildcard mask 0.0.0.255 and the area 0 keyword.
+
+11. Verify and Troubleshoot OSPF
+
+Name three Cisco IOS commands that can help verify or troubleshoot OSPF, and state what each command
+displays.
+
+  Examples: show ip ospf neighbor, show ip route ospf, show ip protocols.

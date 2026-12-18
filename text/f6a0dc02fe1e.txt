@@ -1,0 +1,277 @@
+Lecture 4 | Revision Questions
+  Prepared by Dr. Maha Fathy
+  Data and Signals (Cont.)
+Part 1 — Multiple-Choice Questions
+Choose the one best answer (A, B, C, or D). Numerical questions use the formulas and conventions explained in
+the lecture.
+1. A periodic composite signal contains sinusoidal components at f, 3f and 9f. Its frequency -domain
+diagram contains:
+  A. One continuous rectangle
+  B. Three spikes at f, 3f and 9f
+  C. One spike only at 9f
+  D. Nine equally spaced spikes
+2. A composite signal contains frequencies from 200 Hz to 1400 Hz. What is its bandwidth?
+  A. 200 Hz
+  B. 1400 Hz
+  C. 1200 Hz
+  D. 1600 Hz
+
+3. The bandwidth of a composite signal is defined as:
+  A. Highest frequency minus lowest frequency
+  B. The frequency of its strongest component
+  C. The number of sine waves in the signal
+  D. The number of bits per second
+
+4. A digital signal has a bit interval of 0.25 ms. What is the bit rate?
+  A. 250 bps
+  B. 1000 bps
+  C. 4000 bps
+  D. 400 bps
+
+5. The bit rate of a signal is 20 kbps. Its bit interval is:
+  A. 20 µs
+  B. 5 µs
+  C. 200 µs
+  D. 50 µs
+6. If a digital signal has 8 distinct signal levels, each level represents:
+  A. 2 bits
+  B. 3 bits
+  C. 4 bits
+  D. 8 bits
+
+  Data Communication · Lecture 4 Revision | Page 1
+
+7. How many signal levels are needed to represent 4 bits per level?
+  A. 4
+  B. 8
+  C. 12
+  D. 16
+8. A four-level digital signal transmits six signal elements. How many bits can these six elements
+represent?
+  A. 12 bits
+  B. 6 bits
+  C. 8 bits
+  D. 24 bits
+
+9. A channel passes all frequencies from 0 Hz up to a cutoff frequency f₁. It is a:
+  A. Bandpass channel
+  B. Wireless-only channel
+  C. Low-pass channel
+  D. Channel without bandwidth
+10. A bandpass channel transmits frequencies from 2 kHz to 7 kHz. Its bandwidth is:
+  A. 9 kHz
+  B. 5 kHz
+  C. 2 kHz
+  D. 7 kHz
+11. An ideal low-pass channel has a cutoff of 3 kHz. Which component would be outside its passband?
+  A. 4 kHz
+  B. 0.5 kHz
+  C. 1 kHz
+  D. 2.5 kHz
+12. Compared with a narrow low-pass channel, a wide low-pass channel has:
+  A. A lower cutoff frequency
+  B. A passband that excludes 0 Hz
+  C. No high-frequency components
+  D. A higher cutoff frequency
+13. Which statement describes baseband transmission as presented in the lecture?
+  A. It always converts the digital signal to analog before transmission
+  B. It sends the digital signal without modulation
+  C. It requires a bandpass channel
+  D. It eliminates the need for a channel
+14. If only a bandpass channel is available for a digital signal, the lecture states that we need:
+  A. More signal levels only
+  B. No change to the digital signal
+  C. Modulation before transmission
+  D. A lower frame count
+
+  Data Communication · Lecture 4 Revision | Page 2
+
+15. A network supports 100 Mbps but actually delivers 80 Mbps. The actual throughput is:
+  A. 80 Mbps
+  B. 100 Mbps
+  C. 20 Mbps
+  D. 180 Mbps
+16. A network carries 12,000 frames/minute, each containing 5,000 bits. What is the throughput?
+  A. 6 Mbps
+  B. 1 Mbps
+  C. 2 Mbps
+  D. 10 Mbps
+17. A network transmits 6,000 frames/minute of 12,000 bits each. Its throughput is:
+  A. 12 Mbps
+  B. 720 kbps
+  C. 1.2 Mbps
+  D. 2.4 Mbps
+
+18. Which statement correctly distinguishes bandwidth from throughput in a data network?
+  A. Throughput is always greater than bandwidth
+  B. They are both the number of signal levels
+  C. Bandwidth measures signal attenuation
+  D. Bandwidth is the maximum possible rate, throughput is the actual achieved rate
+
+19. The signal power decreases from 100 mW to 25 mW. What is the attenuation (positive loss) in dB?
+  A. About 6.02 dB
+  B. 3.01 dB
+  C. 10 dB
+  D. 20 dB
+
+20. An amplifier increases the signal power by a factor of 10. The gain is:
+  A. 3.01 dB
+  B. 10 dB
+  C. 20 dB
+  D. 100 dB
+21. Which group lists factors that influence attenuation according to the lecture?
+  A. Font size, image resolution and file name
+  B. Only the number of signal levels
+  C. Distance, transmission-medium type and signal frequency
+  D. Frame numbering and bit labels
+
+Part 2 — Essay, Calculations & Sketches
+Show complete calculations, write the correct units, and label the axes or blocks in every requested sketch.
+22. Decompose a composite signal in the frequency domain.
+A periodic composite signal contains sine waves with frequencies 100, 300, and 900 Hz, with peak amplitudes 6 V,
+3 V, and 1 V respectively. (a) Sketch its amplitude–frequency spectrum and label every component. (b) Calculate
+its bandwidth.
+
+  Data Communication · Lecture 4 Revision | Page 3
+
+Sketch / working space: _________________________________________________________________
+23. Compare periodic and nonperiodic spectra.
+Using two labeled sketches, compare the frequency-domain bandwidth representation of (a) a periodic composite
+signal and (b) a nonperiodic composite signal occupying 1–5 kHz. Calculate the bandwidth in each case.
+
+Sketch / working space: _________________________________________________________________
+24. Calculate bit rate and bit interval.
+(a) A digital signal has a bit interval of 125 µs. Calculate its bit rate in bps and kbps. (b) A second digital signal has a
+bit rate of 500 kbps. Find its bit interval in seconds and microseconds.
+
+25. Signal levels, binary codes and sketch.
+(a) Complete a mapping for the four signal levels using the binary codes 00, 01, 10, and 11. (b) Sketch the
+corresponding four-level waveform for the code sequence 00 | 01 | 10 | 11 | 10 | 00. (c) Calculate the total number of
+bits transmitted.
+
+Sketch / working space: _________________________________________________________________
+26. Sketch and compare low-pass and bandpass channels.
+(a) Sketch an ideal low-pass passband from 0 to 4 kHz and an ideal bandpass passband from 2 to 7 kHz. (b)
+Calculate each bandwidth. (c) State which of the test frequencies 1 kHz, 3 kHz, 5 kHz and 8 kHz each ideal channel
+would pass.
+
+Sketch / working space: _________________________________________________________________
+27. Explain baseband and broadband transmission.
+Compare baseband transmission and broadband transmission in the context of this lecture. Explain why a digital
+signal cannot be directly sent through a bandpass-only channel, and draw a block diagram showing the modulation
+and demodulation stages.
+
+Sketch / working space: _________________________________________________________________
+28. Calculate network throughput.
+A network has a nominal bandwidth (maximum capacity) of 10 Mbps. It transfers an average of 15,000 frames per
+minute, with 12,000 bits per frame. (a) Calculate its throughput in bps and Mbps. (b) Compare this throughput with
+the stated bandwidth.
+
+29. Analyze attenuation and amplification.
+A signal enters a transmission medium with power 200 mW and leaves with power 50 mW. An amplifier then raises
+the power to 100 mW. (a) Calculate the medium attenuation in dB. (b) Calculate the amplifier gain in dB. (c)
+Calculate the overall power loss in dB from the original input to the final output. Illustrate the three power levels.
+
+Sketch / working space: _________________________________________________________________
+30. Compare the meanings of bandwidth and throughput.
+(a) A composite signal occupies the frequency range from 1 kHz to 5 kHz. Calculate its bandwidth and give its unit.
+(b) A network has a capacity of 80 Mbps but delivers 56 Mbps in practice. Identify its nominal bandwidth and actual
+throughput. (c) Explain why bandwidth in Hz and bandwidth in bps refer to different measurements in these
+examples.
+
+  Data Communication · Lecture 4 Revision | Page 4
+
+Answer Key — Part 1: Multiple-Choice Questions
+Correct options are shown below. Numerical answers use the values stated in the questions.
+  Q  Ans.  Q  Ans.  Q  Ans.
+  1  B  8  A  15  A
+  2  C  9  C  16  B
+  3  A  10  B  17  C
+  4  C  11  A  18  D
+  5  D  12  D  19  A
+  6  B  13  B  20  B
+  7  D  14  C  21  C
+
+Worked Explanations — Numerical MCQs
+Q2. B = f_high − f_low = 1400 − 200 = 1200 Hz.
+Q4. 0.25 ms = 0.00025 s; bit rate = 1 / 0.00025 = 4000 bps.
+Q5. Tb = 1 / (20,000) s = 0.00005 s = 50 µs.
+Q6. log₂(8) = 3 bits per signal level.
+Q7. L = 2^n = 2^4 = 16 levels.
+Q8. Four levels encode log₂(4)=2 bits per element; 6 × 2 = 12 bits.
+Q10. B = 7 − 2 = 5 kHz.
+Q16. 12,000 × 5,000 / 60 = 1,000,000 bps = 1 Mbps.
+Q17. 6,000 × 12,000 / 60 = 1,200,000 bps = 1.2 Mbps.
+Q19. Loss = 10 log₁₀(100/25) = 10 log₁₀(4) ≈ 6.02 dB.
+Q20. Gain = 10 log₁₀(10) = 10 dB.
+
+Model Answers — Part 2
+22. Frequency-domain decomposition
+A periodic composite with three sine waves is represented by three separate spectral spikes: 100 Hz at 6 V, 300 Hz
+at 3 V, and 900 Hz at 1 V.
+Bandwidth B = f_high − f_low = 900 − 100 = 800 Hz.
+
+23. Periodic vs. nonperiodic spectra
+A periodic composite has discrete spectral lines at its component frequencies. A nonperiodic composite can
+occupy a continuous band of frequencies.
+
+  Data Communication · Lecture 4 Revision | Page 5
+
+Both example bands extend from 1 to 5 kHz, so B = 5 − 1 = 4 kHz in each case. The plots differ in whether
+frequencies occur at separate lines or throughout a continuous interval.
+
+24. Bit interval and bit rate
+(a) Tb = 125 µs = 125 × 10⁻⁶ s = 0.000125 s. Bit rate = 1/Tb = 1/0.000125 = 8000 bps = 8 kbps.
+(b) Rb = 500 kbps = 500,000 bps. Tb = 1/Rb = 0.000002 s = 2 µs.
+
+25. Four-level encoding
+(a) One possible increasing-level mapping is Level 1 → 00, Level 2 → 01, Level 3 → 10, Level 4 → 11. The actual
+mapping may differ if a different convention is specified.
+(b) The six successive levels are L1, L2, L3, L4, L3, L1. Each interval occupies one signal element.
+(c) A four-level signal carries log₂(4) = 2 bits per signal element. For six elements: 6 × 2 = 12 bits.
+
+26. Low-pass and bandpass channels
+(a) Low-pass includes 0–4 kHz. Bandpass includes 2–7 kHz. The shaded ranges show the ideal passbands.
+(b) B_lowpass = 4 − 0 = 4 kHz; B_bandpass = 7 − 2 = 5 kHz.
+(c) At 1, 3, 5 and 8 kHz: the low-pass channel passes 1 and 3 kHz only; the bandpass channel passes 3 and 5 kHz
+only.
+
+  Data Communication · Lecture 4 Revision | Page 6
+
+27. Baseband vs. broadband transmission
+Baseband: the original digital signal is sent without carrier modulation through a channel capable of passing its
+spectrum; the lecture associates this with a sufficiently wide low-pass channel.
+Broadband / bandpass case: the digital information is converted through modulation into a signal suitable for the
+permitted nonzero-frequency band; a receiver can demodulate it.
+The lecture’s essential reason for modulation is that a bandpass channel does not carry the digital baseband
+spectrum directly.
+
+28. Throughput calculation
+Total bits in one minute = 15,000 frames/min × 12,000 bits/frame = 180,000,000 bits/min.
+Throughput = 180,000,000/60 = 3,000,000 bps = 3 Mbps.
+The nominal bandwidth is 10 Mbps, while the actual throughput is 3 Mbps. The latter is 3/10 = 30% of the nominal
+capacity.
+
+29. Attenuation and amplifier gain
+(a) Medium loss = 10 log₁₀(P_in/P_out) = 10 log₁₀(200/50) = 10 log₁₀(4) ≈ 6.02 dB.
+(b) Amplifier gain = 10 log₁₀(P_out/P_in) = 10 log₁₀(100/50) = 10 log₁₀(2) ≈ 3.01 dB.
+(c) Overall loss (200 mW to 100 mW) = 10 log₁₀(200/100) = 10 log₁₀(2) ≈ 3.01 dB. Check: 6.02 dB loss − 3.01 dB gain =
+3.01 dB net loss.
+
+  Data Communication · Lecture 4 Revision | Page 7
+
+30. Frequency bandwidth vs. data-rate bandwidth
+(a) Spectral bandwidth = 5 − 1 = 4 kHz. Here bandwidth is a range of signal frequencies, measured in hertz.
+(b) Nominal channel/data-transfer capacity = 80 Mbps; actual throughput = 56 Mbps.
+(c) Spectral bandwidth in Hz describes frequency span. In the lecture’s networking section, bandwidth in bps
+describes the maximum data-transfer rate. Throughput is the actual achieved data-transfer rate in bps.
+
+Quick Formula Reference
+• Composite-signal bandwidth (Hz): B = f_high − f_low
+• Bit rate and bit interval: Rb = 1/Tb; Tb = 1/Rb
+• Bits per signal level (for L = 2ⁿ levels): n = log₂(L); L = 2ⁿ
+• Throughput (bps) = successfully transferred bits ÷ elapsed time in seconds
+• Positive attenuation/loss (dB) = 10 log₁₀(P_before/P_after), for reduced power
+• Positive amplifier gain (dB) = 10 log₁₀(P_out/P_in), for increased power
+
+  Data Communication · Lecture 4 Revision | Page 8

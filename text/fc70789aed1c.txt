@@ -1,0 +1,173 @@
+BATU University  Fall 2025
+
+  MICROPROCESSORS
+Lecture 6: Digital I/O Programming in Arduino and Embedded C (ATmega32)
+
+  Presentation By:
+  Prof. Mohamed E. NASSAR -Prof. Osama EL NAHASS
+  Prof. Hayman EL SAYED
+
+Lecture Overview
+1  Digital Output control using PORT registers
+2  Digital Input reading from switches and sensors
+3  Configuring port direction (DDRx)
+4  Using internal pull-up resistors
+5  Practical coding in both Arduino C and Embedded C
+
+  What is Digital I/O?
+  Digital Output: The microcontroller sends logic signals (HIGH/LOW)
+  to external devices such as LEDs, buzzers, or motors.
+  Digital Input: The microcontroller receives logic signals from
+  external devices such as buttons, switches, or sensors.
+
+Digital signals represent binary states:
+
+  1 (HIGH) = ON or +5V
+  0 (LOW) = OFF or 0V
+
+  ATmega32 Ports Overview
+ATmega32 has four 8-bit ports:
+  PORTA  PORTC
+  PORTB  PORTD
+Each port is controlled by three registers:
+ 1.DDRx – Data Direction Register (sets
+  input/output mode).
+ 2.PORTx – Output Data Register (writes logic
+  values).
+ 3.PINx – Input Data Register (reads logic values).
+
+ Here, x = A, B, C, or D.
+  →
+ Example: DDRB Data Direction Register for Port B.
+
+  Data Direction Register (DDRx)
+Each bit in DDRx determines the direction of one I/O pin:
+  →
+  1 Output
+  →
+  0 Input
+
+  The value you write to DDRx configures all 8 pins of a port at once.
+  You can also configure individual pins using bitwise operations:
+
+  Output Data Register (PORTx)
+PORTx determines the voltage on output pins:
+  →
+  Writing 1 sets pin to HIGH (+5V)
+  →
+  Writing 0 sets pin to LOW (0V)
+
+  This allows to switch on specific LEDs or control actuators.
+  For example: if you connect 8 LEDs to PORTB, you can control which
+  LEDs light up by changing the binary value written to PORTB.
+
+  Input Data Register (PINx)
+PINx is used to read digital input values from pins configured as input.
+
+The & operator checks whether a specific pin is HIGH.
+This simple logic is the basis for reading buttons and sensors.
+
+  Internal Pull-Up Resistor
+When an input pin is left floating (not connected), it can randomly read
+HIGH or LOW.
+ The internal pull-up resistor prevents this by pulling the pin to HIGH
+(5V) when unconnected.
+
+ When the button connected to PD0 is pressed, it connects the pin to
+ GND (LOW).
+ When released, the pull-up keeps it HIGH, avoiding unstable readings.
+
+  Input Circuit with Button
+Circuit Description:
+  Button connected between PD0 and GND.
+  Internal pull-up resistor enabled.
+Logic:
+  Button pressed  → LOW
+  Button released  → HIGH
+  - This is known as active-low logic.
+  - When pressed, the circuit completes to ground,
+  making the microcontroller read a logical 0.
+
+  Output Circuit with LED
+Circuit Description:
+  LED connected to PB0 through a 220Ω resistor.
+
+  Combining Input and Output
+
+-This logic connects input (button) and output (LED) control.
+-It’s the foundation of automation — reading a condition and performing an action.
+
+  Arduino Equivalent (Digital I/O)
+Function  Description
+pinMode(pin, mode)  Sets pin as INPUT or OUTPUT
+digitalWrite(pin, value)  Writes HIGH or LOW
+digitalRead(pin)  Reads input state
+
+Arduino simplifies low-level register operations.
+Instead of manually using DDRx or PORTx, you can write pinMode() or
+digitalWrite() which internally configure the same registers.
+
+Example – LED Controlled by Button (Arduino C)
+
+  This program reads a button on pin 2 and controls an LED on pin 13.
+
+Example – LED Controlled by Button (Embedded C)
+
+ This code does the same job as the Arduino version, but it uses direct register access.
+ It gives faster execution and finer control.
+
+  Debouncing in Switch Inputs
+Concept:
+Mechanical switches cause small rapid ON/OFF transitions (bounces) when pressed.
+This can cause multiple false detections.
+Software Debounce Example:
+
+ Debouncing adds a small delay to ensure the button signal is stable
+ before reading it again.
+
+  LED Blink using Bitwise Toggle
+
+The XOR operator (^=) flips the current bit value.
+If LED is ON, it turns OFF; if OFF, it turns ON.
+This is a very efficient method for toggling outputs.
+
+  Using Loops for I/O Control
+
+- This code lights up one LED at a time on PORTB — creating a running LED or
+“chaser” pattern.
+- It’s a common example in traffic light or animation systems.
+
+  Writing to Specific Bits Only
+ Use bit masking to modify a single bit without affecting others.
+
+- This ensures other bits in the same register remain unchanged — a key technique
+in professional embedded development.
+
+  Group Output
+
+- This sends a specific binary pattern to a port.
+- If connected to LEDs, it will light alternate ones (1 ON, 0 OFF).
+
+  Common Mistakes
+Frequent Errors:
+ 1.Forgetting to configure DDRx before using a port.
+
+ 2.Mixing input and output on the same pin.
+
+ 3.Leaving input pins floating (no pull-up).
+
+ 4.Forgetting resistors for LEDs (causes damage).
+
+  Embedded C and Timing
+_delay_ms() is a software delay function from <util/delay.h>.
+
+- Software delays block the CPU temporarily.
+
+  Arduino Serial Feedback
+
+The Serial Monitor displays the button state in real time — an essential
+debugging tool for checking input behavior.
+
+  BATU University  Fall 2025
+
+End of Lecture 6

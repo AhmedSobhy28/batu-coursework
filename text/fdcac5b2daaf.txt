@@ -1,0 +1,449 @@
+Segments and Offsets
+❖A combination of a segment address and an offset address
+ access a memory location in the real mode.
+❖All real mode memory addresses must consist of a
+ segment address plus an offset address.
+
+❖The segment address, located within one of the segment
+ registers, defines the beginning address of any 64K-byte
+ memory segment.
+
+❖The offset address selects any location within the 64K
+ byte memory segment.
+
+❖Segments in the real mode always have a length of 64K
+ bytes.
+
+  Example: The real mode memory-addressing, using a
+  segment address plus an offset.
+❖ The segment register = 1000H,
+❖ The starting address= 10000H.
+❖ In the real mode, each segment
+  register is internally appended with a
+  0H on its rightmost end.
+❖ a memory segment that begins at
+  location 10000H and ends at location
+  1FFFFH— 64K bytes in length.
+❖ It also shows how an offset address,
+  sometimes called a displacement, and
+  of F000H selects location 1F000H in
+  the memory system.
+
+  Memory System & Segmentations
+
+• 8088/8086 has 1 M Byte Memory
+• 1 M Byte=220 Byte
+• 20 address lines to Reach
+• 220 location , Each location is a Byte address location
+  range from
+  1 Byte
+  1 Byte
+
+  1M
+
+  1 Byte
+  1 Byte
+
+  Memory is Viewed by different ways
+
+1- Logical Memory  2- Physical Memory
+“as it appears in  “as it is Built in reality”
+a program for  “in hardware Design”
+  programmer ”
+
+  Logical Memory
+• Logical Memory : is what appears in program not as
+  H.W , so L.M for 8086 is the same as 8088
+
+  FFFFF H
+
+  1 M Byte
+
+ Note
+• Some Address Spaces are reseved for Special
+  usages (interrupts , stack,…..)
+
+  Physical Memory
+• Memory as it is found in hardware
+• For 8088 : Data Bus  8 bits
+  add Bus  20 lines
+Memory can be made by only (1) Bank
+
+  FFFFF H
+
+  1 M Byte
+  20 ADD Lines
+
+  00000 H
+
+  8 Data Lines
+
+ • For 8086 :-Data Bus  16 bits add Bus  20 lines
+ • It Shoult be Bytes compatible memory can be made by (2)
+  Banks.
+
+  FFFFF  FFFFF H
+
+Add lines  512 k Byte  512 k Byte
+A19 –A1
+
+  00001 H  00000 H
+
+  16 Data
+  Low Bank
+  High Bank
+
+  Different Between 8086 and 8088
+
+• 8088 is Byte compatible , it can deal with Byte ( 8 bits Data).
+
+• 8086 is more efficient than 8088 in Dealing with 16 bits
+
+• because 8086 need 1 clock cycle to read – write 16 bits.
+
+• While 8088 need 2 clock cycle to read – write 16 bits.
+
+  How to get a location Address ?
+• By using segment Register with Pointer/index reg we
+  can find any location in memory.
+• CS  Code Segmant Start Location.
+• DS  Data Segmant Start Location.
+• ES  Extra Segmant Start Location.
+• SS  Stack Segmant Start Location.
+• Reg are 16 bits only , Then any Reg can be used to
+  Address 216 location only.
+• 1 M Byte can be Divided into 16 Segmant part.
+• each Segmant =64 k Byte.
+  FFFFF
+
+  FFFF  1M
+  64 K
+
+  How to reach all locations in memory ?
+We can save the start add. In reg and more from it till 64 Kbyte.
+
+EX: If we want to
+  FFFFF H
+go From 00000H
+till 0FFFFH
+
+  1M
+
+  0FFFF H  64 K Byte
+
+  00000 H  “1” Segment
+SOL:
+We save Base “start” add in segment Reg and use another reg.
+as an offset to reach 64 Kbyte from this segment start.
+❖ Only [4] segments are active at the same time.
+
+  How to reach all locations in memory ?
+All Segments starting address will have add. Locations
+ends by oH
+EX: 050F0, FEC00, 9FAA0
+to get a specific Location Add we use:
+❖ CS with IP
+❖ DS with BX, SI or DI
+❖ SS with BP, SP
+❖ ES with DI
+Segment Reg holds the Start of the segment Location of
+pointer Reg. holds the offset index.
+
+  Generating a Memory address
+[1]  Logical address :
+  Segment : offset  EX: CS: 0100H
+[2]  Physical Address:
+  ❖  Physical address should be 20 bits.
+  ❖  Physical address = Segment*10H + offset.
+  ❖  Starting add of segment = segment Reg * 10H .
+  ❖  Ending add of segment = Seg. Reg * 10H + FFFF H
+
+Ex.1  Segment  Reg = 1000H
+  offset  Reg = 1234H
+  PA = 1000H * 10H + 1234H = 11234H
+
+LA = 1000H : 1234H
+❖ Start add. For Seg = 10000H .
+  End add. For this Seg = 10000H + FFFFH = 1FFFFH .
+
+ Ex.2
+ CS=1000H , DS=3000H , SS=A000H , ES=8000H , Bx=0200H
+  what is the PA pointed By BX ?
+  Sol
+
+ We Know BX work with DS
+ ❖ PA = DS × 10H + BX = 30000H + 0200H = 30200H
+Ex.3
+Find Address Range of Extra Seg If ES=F000H
+
+  Sol
+
+Start Add = Es × 10H = F0000H
+End Add = Es × 10H + FFFF = FFFFFH
+
+  Note
+
+This way of getting start Address of End add is Ok
+with code, Data and Extra Seg. note Stack Segment
+Stack Segment is LIFO memory it is upside down
+“Later when we talk about it”
+
+  Memory Segmentation & Data Formats
+❖ According to Value of Cs, Ds, Es, Ss We can only refer to
+  4 active Segments.
+  Recall: Cs  Define the start of code segment in memory
+  Ds  Define start of Data seg im memory.
+  Es  Start of Extra seg.
+  Ss  Start of Stack seg.
+❖ To Reach only M.L we need Address of (20 bits).
+  .. Registers inside MP are 16 bits only.
+  so we used Seg. Reg of offset Registers (index of pointer
+  Reg)
+  so to get any 20 bit Add. To reach any M.L
+  Physical Add = Seg. Reg * 10H + offset
+
+  Memory Segmentation & Data Formats
+EX.4
+to get the First M.L of this Code Segment  FFFFF H
+start = Cs x 10H = 10000
+
+How to reach any Location inside this Seg?
+  00000 H
+❖ Note that this is a block of code
+  To get any Location in this block of locations we use offset relative to
+  the start of the block.
+EX.5  1FFFFH
+It want to reach 10200H M.L
+Start = 1000 to reach 10200  64 K
+  = 10000 + offset
+  H  10000H
+.. Value offset Reg = 0200
+
+  Memory Segmentation & Data Formats
+Important:
+We move inside a block of memory by offset.
+Offset Min value = 0000H
+  H
+  64 Kbyte
+Offset Max value = FFFF
+This offset can cover 216 Value of Add = 216 Location with respect.
+To a start “Referred by Seg. Reg”
+So Segment Size = 216 byte = 64 Kbyte
+CS – DS – ES – SS defining start of 4 segments
+So Only 4 Segments are active At the same time
+. . Each segment size = 64 Kbyte
+So 4 Seg = 4*64 kbyte = 256 Kbyte
+So ¼ Total Memory is Active at any time.
+
+  Memory Segmentation & Data Formats
+  Note
+
+To Change the code Seg. (for Ex.) we change value of CS.
+So ¼ Memory is active at a time, this Means we can have up to 16 Seg.
+❖ Only 4 are Active and accessable at the same time and rest of them are
+  not reachable until we change the Seg. Register Value.
+  So we may have 4 code segments, 4 Data Seg. 4 Extra Segment. And
+  4 Stack Segment.
+
+  DATA FORMATS
+Data can be represented in :
+(1) ASCII (American standard code for info interchange).
+(2) BCD
+(3) 8 bit signed and unsigned integers .
+(4) 16 bit signed and unsigned integers .
+(5) 32 bit signed and unsigned integers .
+(6) Short & long real numbers (floating .point numbers).
+[1] ASCII Code
+  ❖ Used to represent alpha numeric characters.
+  ❖ 7 bit representations.
+  ❖ In some system, 8th bit hold the parity.
+  8th bit
+
+  in some system  in printer system
+
+  “o”  “1”
+  For alpha numeric  For graphic character
+
+  [2] BCD “Binary coded Decimal”
+
+* 4 bits binary code  0000(0)  1001  1001(9)
+  BCD
+
+  packed  unpacked
+  2 BCD digit / byte  1 BCD digit / byte
+
+  EX.12  representation in BCD
+
+  paked  unpacked
+  (0001) (0010)  (0 000 0001) (00 000010)
+  (1)  (2)  (1)  (2)
+
+• [3] Byte – sized Data
+  • Byte
+
+  Un signed  signed
+
+  27  21 20  -27 26 25 24 23 22 21 20
+  0  255  -128  127
+
+EX. if value is 8iH 10000001
+Unsigned value. 81H= 128d+1d = 129d
+Signed value 10000001 = -128+1 = 127d
+
+• [3] Byte – sized Data
+  • Byte
+
+  Un signed  signed
+
+  27  21 20  -27 26 25 24 23 22 21 20
+  0  255  -128  127
+
+EX. if value is 8iH 10000001
+Unsigned value. 81H= 128d+1d = 129d
+Signed value 10000001 = -128+1 = 127d
+
+  4- Word – Sized - Data
+
+• Two Bytes
+  Word
+
+  Un signed  signed
+  215  21 20  -215 214  20
+
+To Store word in memo , it takes Two Bytes.
+(Two Memory location)
+
+• Ex. Store 1234H at Address 10000H
+
+  Sol
+
+  12H
+  10001 H
+  34H
+  10000 H
+5- Double word Data:
+• 4 Bytes Data
+• Ex. Store 12345678H at address 10000H
+  Sol
+  12H  100003
+  100002
+  34H
+  56H  100001
+
+  78H  10000H
+
+Data are in Byte, word, Double word
+3 Byte data will take storage of Double word.
+Ex. store Dsi offset = 1000H : 2356H
+at the address 10000H
+SOL
+Data to sore is = 10000 + 2356 = 12356
+in double word size .
+
+[6] Read Numbers:
+  10003H
+Floating - point number
+  01  10002H
+it composed of Exponent  23H  10001H
+Mantissa “fraction part”  56H  10000H
+Ex. 12d = 1100b can be written
+as 1.1*23
+
+  Real number
+
+  4 Bytes Short Form  8 Bytes long form
+ s  s
+
+  8 bits  32 bits  11 bits  52 bits
+Excess 127  Mantissa  Excess 1023  Mantissa
+ exponent  exponent
+  The exponent is stored by a biased exponent
+  Note
+  With the single – precision form.
+  [4] Decimal – 1.75  - 1.11*2o
+  Biased exponent = 0+127 = 127
+
+  0  0111  1111  110000 - - - - - - - 00
+
+[5] Decimal 0.25  0.01  1*10 -2
+Biased exp = -2+127=125
+
+  0  0111  1111  110000 - - - - - - - 00
+
+[6] Decimal 0  0 all zeros
+
+[7] ∞  all ones in exponent poinmantissa
+
+  0  0111  1111  110000 - - - - - - - 00
+
+In the real mode, show the starting and ending
+addresses of each segment located by the following
+segment register values:
+(a) 1000H  (b) 1234H  (c) 2300H
+
+a) segment register = 1000H
+  the starting address of the segment = 10000H,
+  the last address = 10000H + FFFFH = 1FFFFH.
+
+  Starting
+ Segment Register  Last Address
+  Address
+  1000H  10000H  1FFFFH
+  1234H  12340H  2233FH
+  2300H  23000H  32FFFH
+
+  8086-80486 and Pentium-Pentium 4 default 16-bit
+  segment and offset address combinations.
+
+  Segment  Offset  Special Purpose
+
+  CS
+  IP (instruction pointer)  Instruction address
+ (code segment)
+
+  SS  SP (stack pointer)
+  Stack address
+(stack segment)  or BP (base pointer)
+
+  BX(base index), DI(destination index),
+  DS
+  SI(source index), an 8-bit number, or  Data address
+ (data segment)
+  a 16-bit number
+
+  ES
+  DI(destination index) for string  String destination
+(extra segment)
+  instructions (Movs)  address
+
+  80386 through Pentium 4 default 32-bit segment
+  and offset address combinations.
+
+  Special
+  Segment  Offset
+  Purpose
+
+  CS  Instruction
+  EIP (instruction pointer)
+ (code segment)  address
+
+  SS  ESP (stack pointer)
+  Stack address
+(stack segment)  or EBP (base pointer)
+
+  EAX(accumulator segment)EBX(base
+  DS  index),ECX(cont segment), EDX
+  Data address
+ (data segment)  EDI(destination index), ESI(source index), an
+  8-bit number, or a 32-bit number
+
+  ES  String
+  DI(destination index) for string instructions
+(extra segment)  destination
+  (Movs)  address
+
+  Real Mode Memory Addressing
+
+❖Real mode memory addressing (80286 and above) allows
+ access to data and programs located above the first 1M
+ byte of memory.

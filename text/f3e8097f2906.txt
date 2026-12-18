@@ -1,0 +1,108 @@
+Information
+  Technology
+
+Continue Chapter 1
+
+Basic Concepts and Computer Evolution
+
+Table of contents
+
+ 01  Computer
+  Structure
+  02 CPU Structure
+
+  03  Control Unit
+  Structure
+  04 Review of
+  Chapter 1
+
+After this lecture, we will be able to;
+
+ • Explain the structure hierarchy of computers.
+
+ • Aware of the main structural components of the computer
+
+ • Know the CPU and control unit structure.
+
+Hierarchical categories
+  Students
+
+  Staff
+
+  Deans
+
+  Univ.
+  Mang.
+
+  COMPUTER
+
+  I/O  Main
+  memory
+
+  System
+  Bus
+
+  CPU
+
+  CPU
+
+  Registers  ALU
+
+  Structure  Internal
+  Bus
+
+  Control
+  Unit
+
+  CONTROL
+  UNIT
+  Sequencing
+  Logic
+
+  Control Unit
+  Registers and
+  Decoders
+
+  Control
+  Memory
+
+  Figure 1.1 A Top-Down View of a Computer  Dr. Radwa Rady
+
+There are four main structural components of the computer:
+ CPU – controls the operation of the computer and performs its data processing functions
+ (ALU)
+
+ Main Memory – stores data
+ I/O – moves data between the computer and its external environment
+ System Interconnection – some mechanism that provides for communication among
+ CPU, main memory, and I/O
+
+CPU major structural components:
+– Control Unit
+  – Controls the operation of the CPU and hence the computer
+
+– Arithmetic and Logic Unit (ALU)
+  – Performs the computer’s data processing function
+
+– Registers
+  – Provide storage internal to the CPU
+
+– CPU Interconnection
+  – Some mechanism that provides for communication among the control unit, ALU, and registers
+  – Sum:
+  keyboard>RAM>Reg>ALU>Reg>RAM>Monitor [control unit]
+
+Control unit major structural components:
+• Instruction register:
+  – Holds the current instruction fetched.
+• Instruction decoder:
+  – Decodes the opcode of the instruction to generate control signals.
+• Timing and control signal generator:
+  – Produces timing signals and control signals for the execution process.
+• Sequencing circuitry or microprogram memory (for microprogrammed control units):
+  – Stores microinstructions or controls the sequence of operations.
+• Interface logic:
+  – Sends control signals to various CPU components like ALU, registers, memory, and I/O devices.
+  Controls the operation of the CPU and hence the computer
+
+  Thank You

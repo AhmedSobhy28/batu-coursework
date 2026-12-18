@@ -1,0 +1,78 @@
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course: Computer Architecture  Lecturers: Dr. ………..
+Semester: 1st term 2025/2026.  Assistant: Eng ………., Eng……….,
+
+  Tutorial 7: Computer Architecture
+
+Q1. Choose the correct answer:
+1. What is one of the strategies mentioned to increase performance?
+ A. Speculative execution
+ B. Data flow analysis
+ C. Microprocessor Speed
+ D. Handling of I/O devices
+
+2. Which aspect of microprocessors is discussed in relation to performance
+balance?
+ A. Increasing Clock speed
+ B. Logic Density
+ C. Branch Prediction
+ D. Improvements in chip Organization and Architecture
+
+3. What does branch prediction aim to improve in microprocessors?
+ A. Data flow analysis
+ B. Performance Balance
+ C. Speculative execution
+ D. Handling of I/O devices
+
+4. What is a key factor in increasing microprocessor speed?
+ A. Logic Density
+ B. Data flow analysis
+ C. Performance Balance
+ D. Speculative execution
+
+  Page 1 of 3
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+5. What is one of the improvements discussed in chip organization and
+architecture?
+ A. Increasing Clock speed
+ B. Branch Prediction
+ C. Handling of I/O devices
+ D. Microprocessor Speed
+
+6. Which technique is used to improve performance by guessing the
+outcome of a branch instruction?
+ A. Speculative execution
+ B. Branch Prediction
+ C. Logic Density
+ D. Data flow analysis
+
+7. What does the term 'Logic Density' refer to in the context of
+microprocessors?
+ A. The number of transistors per unit area
+ B. The speed of the microprocessor
+ C. The efficiency of data flow
+ D. The architecture of the computer
+
+Q2. Answer the following questions:
+1. What is the significance of microprocessor speed in computer
+architecture?
+
+  Page 2 of 3
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+2. Explain the concept of speculative execution and its impact on
+performance.
+
+3. What role does branch prediction play in improving microprocessor
+performance?
+
+4. Describe some strategies used to increase performance in
+microprocessors.
+
+5. How does increasing clock speed affect microprocessor performance?
+
+  Page 3 of 3

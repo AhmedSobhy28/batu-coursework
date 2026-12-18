@@ -1,0 +1,547 @@
+Lecture 8
+
+  PROGRAMMING (2)
+
+  BY: D R . M O H AMMED A B D ELFAT TA H
+
+2025  DR. MOHAMMED ABDELFATTAH  1
+
+Objectives
+ ➢  Inheritance  ➢  Polymorphism
+
+ ➢  super Keyword  ➢  Polymorphism Types:
+  ✓  Variables  ✓  Compile Time Polymorphism
+  ✓  Methods  ✓  Run Time Polymorphism
+  ✓  Constructors
+  ➢  final Keyword:
+ ➢  Inheritance Types:
+  ✓  Variables
+  ✓  Single Inheritance
+  ✓  Methods
+  ✓  Multilevel Inheritance
+  ✓  Classes
+  ✓  Hierarchical Inheritance
+
+  ✓  Multiple Inheritance  ➢  Method Overriding Rules
+
+Inheritance
+
+Inheritance
+
+Inheritance
+In Java, it is possible to inherit attributes and methods from one class to another. We group the
+"inheritance concept" into two categories:
+
+❑ subclass (child) - the class that inherits from another class.
+
+❑ superclass (parent) - the class being inherited from.
+
+To inherit from a class, use the extends keyword.
+
+Example 1
+In the example below, the Car class (subclass) inherits the attributes and methods from the Vehicle class
+(superclass).
+class Vehicle {  class Car extends Vehicle {
+  private String modelName = "Accent";  // Car attribute
+  // Vehicle attribute  public static void main(String[] args) {
+  protected String brand = "Hyundai";
+  Car myCar = new Car();  // Create a myCar object
+
+  // Call the honk() method (from the Vehicle class) on the myCar object
+  // Vehicle method  myCar.honk();
+  public void honk() {
+  // Display the value of the brand attribute (from the Vehicle class) and
+  System.out.println("Tuut, tuut!");  // the value of the modelName from the Car class
+  }  System.out.println(myCar.brand + " " + myCar.modelName);
+  }
+}  }
+
+Did you notice the protected modifier in Vehicle?
+  // Output
+We set the brand attribute in Vehicle to a protected access modifier. If it was set to private, the Car class would not be able to access it.
+Why And When To Use "Inheritance"?  Tuut, tuut!
+- It is useful for code reusability: reuse attributes and methods of an existing class when you create a new class.  Hyundai Accent
+
+Example 2
+class Calculation {
+  int z;
+
+  public void addition(int x, int y) {
+  z = x + y;
+  System.out.println("The sum of the given numbers:"+z);
+  }
+
+  public void Subtraction(int x, int y) {
+  z = x - y;
+  System.out.println("The difference between the given numbers:"+z);
+  }
+}  public class My_Calculation extends Calculation {
+  public void multiplication(int x, int y) {
+  z = x * y;
+  System.out.println("The product of the given numbers:"+z);
+  }
+
+  public static void main(String args[]) {
+  int a = 20, b = 10;
+  // Output  My_Calculation demo = new My_Calculation();
+  demo.addition(a, b);
+  The sum of the given numbers:30  demo.Subtraction(a, b);
+  The difference between the given numbers:10  demo.multiplication(a, b);
+  The product of the given numbers:200  }
+  }
+
+  Example 2
+  class Calculation {
+  int z;
+
+  public void addition(int x, int y) {
+  z = x + y;
+  System.out.println("The sum of the given numbers:"+z);
+  }
+
+  public void Subtraction(int x, int y) {
+  z = x - y;
+  System.out.println("The difference between the given numbers:"+z);
+  }
+  }  public class My_Calculation extends Calculation {
+  public void multiplication(int x, int y) {
+  z = x * y;
+  System.out.println("The product of the given numbers:"+z);
+  }
+
+  public static void main(String args[]) {
+Calculation demo = new My_Calculation();  int a = 20, b = 10;
+demo.addition(a, b);  My_Calculation demo = new My_Calculation();
+  demo.addition(a, b);
+demo.Subtraction(a, b);  demo.Subtraction(a, b);
+  demo.multiplication(a, b);
+  }
+  }
+
+Inheritance
+If you don't want other classes to inherit from a class, use the final keyword.
+If you try to access a final class, Java will generate an error:
+
+  final class Vehicle
+  {
+  ...
+  }
+
+  class Car extends Vehicle
+  {
+  // Output
+  ...
+  Main.java:9: error: cannot inherit from final Vehicle
+  }
+  class Main extends Vehicle {
+  ^
+  1 error)
+
+super Keyword
+The super keyword is similar to this keyword. Following are the scenarios where the super keyword is
+used.
+
+❑ It is used to differentiate the members of superclass from the members of subclass, if they have
+  same names.
+
+❑ It is used to invoke the superclass constructor from subclass.
+
+  Example 1
+  public class Sub_class extends Super_class {
+class Super_class {
+  int num = 20;  int num = 10;
+  // display method of sub class
+  public void display() {
+  // display method of superclass  System.out.println("subclass method ");
+  public void display() {  }
+  System.out.println("superclass method ");
+  public void my_method() {
+  }  Sub_class sub = new Sub_class();  // Instantiating subclass
+}
+  // Invoking the display() method of sub class
+  sub.display();
+  // Invoking the display() method of superclass
+  super.display();
+  // printing the value of variable num of subclass
+  System.out.println(“num for subclass method: " + sub.num);
+  // printing the value of variable num of superclass
+  System.out.println(“num for super method: " + super.num);
+// Output  }
+Subclass method
+superclass method  public static void main(String args[]) {
+  Sub_class obj = new Sub_class();
+num for subclass method: 10  obj.my_method();
+num for subclass method: 20  }
+  }
+
+Example 2
+Invoking Superclass Constructor.  public class Subclass extends Superclass {
+  Subclass(int age) {
+  super(age);
+  }
+
+ class Superclass {  public static void main(String args[]) {
+  int age;  Subclass s = new Subclass(24);
+  s.getAge();
+  Superclass(int age) {  }
+  this.age = age;  }
+  }
+
+  public void getAge() {
+  System.out.println(“Age value in super class is: " +age);
+  }
+ }
+  // Output
+  Age value in super class is: 24
+
+Inheritance Types
+In Java, there are mainly three types of inheritances Single, Multilevel, and Hierarchical. Java does not
+support Multiple and Hybrid inheritance.
+
+Single Inheritance
+The inheritance in which there is only one base class and one derived class is known as single inheritance.
+The single (or, single-level) inheritance inherits data from only one base class to only one derived class.
+
+  class One {
+  public void printOne() {
+  System.out.println("printOne() method of One class.");
+  }
+  }
+
+  public class Main extends One {
+  public static void main(String args[]) {
+  // Creating object of the derived class (Main)
+  Main obj = new Main();
+
+  // Calling method
+  obj.printOne();
+  }
+  }  // Output
+  printOne() method of One class.
+
+Example
+  class Animal{
+  void eat(){System.out.println("eating...");}
+  }
+
+  class Dog extends Animal{
+  void bark(){System.out.println("barking...");}
+  }
+
+  class TestInheritance{
+  public static void main(String args[]){
+  Dog d=new Dog();
+  d.bark();
+  d.eat();
+  }
+  }
+
+Multilevel Inheritance
+The inheritance in which a base class is inherited to a derived class and that derived class is further
+inherited to another derived class is known as multi-level inheritance. Multilevel inheritance involves
+multiple base classes.
+  class One {
+  public void printOne() {
+  System.out.println("printOne() method of One class.");
+  }
+  }
+  class Two extends One {
+  public void printTwo() {
+  System.out.println("printTwo() method of Two class.");
+  }
+  }
+  public class Main extends Two {
+  public static void main(String args[]) {
+  // Creating object of the derived class (Main)
+  Main obj = new Main();
+  // Calling methods
+  obj.printOne();  // Output
+  obj.printTwo();
+  }  printOne() method of One class.
+  }  printTwo() method of Two class.
+
+Example
+  class Animal{
+  void eat(){System.out.println("eating...");}
+  }
+  class Dog extends Animal{
+  void bark(){System.out.println("barking...");}
+  }
+  class BabyDog extends Dog{
+  void weep(){System.out.println("weeping...");}
+  }
+  class TestInheritance2{
+  public static void main(String args[]){
+  BabyDog d=new BabyDog();
+  d.weep();
+  d.bark();
+  d.eat();
+  }
+  }
+
+  Hierarchical Inheritance
+  The inheritance in which only one base class and multiple derived classes is known as hierarchical
+  inheritance.
+// Base class
+class One {
+  public void printOne() {
+  System.out.println("printOne() Method of Class One");
+  }
+ }
+// Derived class 1
+class Two extends One {
+  public void printTwo() {
+  System.out.println("Two() Method of Class Two");
+  }
+}
+  // Testing CLass
+// Derived class 2  public class Main {
+class Three extends One {  public static void main(String args[]) {
+  public void printThree() {  Two obj1 = new Two();
+  System.out.println("printThree() Method of Class Three");  Three obj2 = new Three();
+  }
+}  //All classes can access the method of class One
+  obj1.printOne();
+  // Output  obj2.printOne();
+  printOne() Method of Class One  }
+  printOne() Method of Class One  }
+
+Example
+  class Animal{
+  void eat(){System.out.println("eating...");}
+  }
+  class Dog extends Animal{
+  void bark(){System.out.println("barking...");}
+  }
+  class Cat extends Animal{
+  void meow(){System.out.println("meowing...");}
+  }
+  class TestInheritance3{
+  public static void main(String args[]){
+  Cat c=new Cat();
+  c.meow();
+  c.eat();
+  //c.bark();  //Error
+  }
+  }
+
+Why multiple inheritance is not supported?
+To reduce the complexity and simplify the language, multiple inheritance is not supported in java.
+
+Consider a scenario where A, B, and C are three classes.
+
+The C class inherits A and B classes.
+
+If A and B classes have the same method and you call it from child
+class object, there will be ambiguity to call the method of A or B class.
+
+Inheritance Types
+
+Polymorphism
+Polymorphism means "many forms", and it occurs when we have many classes that are related to each
+other by inheritance.
+
+Polymorphism uses those methods to perform different tasks.
+
+This allows us to perform a single action in different ways.
+
+  Polymorphism
+class Animal {
+  class Main {
+  public void animalSound() {
+  public static void main(String[] args) {
+  System.out.println("The animal makes a sound");
+  }  Animal myAnimal = new Animal(); // Create a Animal object
+}  Animal myCat = new Cat();  // Create a Cat object
+  Animal myDog = new Dog();  // Create a Dog object
+class Cat extends Animal {  myAnimal.animalSound();
+  public void animalSound() {
+  myCat.animalSound();
+  System.out.println("The cat says: Meow Meow");
+  myDog.animalSound();
+  }
+}  }
+  }
+class Dog extends Animal {
+  public void animalSound() {
+  // Output
+  System.out.println("The dog says: Woof Woof");
+  The animal makes a sound
+  }
+  The cat says: Meow Meow
+}  The dog says: Woof Woof
+
+Polymorphism Types
+There are two types of polymorphism in Java:
+
+❑ Compile Time Polymorphism
+  ▪  Compile-time polymorphism is also known as static polymorphism and it is implemented by method
+  overloading.
+
+❑ Run Time Polymorphism
+  ▪  Run time polymorphism is also known as dynamic method dispatch and it is implemented by the method
+  overriding.
+
+Method Overloading Types
+
+int myMethod(int x)
+
+float myMethod(float x)
+
+double myMethod(int x, double y)
+
+double myMethod(double x, double y)
+
+  Example 1: Compile Time Polymorphism
+// Java Example: Compile Time Polymorphism  // Main method
+public class Main {  public static void main(String[] args) {
+  // method to add two integers  // Creating an object of the Main method
+  public int addition(int x, int y) {  Main number = new Main();
+  return x + y;
+  }  // calling the overloaded methods
+  int res1 = number.addition(444, 555);
+  // method to add three integers  System.out.println("Addition of two integers: " + res1);
+  public int addition(int x, int y, int z) {
+  return x + y + z;  int res2 = number.addition(333, 444, 555);
+  }  System.out.println("Addition of three integers: " + res2);
+
+  // method to add two doubles  double res3 = number.addition(10.15, 20.22);
+  public double addition(double x, double y) {  System.out.println("Addition of two doubles: " + res3);
+  return x + y;  }
+  }
+
+}
+  // Output
+  Addition of two integers: 999
+  Addition of three integers: 1332
+  Addition of two doubles: 30.369999999999997
+
+  Example 2: Run Time Polymorphism
+// Java Example: Run Time Polymorphism
+class Vehicle {  public class Main {
+  public void displayInfo() {
+  System.out.println("Some vehicles are there.");  public static void main(String[] args) {
+  }  Vehicle v1 = new Car(); // Upcasting
+ }  Vehicle v2 = new Bike(); // Upcasting
+
+class Car extends Vehicle {  // Calling the overridden displayInfo() method of Car class
+  // Method overriding
+  public void displayInfo() {  v1.displayInfo();
+  System.out.println("I have a Car.");
+  }  // Calling the overridden displayInfo() method of Bike class
+}  v2.displayInfo();
+  }
+class Bike extends Vehicle {
+  }
+  // Method overriding
+  public void displayInfo() {
+  System.out.println("I have a Bike.");
+  }
+  // Output
+  I have a Car.
+}  I have a Bike.
+
+Example
+class Animal {
+  public void move() {
+  System.out.println("Animals can move");
+  }
+}
+class Dog extends Animal {
+  public void move() {
+  System.out.println("Dogs can walk and run");
+  }
+  public void bark() {
+  System.out.println("Dogs can bark");
+  }
+}
+public class TestDog {
+  public static void main(String args[]) {
+  Animal a = new Animal();  // Animal reference and object  // Output
+  Animal b = new Dog();  // Animal reference but Dog object  TestDog.java:26: error: cannot find symbol
+  b.bark();
+  a.move();  // runs the method in Animal class
+  b.move();  // runs the method in Dog class  ^
+  b.bark();  symbol: method bark()
+  }  location: variable b of type Animal
+}
+  1 error
+
+final Keyword
+The final keyword in java is used to restrict the user. The java final keyword can be used in many context.
+
+❑ Variable
+
+❑ Method
+
+❑ Class
+
+Example 1 (variable)
+If you make any variable as final, you cannot change the value of final variable(It will be constant).
+
+  class Bike9{
+  final int speedlimit=90;//final variable
+  void run(){
+  speedlimit=400;
+  }
+  public static void main(String args[]){
+  Bike9 obj=new  Bike9();
+  obj.run();
+  }
+  // Output
+  }//end of class  Compile Time Error
+
+Example 2 (Method)
+If you make any method as final, you cannot override it.
+
+  class Bike{
+  final void run(){System.out.println("running");}
+  }
+
+  class Honda extends Bike{
+  void run(){System.out.println("running safely with 100kmph");}
+
+  public static void main(String args[]){
+  Honda honda= new Honda();
+  honda.run();
+  }
+  }
+  // Output
+  Compile Time Error
+ Note Please: final method is inherited but you cannot override it.
+
+Example 3 (Class)
+If you make any class as final, you cannot extend it.
+
+  final class Bike{}
+
+  class Honda1 extends Bike{
+  void run(){System.out.println("running safely with 100kmph");}
+
+  public static void main(String args[]){
+  Honda1 honda= new Honda1();
+  honda.run();
+  }
+  }
+
+  // Output
+  Compile Time Error
+
+Method Overriding Rules
+❑ The argument list should be exactly the same as that of the overridden method.
+❑ The return type should be the same or a subtype of the return type declared in the original overridden method in the
+  superclass.
+❑ The access level cannot be more restrictive than the overridden method's access level. For example: If the superclass
+  method is declared public then the overridding method in the sub class cannot be either private or protected.
+❑ Instance methods can be overridden only if they are inherited by the subclass.
+❑ A method declared final cannot be overridden.
+❑ A method declared static cannot be overridden but can be re-declared.
+❑ If a method cannot be inherited, then it cannot be overridden.
+❑ A subclass within the same package as the instance's superclass can override any superclass method that is not
+  declared private or final.
+❑ A subclass in a different package can only override the non-final methods declared public or protected.
+❑ Constructors cannot be overridden.
+
+  Thanks
+
+2025  DR. MOHAMMED ABDELFATTAH  34

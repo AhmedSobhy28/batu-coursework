@@ -1,0 +1,142 @@
++
+
+  Computer Architecture
+  Dr. Radwa Rady
+Computer Organization and Architecture 10th Edition
+  © 2016 Pearson Education, Inc., Hoboken,
+  NJ. All rights reserved.
+
++ Objectives:
+  By the end of this course, you will be aware of the
+  following:
+  1.  Describe the interface between hardware and software and
+  explain how software instructs hardware to accomplish desired
+  functions.
+  2.  Explain computer arithmetic hardware blocks and floating-point
+  representation.
+  3.  Explain how a hardware programming language is executed on
+  hardware and how hardware and software design affect
+  performance.
+  4.  Explain the factors that determine the performance of a program.
+  5.  Explain the techniques designers use to improve the performance
+  of programs running on hardware.
+  6.  Explain the importance of memory hierarchy in computer design
+  and how memory design impacts overall hardware performance.
+
+Chapter 1
++  Basic Concepts and
+  Computer Evolution
+
+  Computer Architecture
+  Computer Organization
+  • Attributes of a system  • Instruction set, number of
+  visible to the  bits used to represent
+  programmer  various data types, I/O
+  • Have a direct impact on  mechanisms, techniques
+  the logical execution of a  for addressing memory
+  program
+
+  Architectural
+  Computer
+  attributes
+  Architecture
+  include:
+
+  Organizational
+  Computer
+  attributes
+  Organization
+  include:
+
+  • Hardware details  • The operational units and
+  transparent to the  their interconnections
+  programmer, control  that realize the
+  signals, interfaces  architectural
+  between the computer  specifications
+  and peripherals, memory
+  technology used
+
++Computer Architecture VS Computer
+ Organization
+  Computer Architecture  Computer Organization
+
+  Concerned with the way hardware components are  Concerned with the structure and behaviour of a
+  connected together to form a computer system.  computer system as seen by the user.
+
+  Acts as the interface between hardware  Deals with the components of a connection in a
+  and software.  system.
+
+  Helps us to understand the functionalities  Tells us how exactly all the units in the system are
+  of a system.  arranged and interconnected.
+
+  A programmer can view architecture in terms of  Whereas Organization expresses the realization of
+  instructions, addressing modes and registers.  architecture.
+
+  While designing a computer system architecture is  An organization is done on the basis of
+  considered first.  architecture.
+
+  Deals with high-level design issues.  Deals with low-level design issues.
+  Architecture involves Logic (Instruction sets,  Organization involves Physical Components
+  Addressing modes, Data types, Cache  (Circuit design, Adders, Signals, Peripherals)
+  optimization)
+
++
+ Why study computer organization and
+ architecture?
+
+  • Design better programs, including system software such
+  as compilers, operating systems, and device drivers.
+  • Optimize program behavior.
+
+  • Evaluate (benchmark) computer system performance.
+
+  • Understand time, space, and price tradeoffs.
+
++
+  Structure and Function
+  ◼ Hierarchical system
+
+  ◼ Set of interrelated  ◼ Structure
+  subsystems  ◼ The way in which components
+  relate to each other
+  ◼  The hierarchical nature of
+  complex systems is essential to  ◼ Function
+  both their design and their  ◼ The operation of individual
+  description  components as part of the
+  structure
+  ◼  The designer need only deal
+  with a particular level of the
+  system at a time
+  ◼ Concerned with structure
+  and function at each level
+
++
+  Function
+  ◼ There are four basic functions that a computer can perform:
+  ◼ Data processing
+  ◼ Data may take a wide variety of forms, and the range of
+  processing requirements is broad
+  ◼ Data storage
+  ◼ Short-term
+  ◼ Long-term
+  ◼ Data movement
+  ◼ Input-output (I/O) - when data are received from or delivered to
+  a device (peripheral) that is directly connected to the computer
+  ◼ Data communications – when data are moved over longer
+  distances, to or from a remote device
+  ◼ Control
+  ◼ A control unit manages the computer’s resources and
+  orchestrates the performance of its functional parts in response
+  to instructions
+
+Functions
+
+  Dr. Radwa Rady
+
+Functions
+
+  Dr. Radwa Rady
+
++
+
+  Thank You

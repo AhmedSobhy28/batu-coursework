@@ -1,0 +1,260 @@
+Lecture 9
+
+  PROGRAMMING (2)
+
+  BY: D R . M O H AMMED A B D ELFAT TA H
+
+2025  DR. MOHAMMED ABDELFATTAH  1
+
+Objectives
+ ➢ Abstraction:
+  ✓  Abstract Class
+  ✓  Abstract Method
+  ✓  Abstract Class Rules
+
+ ➢ Inner Classes:
+  ✓  Private Inner Class
+  ✓  Static Inner Class
+  ✓  Access Outer Class
+
+Abstraction
+Abstract Classes and Methods.
+Data abstraction is the process of hiding certain details and showing only essential information to the
+user. Abstraction can be achieved with either abstract classes or interfaces (which you will learn more
+about in the next lectures).
+
+The abstract keyword is a non-access modifier, used for classes and methods:
+❑ Abstract class: is a restricted class that cannot be used to create objects (to access it, it must be
+  inherited from another class).
+
+❑ Abstract method: can only be used in an abstract class, and it does not have a body. The body is
+  provided by the subclass (inherited from).
+
+Note: An abstract class can have both abstract and regular methods.
+
+Abstraction
+ abstract class Animal
+
+ {
+
+  public abstract void animalSound();
+  // will generate an error
+
+  Animal myObj = new Animal();
+  public void sleep() {
+
+  System.out.println("Zzz");
+
+  }
+
+ }
+
+Example 1
+// Abstract class  public class Main {
+abstract class Animal {
+  public static void main(String[] args) {
+  // Abstract method (does not have a body)  // Create a Cat object
+  public abstract void animalSound();  Cat myCat = new Cat();
+  myCat.animalSound();
+  // Regular method  myCat.sleep();
+  public void sleep() {
+  System.out.println("Zzz");  }
+  }
+}  }
+
+// Subclass (inherit from Animal)
+class Cat extends Animal {
+
+  public void animalSound() {  // Output
+  // The body of animalSound() is provided here
+  System.out.println("The cat says: Meow Meow");  The cat says: Meow Meow
+  }
+}  Zzz
+
+Abstract Class Rules
+
+Example 2
+  abstract class Bike{
+  abstract void run();
+  }
+
+  class Honda4 extends Bike{
+
+  void run(){System.out.println("running safely");}
+  public static void main(String args[]){
+  Bike obj = new Honda4();
+  obj.run();
+  }
+  //Output
+  }  running safely
+
+Example 3
+ abstract class Shape{
+  abstract void draw();
+ }
+
+ //In real scenario, implementation is provided by others i.e. unknown by end user
+ class Rectangle extends Shape{
+  void draw(){System.out.println("drawing rectangle");}
+ }
+
+ class Circle1 extends Shape{
+  void draw(){System.out.println("drawing circle");}
+ }
+
+ //In real scenario, method is called by programmer or user
+ class TestAbstraction1{
+  public static void main(String args[]){
+  //In a real scenario, object is provided through method, e.g., getShape() method
+  Shape s=new Circle1();
+  s.draw();
+  }  // Output
+ }  drawing circle
+
+Example 4
+ //Example of an abstract class that has abstract and non-abstract methods
+
+ abstract class Bike{
+  Bike(){System.out.println("bike is created");}
+  abstract void run();
+  void changeGear(){System.out.println("gear changed");}
+  }
+
+  //Creating a Child class which inherits Abstract class
+  class Honda extends Bike{
+  void run(){System.out.println("running safely..");}
+  }
+
+  //Creating a Test class which calls abstract and non-abstract methods
+  class TestAbstraction2{
+  public static void main(String args[]){
+  // Output
+  Bike obj = new Honda();  bike is created
+  obj.run();
+  obj.changeGear();  running safely..
+  }
+  }  gear changed
+
+Abstract Class: Points to Remember
+❑ An abstract class must be declared with an abstract keyword.
+❑ It can have abstract and non-abstract methods.
+❑ It cannot be instantiated.
+❑ It can have constructors and static methods also.
+❑ It can have final methods which will force the subclass not to change the body of the method.
+
+❑ Java abstract classes may or may not contain abstract methods, i.e., methods without body ( public void get(); )
+❑ But, if a class has at least one abstract method, then the class must be declared abstract.
+❑ If a class is declared abstract, it cannot be instantiated.
+❑ To use an abstract class, you have to inherit it from another class, provide implementations to the abstract
+  methods in it.
+❑ If you inherit an abstract class, you have to provide implementations to all the abstract methods in it.
+
+Abstract Methods
+If you want a class to contain a particular method but you want the actual implementation of that
+method to be determined by child classes, you can declare the method in the parent class as an abstract.
+
+❑ abstract keyword is used to declare the method as abstract.
+❑ You have to place the abstract keyword before the method name in the method declaration.
+❑ An abstract method contains a method signature, but no method body.
+❑ Instead of curly braces, an abstract method will have a semoi colon (;) at the end.
+
+  public abstract class Employee {
+  private String name;
+❑ The class containing it must be declared as abstract.  private String address;
+  private int number;
+❑ Any class inheriting the current class must either:
+  ▪  override the abstract method  public abstract double computePay();
+  // Remainder of class definition
+  ▪  or declare itself as abstract.
+  }
+
+Inner Classes
+In Java, it is also possible to nest classes (a class within a class). The purpose of nested classes is to group
+classes that belong together, which makes your code more readable and maintainable.
+
+To access the inner class, create an object of the outer class, and then create an object of the inner class:
+
+class OuterClass {  public class Main {
+
+  int x = 10;  public static void main(String[] args) {
+  OuterClass myOuter = new OuterClass();
+  OuterClass.InnerClass myInner = myOuter.new InnerClass();
+  class InnerClass {
+  System.out.println(myInner.y + myOuter.x);
+  int y = 5;
+  }
+  }
+  }
+}
+  // // Outputs 15 (5 + 10)
+
+Private Inner Class
+Unlike a "regular" class, an inner class can be private or protected. If you don't want outside objects to
+access the inner class, declare the class as private:
+
+class OuterClass {
+  int x = 10;
+
+  private class InnerClass {
+  int y = 5;
+  }
+}
+
+public class Main {
+  public static void main(String[] args) {  // Output
+  OuterClass myOuter = new OuterClass();  Main.java:13: error:
+  OuterClass.InnerClass has private
+  OuterClass.InnerClass myInner = myOuter.new InnerClass();
+  access in OuterClass
+  System.out.println(myInner.y + myOuter.x);
+  OuterClass.InnerClass myInner =
+  }  myOuter.new InnerClass();
+}
+
+ Static Inner Class
+ An inner class can also be static, which means that you can access it without creating an object of the
+ outer class:
+  class OuterClass {
+  int x = 10;
+
+  static class InnerClass {
+  int y = 5;
+  }
+  }
+
+  public class Main {
+  public static void main(String[] args) {
+  OuterClass.InnerClass myInner = new OuterClass.InnerClass();
+  System.out.println(myInner.y);
+  }
+  }
+
+  // Outputs 5
+Note: just like static attributes and methods, a static inner class does not have access to members of the outer class.
+
+Access Outer Class From Inner Class
+One advantage of inner classes, is that they can access attributes and methods of the outer class:
+  class OuterClass {
+  int x = 10;
+
+  class InnerClass {
+  public int myInnerMethod() {
+  return x;
+  }
+  }
+  }
+
+  public class Main {
+  public static void main(String[] args) {
+  OuterClass myOuter = new OuterClass();
+  OuterClass.InnerClass myInner = myOuter.new InnerClass();
+  System.out.println(myInner.myInnerMethod());
+  }
+  }  // Outputs 10
+
+  Thanks
+
+References:
+https://www.w3schools.com & https://www.tutorialspoint.com & https://www.javatpoint.com
+
+2025  DR. MOHAMMED ABDELFATTAH  16

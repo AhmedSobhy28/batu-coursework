@@ -1,0 +1,214 @@
+BATU University  Fall 2025
+
+MICROPROCESSORS
+  Lecture 4: Addressing Modes
+
+  Presentation By:
+ Prof. Mohamed E. NASSAR -Prof. Osama EL NAHASS
+  Prof. Hayman EL SAYED
+
+Lecture Overview
+1  Register Addressing
+2  Immediate Addressing
+3  Direct Data Addressing
+4  Register Indirect Addressing
+5  Base-Plus-lndex Addressing
+6  Register Relative Addressing
+7  Base Relative-Plus-lndex Addressing
+
+  Introduction
+Efficient software development for the microprocessor requires a
+complete familiarity with the addressing modes employed by each
+instruction.
+
+The MOV (move data) instruction is used to describe the data-addressing
+modes.
+
+The MOV instruction transfers bytes or word of data between registers and
+memory in 8086 ….80286, words or doublewords in 80386 and above.
+
+In describing the program memory-addressing modes, the CALL, and JMP
+instruction show how to modify the flow of the program.
+
+  Introduction
+The data addressing modes include (register addressing mode, immediate
+addressing mode, direct addressing mode, register indirect addressing
+mode, base-plus-index addressing mode, register relative addressing
+mode, and , base relative -plus-index addressing mode) in 8086 ….80286
+microprocessor. The 80386 and above include a scaled-index mode of
+addressing memory data.
+
+The program memory-addressing modes includes (program relative
+memory-addressing, program direct memory-addressing, program
+indirect memory-addressing).
+
+The MOV instruction
+
+  Data-Addressing Modes
+  Transfers a copy of a byte or word from the
+Register addressing
+  source register or memory location to the
+  mode
+  destination register or memory location.
+
+  MOV  AX, BX
+
+  Register Addressing
+• Register addressing is the most common form of data addressing
+and, once the register names are learned, it is the easiest to apply.
+
+•Examples of the register-addressed instructions.
+
+  Register Addressing Example
+  MOV  BX, CX
+
+The effect of executing the MOV BX, CX instruction at the point just
+before the BX register changes. Note that only the rightmost 16 bits of
+register EBX change.
+
+  Data-Addressing Modes
+  Transfers the source-immediate byte or
+Immediate
+  word of data into the destination register or
+addressing
+  memory location.
+
+  MOV  CH, 3AH
+
+  Immediate Addressing
+•The term immediate implies that the data immediately follow the
+hexadecimal code in the memory. Also note that immediate data are
+constant data, while the data transferred from a register are variable
+data.
+  •Examples of the immediate-addressed instructions.
+
+  Immediate Addressing Example:
+  MOV  EAX, 13456H
+
+The operation of the MOV EAX,13456H instruction. This instruction
+copies the immediate data (13456H) into EAX.
+
+  Data-Addressing Modes
+  Moves a byte or word between a memory
+Direct addressing location and a register. The instruction set
+  does not support a memory-to-memory
+  transfer, except for the MOVS instruction.
+
+  MOV  [1234H], AX
+
+  Direct Data Addressing
+•Direct addressing with a MOV instruction transfers data between a
+memory location, located within the data segment, and the AL (8-bit),
+AX (16-bit), or EAX (32-bit) register.
+  •Examples of the Direct addressed instructions.
+
+  Direct Addressing
+  Example : MOV AL, [1234H]
+
+The operation of the MOV AL,[1234H] when DS = 1000H.
+
+  Data-Addressing Modes
+  Transfers a byte or word between a register
+Register indirect  and a memory location addressed by an
+  addressing  index or base register. The index and base
+  registers are BP, BX, DI, and SI.
+
+  MOV  [BX], CL
+
+  Register Indirect Addressing
+•Register indirect addressing allows data to be addressed at any
+memory location through an offset address held in any of the following
+registers: BP, BX, DI, and SI.
+  •Examples of the Register indirect addressed instructions.
+
+  Register indirect Addressing
+  Example : MOV  AX, [BX]
+
+The operation of the MOV AX,[BX] instruction when BX = 1000H and DS =
+0100H. Note that this instruction is shown after the contents of memory
+are transferred to AX.
+
+  Data-Addressing Modes
+  Transfers a byte or word between a register
+Base-plus-index  and the memory location addressed by a
+  addressing  base register (BP or BX) plus an index
+  register (DI or SI).
+
+  MOV  [BX+SI], BP
+
+  Base-Plus-lndex Addressing
+•Base-plus-index addressing is similar to indirect addressing because it
+indirectly addresses memory data.
+•In the 8086 through the 80286, this type of addressing uses one base
+register (BP or BX), and one index register (DI or SI) to indirectly address
+memory.
+  •Examples of the Base-Plus-Index addressed instructions.
+
+  Base-Plus-lndex Addressing
+  Example : MOV DX, [BX + DI]
+
+An example showing how the base-plus-index addressing mode
+functions for the MOV DX,[BX+DI] instruction. Notice that memory
+address 02010H is accessed because DS = 0100H, BX = 1000H, and DI =
+0010H.
+
+  Data-Addressing Modes
+  Moves a byte or word between a register and
+Register relative
+  the memory location addressed by an index
+  addressing
+  or base register plus a displacement.
+
+  MOV  CL,[BX+4]
+
+  Register Relative Addressing
+•Register relative addressing is similar to base-plus-index addressing and
+displacement addressing. In register relative addressing, the data in a
+segment of memory are addressed by adding the displacement to the
+contents of a base or an index register (BP, BX, Dl, or SI).
+
+  •Examples of the register Relative addressed instructions.
+
+  Register Relative Addressing
+  MOV AX, [BX + 1000H]
+
+The operation of the MOV AX,[BX+1000H] instruction, when BX = 0100H
+and DS = 0200H.
+
+  Data-Addressing Modes
+  Transfers a byte or word between a register
+Base relative-plus- and the memory location addressed by a
+ index addressing base and an index register plus a
+  displacement.
+
+  MOV  ARRAY[BX+SI],DX
+
+  Register Relative Addressing
+ Assembly Language  Size  Operation
+  Copies the byte contents of the data
+MOV DH, [BX+DI+20H]  8-bits segment memory location addressed by the
+  sum of BX, Dl, and 20H into DH.
+  Copies the word contents of the data
+MOV AX, FILE[BX+DI]  16-bits segment memory location addressed by the
+  sum of FILE, BX, and Dl into AX.
+  Copies CL into the stack segment memory
+MOV LIST[BP+DI], CL  8-bits location addressed by the sum of LIST, BP,
+  and Dl
+
+ Base Relative-Plus-lndex Addressing
+  MOV AX, [BX+SI+100H]
+
+•An example of base relative-plus-index addressing using a MOV AX,
+[BX+SI+100H] instruction.
+•Note: DS = 1000H.
+
+  Data-Addressing Modes
+  Is available only in the 80386 through the
+  Pentium 4 microprocessor. The second
+Scaled-index
+  register of a pair of registers is modified by
+ addressing
+  the scale factor of 2X, 4X, or 8X to generate
+  the operand memory address.
+
+  MOV  [EBX+2×ESI],AX

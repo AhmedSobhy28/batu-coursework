@@ -1,0 +1,237 @@
+Lecture (2)
+ " Data Communication”
+
+  Data and Signals
+
+Presented by : Dr. Maha Fathy
+
+Categories of Topology
+
+  Categories of Topology
+
+  Topology
+
+  Bus  Ring  Star  Mesh  Tree  Hybrid
+
+Bus Topology
+
+  Bus Topology
+
+  Single cable links multiple devices if occurs
+  any failure or damage to the cable the nodes
+  will not send any data
+
+Bus: Pros & Cons
+
+  Station  Station  Station  Station
+
+  Shared backbone cable
+  Terminator  Terminator
+
+  Advantages  Limitations
+
+  • Low cabling needs  • Backbone failure affects users
+  • Easy to install on a small scale  • Contention can reduce speed
+
+  A bus is inexpensive and simple, but a damaged shared backbone can
+  interrupt communication for many devices.
+
+Ring Topology
+
+  Ring Topology
+
+  The data packets must pass in circular path to
+  be delivered from station to another one.
+
+Ring: Data Flow
+
+  Station  Station  Station
+
+  Circular Path
+
+  Example: token passing
+
+  Station  Station  Station
+
+  Each station is connected to two neighboring stations in a closed loop.
+
+Data travels around the ring. A simple ring is vulnerable to a break; dual or
+protected rings provide better reliability.
+
+Star Topology
+
+  Star Topology
+
+  The data packets can be transferred from the switch
+  or hub to multiple stations, the idea of LAN in
+  buildings.
+
+Mesh Topology (Hybrid)
+
+  Mesh Topology (Hybrid)
+
+  Mesh topology is linked between Star and
+  multiple bus topologies.
+
+Full and Partial Mesh
+
+The main difference is how many devices are directly connected to each other.
+
+Full Mesh Topology
+In a Full Mesh Topology, every computer is directly connected to every other
+computer in the network.
+
+Partial Mesh Topology
+In a Partial Mesh Topology, only some computers have direct connections to each
+other. Other computers communicate through intermediate devices.
+
+A full mesh requires n(n − 1)/2 links;
+  five nodes require 10 links.
+
+Mesh Link Count
+
+For n stations, a full mesh requires n(n − 1) / 2 links. The number of links
+grows rapidly.
+
+  Four Stations  Five Stations
+
+  N1
+  N1  N2
+
+  N5  N2
+
+  N4  N3
+  N4  N3
+
+  4 nodes → 6 links
+  5 nodes → 10 links
+
+Tree Topology
+
+  Core Switch
+
+  Distribution 1  Distribution 2
+
+  Access 1  Access 2  Access 3  Access 4
+
+  A hierarchical structure: core devices connect branches of distribution and access devices.
+
+  Tree topology is useful in multi-floor and campus networks. An upper-level
+  failure may disconnect an entire branch.
+
+Hybrid Topology
+
+  Star–Bus Hybrid
+  Common bus backbone
+
+  Hub 1  Hub 2
+
+  St. 1  St. 2  St. 3  St. 1  St. 2  St. 3
+
+ Hybrid topology combines basic patterns, such as stars connected by a
+ bus. This differs from a mesh.
+
+  Comparison
+
+  Type  Structure  Main benefit  Main challenge
+
+Bus  Shared cable  Low cabling cost  Cable failure affects many
+
+Ring  Closed loop  Organized data flow  A break may affect the ring
+
+Star  Central hub / switch  Easy to manage and expand  Central device is critical
+
+Mesh  Multiple paths  High reliability  More cables and ports
+
+Tree  Hierarchical levels  Good scalability  Upper-level failures
+
+Hybrid  Combined structures  Flexible design  More design complexity
+
+ Choose a topology based on cost, network size, required reliability, and ease of
+  maintenance.
+
+Physical vs. Logical
+
+  Physical Topology  Logical Topology
+
+  St. 1  St. 2  St. 1  St. 2  St. 3  St. 4
+  Hub
+
+  St. 3  St. 4
+
+  Actual cables and connections  How signals travel through the network
+
+  Physical topology shows how devices are connected. Logical topology
+  shows how data moves between them.
+
+Hub vs. Switch
+
+Hub and a switch are central devices used to connect multiple computers in a
+network. However, they differ in how they transmit data.
+
+Network Failures
+
+  Star: Switch Failure  Mesh: Link Failure
+
+  S1  S2  A  B
+
+  Switch
+
+  S3  S4  D  C
+
+  All stations lose this connection  Alternate A–D–C–B path exists
+
+  A star depends on its central device. A mesh may keep working after a link
+  failure when another path is available.
+
+Wireless Topology
+
+  Infrastructure Mode  Ad Hoc Mode
+
+  Laptop  Tablet
+  Laptop  Phone
+  Access Point
+
+  Laptop  Phone
+  Tablet  PC
+
+  Devices connect through an AP  Devices communicate without an AP
+
+  Infrastructure Wi-Fi uses an access point. Ad hoc wireless networks
+  connect participating devices directly.
+
+Campus Network
+
+  Campus Core
+
+  Building A  Building B  Building C
+
+  Access  Access  Access  Access  Access  Access
+
+  Use stars within buildings and a tree between buildings; redundant links
+  can improve campus reliability.
+
+Small Office LAN
+  Router
+
+  Switch  Wi-Fi AP
+
+  PC 1  PC 2  Printer  Laptop  Phone
+
+  Wired star network  Wireless devices
+
+  An office often combines a switched wired star with a wireless access
+  point to serve different devices.
+
+Review Questions
+
+  Which topology connects all nodes to a shared backbone?
+
+  Which topology connects stations to a central switch?
+
+  Why does full-mesh cabling grow rapidly as nodes increase?
+
+  Is a star connected to bus segments a mesh or a hybrid?
+
+  Discuss your answers and explain which devices or cables can cause
+  network communication to fail.

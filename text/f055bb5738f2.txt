@@ -1,0 +1,101 @@
+Section 1: Routing Tables and Route Sources
+Q1. What is the main purpose of routing?
+A) Assigning MAC addresses B) Determining the path used to forward packets C)
+  Creating user accounts D) Encrypting network traffic
+Q2. Which of the following can provide routes to a routing table?
+A) Directly connected networks B) Static routes C) Dynamic routing protocols D) All of
+  the above
+Q3. Which routing table code identifies a directly connected network?
+A) L B) C C) S D) O
+Q4. Which routing table code identifies a local interface address?
+A) L B) C C) S D) *
+Q5. Which routing table code identifies a static route?
+A) O B) C C) S D) L
+Q6. Which routing table code identifies a route learned through OSPF?
+A) O B) S C) C D) L
+Q7. What does administrative distance indicate?
+A) Route bandwidth B) Trustworthiness of the route source C) Packet size D) Number of
+  router interfaces
+
+Q8. What is the administrative distance of a static route according to the lecture?
+A) 0 B) 1 C) 90 D) 120
+Q9. What is the administrative distance of OSPF?
+A) 20 B) 90 C) 110 D) 120
+Q10. What is the administrative distance of RIP?
+A) 1 B) 90 C) 110 D) 120
+Section 2: Routing Table Entries and Direct Connections
+Q11. What does a route metric help determine?
+A) The preferred route based on the routing protocol's metric B) Router username C)
+  Destination MAC address D) Number of interfaces
+Q12. What is the next-hop address?
+A) The final user's address B) The IP address of the next router to which a packet is
+  forwarded C) Router hostname D) Subnet mask
+Q13. What does the exit interface identify?
+A) The interface used to send packets toward their destination B) A disabled interface C)
+  The destination network name D) The routing protocol version
+Q14. What does the destination network prefix length specify?
+A) The number of far-left bits that must match B) Number of routers C) Number of
+  packets D) Route metric value
+
+Q15. When does a router add a directly connected route to its routing table?
+A) When a file is created B) When an interface has an IP address and is activated C)
+  When RIP is disabled D) Only after a static route is added
+Q16. What prefix length is used for an IPv4 local route?
+A) /24 B) /16 C) /32 D) /128
+Q17. What prefix length is used for an IPv6 local route?
+A) /32 B) /64 C) /128 D) /0
+Section 3: Default, Static, and Dynamic Routing
+Q18. What is the purpose of a default route?
+A) Forwarding packets when no specific matching route exists B) Removing routing table
+  entries C) Assigning IP addresses automatically D) Replacing directly connected
+  routes
+Q19. Which IPv4 prefix represents a default route?
+A) 192.168.1.0/24 B) 127.0.0.1/8 C) 0.0.0.0/0 D) 255.255.255.255/32
+Q20. A default route is also known as the:
+A) Child route B) Gateway of last resort C) Local route D) Loopback route
+Q21. How are static routes configured?
+A) Automatically by routers B) Manually by a network administrator C) Only by end users
+  D) By DNS servers
+
+Q22. What happens when a static route's network topology changes?
+A) It always updates automatically B) It may need to be manually reconfigured C) It
+  deletes all routes D) It becomes an OSPF route automatically
+Q23. What is a key benefit of dynamic routing protocols?
+A) Automatically sharing reachability information about remote networks B) Requiring no
+  CPU or memory C) Working with only one router D) Never responding to topology
+  changes
+Q24. Which routing method can automatically adapt to topology changes?
+A) Static routing B) Dynamic routing C) Direct connection only D) Manual addressing
+Q25. Which is a common use of static routing?
+A) Explicitly defining a path to a specific network B) Automatically discovering every new
+  network C) Continuously exchanging routing tables D) Automatically adapting to every
+  topology change
+Q26. Which routing approach is generally more scalable for networks with many routers?
+A) Static routing B) Dynamic routing C) Direct connection only D) No routing
+
+Q27. Which resources can dynamic routing protocols use?
+A) No CPU or memory B) CPU, memory, and link bandwidth C)
+  Disk space only D) Printer resources only
+Section 4: Dynamic Routing Protocols
+Q28. Which protocol is classified as a link-state protocol in the
+  lecture?
+A) RIPv2 B) OSPFv2 C) BGP-4 D) RIPng
+Q29. Which protocol is listed as an exterior gateway protocol in
+  the lecture?
+A) OSPFv2 B) RIPv2 C) BGP-4 D) IS-IS
+Q30. How do dynamic routing protocols learn about remote
+  networks?
+A) Routers exchange routing information with neighboring
+
+Answer Key
+Question Answer  Question Answer  Question Answer
+1 B  11 A 21 B
+2 D  12 B 22 B
+3 B  13 A 23 A
+4 A  14 A 24 B
+5 C  15 B 25 A
+6 A  16 C 26 B
+7 B  17 C 27 B
+8 B  18 A 28 B
+9 C  19 C 29 C
+10 D 20 B 30 A

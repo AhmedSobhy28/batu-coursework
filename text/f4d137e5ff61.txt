@@ -1,0 +1,105 @@
+Sheet 1: Introduction To Microprocessor
+
+  h  Ahm
+  And Computer
+
+  ed
+
+Section A — Conceptual Questions and Answers
+
+Q1. What is the difference between the internal and external data bus?
+
+Internal Data Bus:
+Transfers data between internal CPU components, such as registers, the ALU, and internal
+
+  h
+processing units. Its width depends on the processor architecture.
+
+External Data Bus:
+
+  Ahm
+  ed
+Transfers data between the CPU and external components, such as RAM, ROM, and
+input/output devices.
+Its width determines how many bits can be transferred at a time between the CPU and
+external components.
+
+Example: The 8086 has a 16-bit external data bus, while the 8088 has an 8-bit external data
+bus.
+
+  h  Ahm
+  ed
+
+Q3. How many memory locations can be accessed by the 8086/8088? How many
+
+input/output devices can be accessed?
+
+A. Memory locations
+
+Both the 8086 and 8088 have a 20-bit address bus.
+  Memory locations=2 = 1,048,576
+
+  h
+Therefore, each processor can address 1 MB of memory (1,048,576 byte locations).
+
+B. Input/output addresses
+
+  Ahm
+  ed
+Both processors support a 16-bit I/O port address space.
+  I/O addresses=2 = 65,536
+
+Therefore, each can address 65,536 I/O port addresses, ranging from 0000H to FFFFH.
+Note that I/O port addresses are not necessarily the same as the number of physical
+devices, because a device may use multiple ports.
+
+Q4. What is meant by pipelined execution in general?
+
+Pipelined execution is a technique in which different stages of instruction processing
+
+overlap to improve processor performance.
+
+In the 8086 and 8088, the processor is divided into two main units:
+
+  h  Ahm
+  Bus Interface Unit (BIU): Fetches instruction bytes from memory and stores them in a
+  prefetch queue.
+  Execution Unit (EU): Decodes and executes instructions.
+
+  ed
+While the EU executes an instruction, the BIU can fetch the next instruction bytes.
+
+Q5. Draw the block diagram of a computer system showing address, data, and control
+
+buses.
+
+  Address Bus: Carries memory
+  addresses (One-way /
+
+  h
+  Unidirectional).
+
+  Data Bus: Transfers data between
+
+  Ahm
+  ed
+  CPU, memory, and I/O devices
+  (Two-way / Bidirectional).
+
+  Control Bus: Carries control signals
+  (e.g., READ, WRITE, INTERRUPT).
+
+Q6. State the address bus and data bus for thee following processor : i. 8086 ii. 8088
+
+  8086 Address bus 20 line add Data bus 16 bit
+  8088 Address bus 20 line add Data bus 8 bit
+
+  h  Ahm
+  ed
+
+REVISION
+
+Numbering Systems
+
+  h  Ahm
+  ed

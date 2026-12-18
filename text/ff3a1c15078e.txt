@@ -1,0 +1,49 @@
+Information
+  Technology
+
+Computer Architecture
+
+What is an instruction set?
+
+Elements of an Instruction
+
+A Simple Instruction Format
+
+Opcodes
+
+Example
+
+Continue….
+
+Instruction Types
+
+Number of Addresses (a)
+
+Number of Addresses (b)
+
+Number of Addresses (c)
+
+Number of Addresses (d)
+
+Find the Instruction Set
+
+Three-address instructions
+
+Two-address instructions
+
+One-address instructions
+
+How many addresses
+
+Design Decisions (1)
+
+Design Decisions (2)
+
+Continue…..
+
+The design trade-offs
+
+Utilization of Instruction
+Addresses
+
+  Thank You

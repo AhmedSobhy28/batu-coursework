@@ -1,0 +1,27 @@
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course: Computer Architecture  Lecturers: Dr. ………..
+Semester: 1st term 2025/2026.  Assistant: Eng ………., Eng……….,
+
+  Tutorial 4: Computer Architecture
+
+Q1. Draw the IAS memory format
+
+Q2. Draw the IAS structure by its registers
+
+  Page 1 of 3
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Q3. Explain each block in the flow chart that is responsible for the fetch
+cycle
+
+  Page 2 of 3
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Q4. Illustrate the three CPU's basic operations and explain each one
+
+Q5. Illustrate 4 basic categories for the instruction set classification
+
+  Page 3 of 3

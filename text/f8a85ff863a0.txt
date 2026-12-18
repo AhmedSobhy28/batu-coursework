@@ -1,0 +1,153 @@
+Lecture
+ VLAN
+
+  VLAN
+Virtual Local Area Network
+
+Local Area Network: is devices as computers printers, servers and switches that
+connected in the same place as home or office.
+
+ LAN is single broadcast domain
+• That means if the mac address is FF-FF-FF-FF-
+  FF-FF then the data will arrive to all device
+  into the LAN that mean broadcasting domain.
+
+  VLAN
+• It is dividing
+  one LAN into
+  more than one
+  LAN to:
+1. Decrease the
+broadcast traffic.
+2. Separate the
+broadcast
+domain.
+
+Question: why we want
+  to decrease the
+ broadcast traffic and
+separate the broadcast
+  domain?
+
+• If there are
+  many number
+  of devices for
+  different
+  departments
+  connected to
+  one LAN the
+  broadcast
+  traffic is
+  loaded:
+
+  Speed  Performance
+
+ How can we can solve
+the problem physically?
+
+• First solution:
+Divide the devices into number of LANs and
+connect them by router.
+
+Cost
+
+• Second solution:
+Separate each department by individual switch
+but also high cost.
+
+VLAN: Convert the switch into number
+  of switches but virtually
+
+  v  v
+
+  How make the VLAN
+➢Brainstorm VLAN Groupings.
+➢Prepare Unique VLAN IDs.
+➢Create a Logical Network Diagram or
+ Map.
+➢Connect Network Devices to Appropriate
+ Switch Ports.
+➢Configure Switch Ports.
+➢Assign Switch Ports to VLANs.
+
+Specific port or interface for VLAN represent a
+separated LAN but virtually.
+Also, each VLAN has unique ID.
+
+  Advantages of VLAN
+1. Scalability
+2. Security
+3. Separate the broadcast domain
+4. Decrease the broadcasting traffic
+5. Increase the performance of the network
+
+If VLAN 20 want to connect to VLAN 30?
+
+If VLAN 20 want to connect to VLAN 30, that need router
+( gateway) to contact between VLANs via frames.
+
+VLAN Trunking
+
+  VLAN Trunking
+• Special port
+  in each
+  switch is
+  configured
+  as a trunk
+  port to
+  interconnect
+  two VLAN
+  switches.
+
+Any switch has two types of ports:
+➢Access port: connect devices to switch
+➢Trunk port: connect between switches,
+ send data from VLAN to different VLAN
+
+  VLAN Tagging
+• VLAN Trunk allows
+  switches to forwards
+  frames from different
+  VLANs over a single link
+  called trunk. This is done
+  by adding an additional
+  header information called
+  tag to the Ethernet frame.
+  The process of adding this
+  small header is
+  called VLAN tagging.
+
+• Trunk port add
+  beside the
+  frame 802.1Q
+  tag that
+  contains
+1. Tag protocol
+Identifier (TPID).
+2. Tag Control
+Information (TCI),
+that contains
+VLAN ID.
+
+  Types of VLANs
+• Management VLAN
+• Voice VLAN
+• Native VLAN
+• Default VLAN
+• Data VLAN
+
+• Default VLAN: refers to the one that all of the
+  ports on a device belong to when it is switched on.
+  On most switches, this default is VLAN 1 and
+  should be changed for security reasons.
+
+Native VLAN: The native VLAN is the one into
+which untagged traffic will be put when it's
+received on a trunk port.(contact between two
+default VLANs of 2 switches)
+
+If data send between 2 switches without using
+tagging, the switch receive the data by default VLAN
+(native VLAN), which mean VLAN 1 so in
+configuration you should select similar native VLAN
+for switches.

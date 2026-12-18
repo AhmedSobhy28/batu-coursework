@@ -1,0 +1,157 @@
+Original example: for loop
+Repeat a command for each item
+
+  • The for loop assigns each list item to item, then runs the commands between do and done.
+  • The variable is referenced as $item. Quoting variables is a good habit, especially when values can contain
+  spaces.
+
+  TERMINAL / SCRIPT  EXPECTED OUTPUT
+
+  for item in apple orange banana; do  Fruit: apple
+  echo "Fruit: $item"  Fruit: orange
+  done  Fruit: banana
+
+Original example: while loop
+Repeat while a condition is true
+
+  • count starts at 1. The test -le 3 means “less than or equal to 3.”
+  • ((count++)) increases the number after each pass. When count becomes 4, the loop stops.
+
+  TERMINAL / SCRIPT  EXPECTED OUTPUT
+
+  count=1  Count = 1
+  while [ "$count" -le 3 ]; do  Count = 2
+  echo "Count = $count"  Count = 3
+  ((count++))
+  done
+
+Original example: create folders
+Automate repeated directory creation
+
+  • mkdir -p creates a directory and its parent directories if needed.
+  • If the folder already exists, mkdir -p does not report an error. The loop creates five weekly folders.
+
+  TERMINAL / SCRIPT  EXPECTED OUTPUT
+
+  for week in 1 2 3 4 5; do  Week1 Week2 Week3 Week4 Week5
+  mkdir -p "Week$week"
+  done
+  ls -d Week*
+
+Original example: files and directories
+Read the commands before running them
+
+  • pwd prints the current working directory; ls -l shows detailed file information.
+  • cp copies, mv renames or moves, and cat prints file contents.
+  • The example assumes marks.txt and old.txt already exist in the current directory.
+
+  TERMINAL / SCRIPT  EXPECTED OUTPUT
+
+  mkdir -p reports  total 4
+  cp marks.txt reports/  -rw-r--r-- 1 user user 12 marks.txt
+  mv old.txt new.txt  Amina 90
+  ls -l reports  Omar 84
+
+  cat reports/marks.txt
+
+Original example: organize files by extension
+Move PDFs and JPGs into separate folders
+
+  • The loop processes matching files in the current directory and moves them into categorized folders.
+  • The nullglob setting prevents an unmatched pattern such as *.pdf from being treated as a literal filename.
+  • Test in a temporary folder first; moving files changes their location.
+
+  TERMINAL / SCRIPT  EXPECTED OUTPUT
+
+  shopt -s nullglob  PDFs: 2
+  mkdir -p PDFs JPGs  JPGs: 3
+  for file in *.pdf; do
+  mv -- "$file" PDFs/
+  done
+  for file in *.jpg *.jpeg; do
+  mv -- "$file" JPGs/
+  done
+  printf 'PDFs: '; find PDFs -maxdepth 1 -type f | wc -l
+  printf 'JPGs: '; find JPGs -maxdepth 1 -type f | wc -l
+
+Original example: functions
+Reusable commands with arguments
+
+  • Defining a function does not execute it; call it by its name.
+  • The first argument is available as $1. local keeps the variable inside the function.
+  • show_date runs the date command and prints the current system date and time.
+
+  TERMINAL / SCRIPT  EXPECTED OUTPUT
+
+  greet() {  Hello, Ahmed
+  local person="$1"  Fri Dec 4 13:43:00 EET 2026
+  echo "Hello, $person"  (Output date/time will vary.)
+  }
+  show_date() {
+  date
+  }
+  greet "Ahmed"
+  show_date
+
+Original example: check disk usage
+Use df and a condition
+
+  • df -P / prints filesystem usage for the root filesystem in a predictable one-line format.
+  • awk extracts the percentage field. The condition warns when usage is at least 80%.
+  • The exact percentage depends on the machine.
+
+  TERMINAL / SCRIPT  EXPECTED OUTPUT
+
+  usage=$(df -P / | awk 'NR==2 {gsub("%","",$5); print $5}')  Root filesystem usage: 42%
+  echo "Root filesystem usage: ${usage}%"  Disk usage is acceptable
+  if [ "$usage" -ge 80 ]; then  (Example values only.)
+  echo "Warning: disk usage is high"
+  else
+  echo "Disk usage is acceptable"
+  fi
+
+Original example: arguments and exit status
+Pass information when launching a script
+
+  • $0 is the script name; $1 is the first argument; $@ is all arguments; $# is the argument count.
+  • Exit status 0 usually means success. A nonzero status indicates an error or a special condition.
+
+  TERMINAL / SCRIPT  EXPECTED OUTPUT
+
+  # args.sh  $ bash args.sh Linux Bash
+  echo "Script: $0"  Script: args.sh
+  echo "First argument: $1"  First argument: Linux
+  echo "All arguments: $@"  All arguments: Linux Bash
+
+  echo "Number of arguments: $#"  Number of arguments: 2
+  Previous status: 0
+  echo "Previous status: $?"
+
+Original example: dated backup
+Create a compressed archive
+
+  • tar -czf creates a gzip-compressed archive: c=create, z=gzip, f=filename.
+  • The timestamp prevents each run from overwriting the previous backup.
+  • Check the destination and available disk space before running.
+
+  TERMINAL / SCRIPT  EXPECTED OUTPUT
+
+  source="$HOME/Documents"  Created: /home/student/backup-20261204-134300.tar.gz
+  backup="$HOME/backup-$(date +%Y%m%d-%H%M%S).tar.gz"  (Your path and timestamp will differ.)
+  tar -czf "$backup" "$source"
+  echo "Created: $backup"
+
+Original example: interactive menu
+Use case for clear choices
+
+  • case compares the user selection against patterns.
+  • The *) branch handles any input that did not match the listed options.
+
+  TERMINAL / SCRIPT  EXPECTED OUTPUT
+
+  read -r -p "Choose (1) list or (2) show date: " choice  Choose (1) list or (2) show date: 2
+  case "$choice" in  Fri Dec 4 13:43:00 EET 2026
+  1) ls -la ;;
+  2) date ;;
+  *) echo "Invalid choice" ;;
+  esac

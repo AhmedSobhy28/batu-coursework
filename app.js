@@ -678,6 +678,15 @@
     </div>`;
   }
 
+  /* The study assistant's button only exists when its module loaded and its
+     flag is on, so the row is byte-identical for every other visitor. */
+  function aiBtnHTML(f) {
+    if (!window.CW_AI || !window.CW_AI.enabled || f.kind === 'link') return '';
+    return `<button class="file-ai" type="button" data-ai="${f.id}" title="اشرح الملف بالعربي" aria-label="اشرح ${esc(f.title)} بالعربي">
+      <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.1l1.25 3.2 3.2 1.25-3.2 1.25L6 10l-1.25-3.2L1.55 5.55l3.2-1.25z" fill="currentColor"/></svg>
+      <span>شرح</span></button>`;
+  }
+
   function fileRowHTML(f, i = 0, w = null) {
     const done = state.done.has(f.id);
     const link = f.kind === 'link';
@@ -693,6 +702,7 @@
       <div class="file-main">
         <span class="file-kind" style="--kind:var(${kindVar(f.kind)})">${kindLabel(f.kind)}</span>
         <span class="file-title" dir="auto">${esc(f.title)}</span>
+        ${aiBtnHTML(f)}
         <span class="file-lead" aria-hidden="true"><i class="file-hint">${f.ext === 'link' ? 'link' : (f.ext || 'file')} · ${esc(w ? w.title : '')}${done ? ' · done' : ''}</i></span>
         <button class="file-ext" type="button" data-ext="${extKey(f)}" title="Show only ${f.ext === 'link' ? 'links' : esc(f.ext || 'files')}">${f.ext === 'link' ? 'link' : (f.ext || 'file')}</button>
       </div>
@@ -807,11 +817,20 @@
         sfx('move');
       };
 
+      const aiBtn = row.querySelector('.file-ai');
+      if (aiBtn) aiBtn.onclick = (e) => {
+        e.stopPropagation();
+        const wk = course.weeks.find(x => x.slug === f.weekSlug);
+        window.CW_AI.open(f, { course: course.name, week: wk ? (wk.topic || wk.title) : '' });
+      };
+
       row.addEventListener('click', (e) => {
         if (e.target.closest('.file-open') || e.target.closest('.check') || e.target.closest('.file-ext')) return;
+        if (e.target.closest('.file-ai')) return;
         openFile(f, row);
       });
       row.addEventListener('keydown', (e) => {
+        if (e.target.closest('.file-ai')) return;
         if (e.key === 'Enter') { e.preventDefault(); openFile(f, row); }
       });
       row.addEventListener('focus', () => { selectRow(row); });

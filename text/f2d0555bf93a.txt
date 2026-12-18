@@ -1,0 +1,449 @@
+Switching Concepts (SRWE v7.0 – Module 2)
+  Comprehensive 40-Question Multiple-Choice Assessment | Medium & Hard Tiered Bank
+
+Instructions: Select the single best answer (A, B, C, or D) for each question. The complete Answer Key with concise
+explanations is provided at the end of the document.
+
+SECTION 1: MEDIUM DIFFICULTY QUESTIONS (1–20)
+
+1. A network technician runs 'ipconfig /all' on a Windows workstation and observes the Physical Address '00-0C-
+29-6C-F3-E5'. Which portion of this 48-bit identifier represents the Organizationally Unique Identifier (OUI)?
+  A) 00-0C-29 (the first 24 bits)
+  B) 6C-F3-E5 (the last 24 bits)
+  C) 00-0C-29-6C (the first 32 bits)
+  D) 29-6C-F3-E5 (the last 32 bits)
+2. Which statement accurately describes how a Layer 2 switch populates and maintains its Content Addressable
+Memory (CAM) table?
+  A) It records the destination MAC address of every incoming frame along with the egress port.
+  B) It records the source MAC address and ingress port of incoming frames, refreshing the 5-minute timer if
+  the entry already exists.
+  C) It queries connected hosts every 5 minutes using ARP broadcasts to rebuild the port-to-MAC mapping.
+  D) It statically maps IPv4 addresses to physical ports during initial auto-negotiation.
+3. A switch receives an Ethernet frame on FastEthernet 0/1. After looking up the destination MAC address in its
+CAM table, it finds no matching entry. How does the switch handle this frame?
+  A) It drops the frame and sends an ICMP Destination Unreachable message to the sender.
+  B) It floods the frame out all active ports, including FastEthernet 0/1.
+  C) It floods the frame out all active ports except FastEthernet 0/1.
+  D) It buffers the frame for 5 minutes until an ARP reply updates the CAM table.
+4. What happens when a Layer 2 switch receives a frame whose source MAC address is identical to its
+destination MAC address?
+  A) The switch floods the frame out all ports to verify loop-free STP convergence.
+  B) The switch forwards the frame back out the ingress interface.
+  C) The switch discards the frame.
+  D) The switch updates the CAM table timeout to 0 seconds and strips the FCS trailer.
+5. In the Ethernet frame structure, which two fields immediately follow the 8-byte Preamble and precede the 2-
+byte Type field?
+  A) Source IP Address and Destination IP Address
+  B) Source MAC Address (6 bytes) followed by Destination MAC Address (6 bytes)
+  C) Destination MAC Address (6 bytes) followed by Source MAC Address (6 bytes)
+  D) Frame Check Sequence (4 bytes) followed by Data Payload
+
+6. Why is the Destination MAC Address placed before the Source MAC Address in an Ethernet frame header?
+  A) To allow switches using cut-through switching to determine the egress port as early as possible.
+  B) To enable the receiving NIC to calculate the CRC checksum before reading the payload.
+  C) To ensure ARP requests can bypass the Data Link layer encapsulation process.
+  D) To allow half-duplex hubs to eliminate collision domains before frame transmission.
+7. Host A (10.0.0.1) needs to send a packet to Host D (10.0.0.4) on the same LAN, but Host D's MAC address is
+not in Host A's ARP cache. What action does Host A take first?
+  A) Host A sends a unicast frame to the switch asking for the port number of 10.0.0.4.
+  B) Host A broadcasts an ARP request to all devices on the LAN asking which device owns 10.0.0.4.
+  C) Host A encapsulates the IP packet with a destination MAC of 00-00-00-00-00-00 and forwards it to the
+  default gateway.
+  D) Host A switches to half-duplex mode and transmits the frame using CSMA/CA.
+8. Which switching method is Cisco's preferred default because it verifies frame integrity via the FCS before
+making a forwarding decision?
+  A) Fast-forward cut-through switching
+  B) Fragment-free switching
+  C) Store-and-forward switching
+  D) Adaptive parity switching
+9. Which characteristic uniquely distinguishes Fragment-Free switching from standard fast-forward Cut-Through
+switching?
+  A) Fragment-Free checks the entire 4-byte FCS trailer before forwarding.
+  B) Fragment-Free reads at least the first 64 bytes of the frame before forwarding to filter out collision
+  fragments (runts).
+  C) Fragment-Free supports asymmetric bandwidth between 100 Mbps ingress and 1000 Mbps egress ports.
+  D) Fragment-Free recalculates parity bits on every byte of the network header.
+10. Under which condition will a collision domain exist on a link connected to a modern Layer 2 Ethernet
+switch?
+  A) When the switch port is configured with fast internal shared memory.
+  B) When one or more connected devices operate in half-duplex mode.
+  C) When both the PC NIC and the switch port auto-negotiate to full-duplex at 1000 Mbps.
+  D) When Spanning Tree Protocol (STP) blocks redundant switch-to-switch trunks.
+11. A PC with a 100 Mbps NIC is connected to a switch port supporting 10/100/1000 Mbps, with auto-
+negotiation enabled on both ends. What speed and duplex settings will the link establish?
+  A) 1000 Mbps, Full-Duplex
+  B) 100 Mbps, Half-Duplex
+  C) 100 Mbps, Full-Duplex
+  D) 10 Mbps, Full-Duplex
+
+12. Which Data Link layer error-detection technique appends a 4-byte trailer computed via polynomial division
+($f(x)$) by the sender and verified identically by the receiver?
+  A) Even Parity Bit Checking
+  B) Cyclic Redundancy Check (CRC)
+  C) Carrier Sense Multiple Access (CSMA)
+  D) Address Resolution Protocol (ARP)
+13. In simple parity checking at the Data Link layer, a sender transmits the bit stream '0110101010'. Based on
+the standard even-parity rule shown in the lecture, what parity bit value is assigned?
+  A) Parity bit = 0, because the stream contains 5 ones (an odd number).
+  B) Parity bit = 1, because the stream contains 5 ones (an odd number).
+  C) Parity bit = 0, because the stream starts and ends with 0.
+  D) Parity bit = 1, because the total bit length is 10 (an even number).
+14. Which feature of a Layer 2 switch specifically enables it to temporarily store incoming frames while
+resolving speed mismatches between ingress and egress ports?
+  A) High Port Density
+  B) Large Frame Buffers
+  C) Content Addressable Memory (CAM)
+  D) Spanning Tree Protocol (STP)
+15. In the OSI-to-TCP/IP model mapping, which two OSI layers correspond directly to the TCP/IP Network Access
+layer where Ethernet switching and MAC addressing operate?
+  A) Network and Transport layers
+  B) Session and Presentation layers
+  C) Data Link and Physical layers
+  D) Application and Data Link layers
+16. Which protocol prevents Layer 2 switching loops when redundant physical links exist between switches in a
+LAN?
+  A) ARP (Address Resolution Protocol)
+  B) CSMA/CD (Carrier Sense Multiple Access / Collision Detection)
+  C) STP (Spanning Tree Protocol)
+  D) DHCP (Dynamic Host Configuration Protocol)
+17. What are the three distinct traffic transmission types that can cause a switch to forward frames across single
+or multiple ports?
+  A) Simplex, Half-Duplex, and Full-Duplex
+  B) Unicast, Multicast, and Broadcast
+  C) Ingress, Egress, and Flooding
+  D) Preamble, Header, and Trailer
+
+18. During data encapsulation moving down the OSI stack, what is the correct Protocol Data Unit (PDU)
+transformation from the Transport layer to the Physical layer?
+  A) Packet -> Segment -> Frame -> Bits
+  B) Segment -> Packet -> Frame -> Bits
+  C) Frame -> Packet -> Segment -> Bits
+  D) Segment -> Frame -> Packet -> Bits
+19. Which term specifically refers to the switch interface through which a frame enters the switch, and which
+term refers to the interface through which it leaves?
+  A) Egress = entering; Ingress = exiting
+  B) Ingress = entering; Egress = exiting
+  C) Upstream = entering; Downstream = exiting
+  D) Trunk = entering; Access = exiting
+20. What is the primary role of CSMA (Carrier Sense Multiple Access) at the Data Link layer?
+  A) To encrypt frames between the Presentation and Session layers.
+  B) To resolve 32-bit IPv4 addresses into 48-bit hardware addresses.
+  C) To control access to shared transmission media and avoid or manage data collisions.
+  D) To verify the 4-byte CRC trailer on jumbo Ethernet frames.
+
+SECTION 2: HARD DIFFICULTY QUESTIONS (21–40)
+
+21. A switch has the following CAM table entries: EE -> Port 1, AA -> Port 2, BA -> Port 3, EA -> Port 4, AC -> Port
+5, AB -> Port 6. A frame arrives on Port 2 with Source MAC 'AA' and Destination MAC 'CD'. What two actions
+does the switch perform?
+  A) Adds AA to Port 2 as a new entry, and drops the frame because CD is unknown.
+  B) Resets the 5-minute aging timer for AA on Port 2, and floods the frame out Ports 1, 3, 4, 5, and 6.
+  C) Resets the 5-minute aging timer for AA on Port 2, and floods the frame out Ports 1, 2, 3, 4, 5, and 6.
+  D) Sends an ARP request out Ports 1, 3, 4, 5, and 6 to locate CD before forwarding.
+22. An enterprise deploys high-frequency trading servers requiring switch latency under 10 microseconds. The
+servers connect to 10 Gbps switch ports, while storage backups run on 1 Gbps switch ports. Why will Cut-
+Through switching fail for traffic flowing from the 10 Gbps ports to the 1 Gbps ports?
+  A) Cut-through switching discards any frame larger than 64 bytes.
+  B) Cut-through switching cannot buffer frames to accommodate asymmetric speed mismatches between
+  ingress and egress ports.
+  C) Cut-through switching requires STP to disable 10 Gbps links during CRC validation.
+  D) Cut-through switching only operates on half-duplex links using CSMA.
+23. A network experiences severe bandwidth degradation after a failing NIC begins transmitting corrupted
+frames with valid destination MAC addresses but invalid FCS values. Which switch configuration is causing these
+damaged frames to propagate across the LAN?
+  A) Store-and-forward switching with large frame buffers
+  B) Cut-through switching
+  C) Auto-negotiation set to full-duplex
+  D) High port density with fast internal bus switching
+
+24. Compare Store-and-Forward switching and Cut-Through switching when handling a 9,200-byte jumbo frame.
+How many bytes must each method receive before initiating forwarding?
+  A) Store-and-Forward: 64 bytes; Cut-Through (Fast-Forward): 14 bytes (after Preamble)
+  B) Store-and-Forward: all 9,200 bytes; Cut-Through (Fast-Forward): 6 bytes of Destination MAC (after the 8-
+  byte Preamble)
+  C) Store-and-Forward: 1,500 bytes; Cut-Through (Fast-Forward): 26 bytes
+  D) Store-and-Forward: all 9,200 bytes; Cut-Through (Fast-Forward): 4 bytes of FCS
+25. Host A (10.0.0.1) wants to send data to Host D (10.0.0.4) through a newly rebooted Layer 2 switch whose
+CAM table is completely empty. Assuming Host A's ARP cache is also empty, what is the exact sequence of
+frames traversing the switch?
+  A) 1) Unicast ARP Request flooded by switch; 2) Broadcast ARP Reply flooded by switch; 3) Unicast Data frame
+  forwarded directly.
+  B) 1) Broadcast ARP Request flooded by switch (switch learns A's MAC); 2) Unicast ARP Reply forwarded
+  directly to A (switch learns D's MAC); 3) Unicast Data frame forwarded directly to D.
+  C) 1) Broadcast ARP Request flooded by switch; 2) Unicast ARP Reply flooded by switch; 3) Unicast Data frame
+  flooded by switch.
+  D) 1) Multicast ARP Request sent to switch; 2) Switch replies on behalf of Host D; 3) Unicast Data frame
+  forwarded.
+26. On a 24-port Catalyst switch, 20 ports are connected to full-duplex workstations, and 4 ports are connected
+to a legacy half-duplex hub hosting 4 PCs. How many total collision domains exist in this topology?
+  A) 1 collision domain
+  B) 4 collision domains
+  C) 21 collision domains
+  D) 24 collision domains
+27. A workstation NIC is manually hardcoded to 100 Mbps Full-Duplex, while the connected switch port is left at
+its default auto-negotiation setting. What duplex mismatch condition occurs and why?
+  A) Both sides default to 1000 Mbps Full-Duplex, causing buffer overflows.
+  B) The switch detects 100 Mbps speed via electrical signaling but cannot detect duplex, defaulting to Half-
+  Duplex and causing late collisions.
+  C) The switch disables the port via STP because manual speed settings violate ASIC hardware rules.
+  D) The workstation drops to 10 Mbps Half-Duplex to match the switch's lowest supported speed.
+28. During frame decapsulation at a receiving host, in what order are headers and trailers stripped as the data
+moves up to the Application layer?
+  A) IP Header -> Ethernet Header/Trailer -> TCP Segment Header -> Application Data
+  B) Ethernet Header and FCS Trailer -> IP Header -> TCP/UDP Header -> Application Data
+  C) FCS Trailer -> TCP/UDP Header -> IP Header -> Ethernet Header
+  D) Preamble -> IP Header -> Ethernet Header -> FCS Trailer
+
+29. Which combination of switch hardware architectures allows a modern switch to forward traffic at wire
+speed across 48 ports without internal bottlenecks?
+  A) Half-duplex CSMA controllers and 64-byte fragment buffers
+  B) Application-Specific Integrated Circuits (ASICs) paired with a fast internal bus or shared memory
+  C) Software-based CPU routing lookups paired with ARP cache flooding
+  D) Single-port serial buffers paired with parity bit recalculation
+30. A frame arrives at Switch S1 with Destination MAC 'FF-FF-FF-FF-FF-FF' and Source MAC '00-0C-29-6C-F3-E5'
+on port Gi0/1. How will S1 treat the destination MAC address with respect to its CAM table?
+  A) S1 adds 'FF-FF-FF-FF-FF-FF' to Gi0/1 in the CAM table and forwards the frame to the default gateway.
+  B) S1 learns '00-0C-29-6C-F3-E5' on Gi0/1, never adds 'FF-FF-FF-FF-FF-FF' to the CAM table, and floods the
+  frame out all other active ports.
+  C) S1 discards the frame because broadcast MAC addresses violate unicast forwarding rules.
+  D) S1 strips the destination MAC and replaces it with the multicast MAC of each connected NIC.
+31. In an Ethernet frame header, what is the exact total byte overhead added by the Preamble, Destination
+MAC, Source MAC, Type, and FCS Checksum combined (excluding the payload)?
+  A) 14 bytes
+  B) 18 bytes
+  C) 22 bytes
+  D) 26 bytes
+32. A technician notices that an Ethernet frame arriving at a switch port is only 48 bytes long due to a collision
+on a legacy half-duplex segment. How does a store-and-forward switch process this frame compared to a fast-
+forward cut-through switch?
+  A) Both switches discard the frame immediately upon reading the 8-byte Preamble.
+  B) Store-and-forward buffers the frame, detects the invalid size/FCS error, and discards it; fast-forward cut-
+  through forwards the runt frame as soon as the destination MAC is read.
+  C) Store-and-forward pads the frame with zeros to 64 bytes and forwards it; cut-through discards it.
+  D) Both switches buffer the first 64 bytes and discard the frame.
+33. Which scenario best explains why a switch with high port density reduces overall LAN congestion compared
+to cascading multiple smaller switches?
+  A) High port density forces all connected devices to negotiate half-duplex mode, eliminating broadcast traffic.
+  B) High port density keeps more local traffic confined within a single switch's fast internal backplane rather
+  than traversing congested inter-switch uplink trunks.
+  C) High port density increases the CAM table aging timer from 5 minutes to 5 hours.
+  D) High port density replaces MAC address lookups with Layer 3 IP routing tables.
+34. Suppose a switch CAM table has a 5-minute timeout. Host X sends a frame at t = 0:00, remains silent until t =
+4:30, sends a second frame at t = 4:30, and then goes silent again. At what exact timestamp will Host X's MAC
+entry expire from the CAM table?
+  A) t = 5:00
+  B) t = 9:00
+  C) t = 9:30
+  D) t = 10:00
+
+35. A sender uses simple parity checking and transmits the 10-bit sequence '0110100010' along with its
+calculated parity bit. During transmission, electromagnetic interference flips two bits in the stream. What will
+the receiver conclude?
+  A) The receiver will detect the error because the CRC polynomial remainder is non-zero.
+  B) The receiver will fail to detect the error because flipping two bits preserves the even count of 1s.
+  C) The receiver will automatically correct both flipped bits using the parity bit.
+  D) The receiver will discard the frame because the parity bit equals 1.
+36. When comparing Multicast and Broadcast forwarding on a Layer 2 switch without specialized multicast
+snooping, how does the switch treat a multicast destination MAC address?
+  A) It discards the frame because multicast addresses are not learned as source MACs in the CAM table.
+  B) Because the multicast destination MAC is not present in the CAM table, the switch floods it out all ports
+  except the ingress port.
+  C) It forwards the frame only out Port 1.
+  D) It converts the multicast MAC into a unicast MAC using the ARP cache.
+37. Why does a Layer 2 switch require both the ingress interface and the destination MAC address—rather than
+the destination MAC address alone—to execute a valid forwarding decision?
+  A) Because the switch must verify that the egress interface is not identical to the ingress interface to prevent
+  looping traffic back to the sender.
+  B) Because the CAM table indexes entries solely by ingress port number.
+  C) Because the switch must rewrite the source MAC address with the ingress port's hardware address.
+  D) Because ingress ports always operate at half-duplex while egress ports operate at full-duplex.
+38. A network engineer inspects a switch port operating at 100 Gbps. Which forwarding method and duplex
+mode MUST be active on this interface?
+  A) Cut-through switching and Half-Duplex
+  B) Store-and-forward switching and Full-Duplex
+  C) Fragment-free switching and Half-Duplex
+  D) Parity-checked switching and Simplex
+39. During encapsulation at the Data Link layer, which two pieces of addressing information are visible inside
+the Frame Header alongside the upper-layer IP Packet?
+  A) Only Destination IP (IPr) and Source IP (IPs)
+  B) Destination MAC (MACr) and Source MAC (MACs) encapsulating the IP Packet (which holds IPr and IPs)
+  C) OUI and Parity Bit
+  D) Port Number and VLAN Tag only
+40. Host A sends an IP packet to Host B on the same Ethernet LAN. Which statement accurately contrasts the
+behavior of the Layer 2 MAC addresses and Layer 3 IP addresses inside the frame as it traverses the Layer 2
+switch?
+  A) The switch rewrites both the source and destination MAC addresses while keeping IP addresses
+  unchanged.
+  B) The switch leaves both the Layer 2 MAC addresses and Layer 3 IP addresses completely unchanged.
+  C) The switch strips the Layer 2 MAC header and forwards raw IP packets to Host B.
+  D) The switch swaps the Source MAC and Destination MAC before transmitting out the egress port.
+
+ANSWER KEY & RATIONALES
+
+ Q#  Level  Answer  Key Concept / Rationale
+
+  The first 24 bits (6 hexadecimal digits) form the OUI assigned to the manufacturer;
+  1  Medium  A
+  the last 24 bits are vendor-assigned for the specific NIC.
+
+  During the Learn step, the switch examines the source MAC address, adds it with
+  2  Medium  B
+  the ingress port if absent, or resets its 5-minute aging timer if present.
+
+  Unknown unicast frames are flooded out all ports except the ingress port on which
+  3  Medium  C
+  the frame arrived.
+
+  A switch never forwards traffic out the port it arrived on; if source and destination
+  4  Medium  C
+  MAC addresses match, the switch discards the message.
+
+  In an Ethernet II frame header, the 8-byte Preamble is followed by the 6-byte
+  5  Medium  C
+  Destination MAC, 6-byte Source MAC, and 2-byte Type field.
+
+  Placing Destination MAC first lets cut-through switches read the destination address
+  6  Medium  A
+  immediately after the preamble and begin forwarding with minimal latency.
+
+  When the destination MAC is absent from the ARP cache, the sending host
+  7  Medium  B  broadcasts an ARP request to all devices on the local network to resolve the IP-to-
+  MAC mapping.
+
+  Store-and-forward switching buffers the entire frame, validates the 4-byte FCS
+  8  Medium  C
+  (CRC), discards corrupted frames, and then forwards valid frames.
+
+  Fragment-Free switching buffers the first 64 bytes—where most network collisions
+  9  Medium  B
+  occur—to eliminate runt frames before forwarding.
+
+  Full-duplex links eliminate collision domains; however, any link operating in half-
+  10  Medium  B
+  duplex creates a collision domain with bandwidth contention.
+
+  Auto-negotiation selects the highest common speed supported by both devices
+  11  Medium  C
+  (100 Mbps) and the highest common duplex mode (Full-Duplex).
+
+  CRC generates a Frame Check Sequence (FCS) trailer based on frame contents; the
+  12  Medium  B
+  receiver runs the same calculation and discards the frame if the values differ.
+
+  Counting the 1s in '0110101010' gives five 1s (odd); to achieve even parity, the
+  13  Medium  B
+  parity bit is set to 1.
+
+  Large frame buffers provide temporary memory storage to hold frames during
+  14  Medium  B
+  congestion or when bridging different port speeds.
+
+  The TCP/IP Network Access layer encompasses both the OSI Data Link (Layer 2) and
+  15  Medium  C
+  Physical (Layer 1) layers.
+
+  Spanning Tree Protocol (STP) logically blocks redundant paths to prevent broadcast
+  16  Medium  C
+  storms and MAC table instability caused by Layer 2 loops.
+
+  Switches forward frames based on Unicast (single destination), Multicast (group of
+  17  Medium  B
+  devices), and Broadcast (all ports except ingress, MAC FF-FF-FF-FF-FF-FF).
+
+Q#  Level  Answer  Key Concept / Rationale
+
+  Transport creates a Data Segment, Network encapsulates it into an IP Packet, Data
+18  Medium  B
+  Link adds MAC header/trailer to form a Frame, and Physical transmits Bits.
+
+  Ingress describes frames entering an interface, whereas egress describes frames
+19  Medium  B
+  exiting an interface.
+
+  CSMA governs how devices sense the shared transmission medium before
+20  Medium  C
+  transmitting in order to prevent or handle collisions.
+
+  Because AA is already associated with Port 2, the switch refreshes its 5-minute
+21  Hard  B  timer; because CD is not in the table, it floods the frame out all ports except ingress
+  Port 2.
+
+  Because cut-through forwarding transmits bits immediately after reading the
+22  Hard  B  destination MAC without full-frame buffering, ingress and egress ports must
+  operate at the same speed.
+
+  Cut-through switching begins forwarding before receiving the trailing 4-byte FCS,
+23  Hard  B  meaning corrupted frames are never checked and are propagated across the
+  network.
+
+  Store-and-forward requires receiving the entire frame (up to ~9,200 bytes for
+24  Hard  B  jumbo frames) to check the FCS, whereas fast-forward cut-through begins
+  forwarding right after the 8-byte Preamble and 6-byte Destination MAC.
+
+  First, A broadcasts an ARP Request (switch learns A, floods request). Second, D
+25  Hard  B  sends a unicast ARP Reply to A (switch learns D, forwards directly to A). Third, A
+  sends unicast data (switch forwards directly to D).
+
+  Full-duplex switch links eliminate collision domains (0 contention per link, though
+  often counted per half-duplex segment; strictly per the lecture: full-duplex links
+26  Hard  C  eliminate collision domains, while the single shared half-duplex hub segment
+  creates 1 collision domain—or if counting each switched point-to-point link as a
+  micro-segmented domain, 20 + 1 = 21).
+
+  When one side disables auto-negotiation, the auto-negotiating switch senses speed
+27  Hard  B  (100 Mbps) but falls back to the IEEE default of Half-Duplex for 100 Mbps, creating a
+  duplex mismatch with the Full-Duplex PC.
+
+  Decapsulation reverses encapsulation: Data Link strips the Ethernet Header and
+28  Hard  B  Trailer (FCS), Network strips the IP Header, and Transport strips the TCP/UDP
+  Header before passing data up.
+
+  Switches use dedicated hardware ASICs and high-speed internal buses or shared
+29  Hard  B
+  memory to achieve fast internal switching across high-density ports.
+
+  Switches only learn source MAC addresses (never broadcast/multicast destination
+30  Hard  B
+  addresses) and always flood broadcast frames out all ports except the ingress port.
+
+  Summing the exact byte fields shown in the module diagram: Preamble (8) +
+31  Hard  D
+  Destination MAC (6) + Source MAC (6) + Type (2) + FCS Checksum (4) = 26 bytes.
+
+Q#  Level  Answer  Key Concept / Rationale
+
+  Store-and-forward validates the entire frame and discards runts/FCS errors,
+32  Hard  B  whereas fast-forward cut-through begins transmitting right after the destination
+  MAC without checking minimum frame length (64 bytes) or FCS.
+
+  Connecting more devices directly to a single high-density switch keeps local traffic
+33  Hard  B  on the switch's fast internal switching fabric rather than saturating inter-switch
+  links.
+
+  When Host X transmits at t = 4:30, the switch examines the source MAC and resets
+34  Hard  C
+  the 5-minute timeout back to 5 minutes, so expiration occurs at 4:30 + 5:00 = 9:30.
+
+  Simple parity checking only detects an odd number of bit errors; if two bits flip, the
+35  Hard  B  parity remains even and matches the sender's parity bit (0), leaving the error
+  undetected.
+
+  By default, since multicast MAC addresses never appear as source addresses in the
+36  Hard  B  CAM table, a standard Layer 2 switch floods multicast frames out all ports except
+  the receiving port.
+
+  A fundamental rule of Ethernet switching is that a switch will never forward a frame
+37  Hard  A
+  back out the ingress interface on which it was received.
+
+  High-speed gigabit/multi-gigabit Ethernet standards (such as 100 Gbps ports)
+38  Hard  B  operate exclusively in Full-Duplex mode (eliminating CSMA/CD half-duplex
+  contention) and utilize Store-and-Forward switching on Cisco platforms.
+
+  As illustrated in the encapsulation diagram, the Data Link Frame wraps the
+39  Hard  B  Network-layer IP Packet (containing IPr and IPs) inside a Frame Header containing
+  Destination MAC (MACr) and Source MAC (MACs) and a Trailer.
+
+  A transparent Layer 2 switch inspects the source and destination MAC addresses to
+40  Hard  B  learn and forward the frame, but it does not modify either the MAC addresses or
+  the encapsulated IP addresses.

@@ -1,0 +1,313 @@
+Lecture 3 | Revision Questions
+  Prepared by Dr. Maha Fathy
+
+  Data and Signals
+Part 1 — Multiple-Choice Questions
+Choose the one best answer (A, B, C, or D). Numerical questions are based on the lecture formulas.
+
+1. Which statement describes an analog signal?
+  A. It changes smoothly with continuous values.
+  B. It can only be 0 V or 1 V.
+  C. It contains only binary digits.
+  D. It never changes over time.
+
+2. Which is an example of digital data or a digital signal from the lecture?
+  A. Temperature varying smoothly
+  B. An analog sound wave
+  C. Computer data represented by 0s and 1s
+  D. A continuous voltage waveform
+
+3. The peak amplitude of an electrical analog signal is normally measured in:
+  A. Seconds
+  B. Volts
+  C. Hertz
+  D. Bits per second
+
+4. Frequency describes the:
+  A. Number of cycles completed each second
+  B. Distance a wave travels in one period
+  C. Position of the waveform at time zero only
+  D. Time needed to send one bit
+
+5. Which signal characteristic specifies the waveform position relative to time zero?
+  A. Wavelength
+  B. Bit rate
+  C. Phase
+  D. Peak amplitude
+
+6. A periodic sine wave has a frequency of 5 Hz. What is its period?
+  A. 5 s
+  B. 0.5 s
+  C. 0.05 s
+  D. 0.2 s
+
+  Data Communication · Lecture 3 Revision | 1
+
+7. A signal has a period of 20 ms. Its frequency is:
+  A. 20 Hz
+  B. 50 Hz
+  C. 200 Hz
+  D. 500 Hz
+
+8. A wave travels at 340 m/s and has a frequency of 170 Hz. Its wavelength is:
+  A. 2 m
+  B. 0.5 m
+  C. 170 m
+  D. 510 m
+
+9. A wave travels at 300 m/s and has a wavelength of 0.5 m. Its frequency is:
+  A. 150 Hz
+  B. 300 Hz
+  C. 600 Hz
+  D. 60 Hz
+
+10. For waves traveling at the same speed, doubling the frequency causes the wavelength to:
+  A. Double
+  B. Remain unchanged
+  C. Become four times longer
+  D. Be reduced by half
+
+11. A composite analog signal is formed by:
+  A. Combining multiple simple analog signals
+  B. Using only one binary level
+  C. Replacing all waves with constant voltage
+  D. Removing all frequency components
+
+12. Which method is mentioned for analyzing the frequency components of a composite analog signal?
+  A. Packet switching
+  B. Fourier analysis
+  C. Binary sorting
+  D. Bit stuffing
+
+13. The horizontal axis of a time-domain waveform is normally:
+  A. Frequency
+  B. Bit rate
+  C. Time
+  D. Wavelength
+
+14. A frequency-domain representation of a signal displays:
+  A. Amplitude versus frequency
+  B. Amplitude versus time
+  C. Wavelength versus temperature
+  D. Bits versus distance
+
+  Data Communication · Lecture 3 Revision | 2
+
+15. A periodic signal is one that:
+  A. Always has only two levels
+  B. Never repeats
+  C. Contains no frequency
+  D. Repeats at regular time intervals
+
+16. Which is given in the lecture as a typical non-periodic signal?
+  A. A repeating sine wave
+  B. A speech signal
+  C. A perfect clock cycle
+  D. A single periodic cosine
+
+17. In the binary voltage-level example, the bit 1 is represented by:
+  A. Zero voltage
+  B. A negative number of bits
+  C. A positive voltage level
+  D. An infinite frequency
+
+18. The bit interval (bit length) means the:
+  A. Time required to send one bit
+  B. Number of signal levels
+  C. Speed of a sound wave
+  D. Peak value of an analog signal
+
+19. How many bits can each signal level represent when there are 16 distinct levels?
+  A. 2
+  B. 3
+  C. 8
+  D. 4
+
+20. A digital signal carries 2,400 bits in 0.8 s. What is its average bit rate?
+  A. 1,920 bps
+  B. 3,000 bps
+  C. 2,400 bps
+  D. 300 bps
+
+21. Which statement about theoretical and effective bandwidth follows the lecture?
+  A. Effective bandwidth always exceeds theoretical bandwidth.
+  B. They are always equal regardless of conditions.
+  C. Theoretical refers to potential capacity; effective reflects real conditions and overhead.
+  D. Neither is related to data transfer.
+
+Part 2 — Essay, Calculation & Sketching
+Show calculation steps and units. Label the axes and signal levels in each sketch.
+
+22. Compare analog and digital signals in terms of continuity, values, and examples. Sketch and label
+one analog waveform and one binary digital waveform.
+COMPARE / SKETCH
+_______________________________________________________________________
+_______________________________________________________________________
+
+  Data Communication · Lecture 3 Revision | 3
+
+_______________________________________________________________________
+_______________________________________________________________________
+
+23. A sinusoidal voltage has peak amplitude 5 V and frequency 4 Hz. (a) Calculate its period. (b) Sketch
+approximately three cycles, marking the peak amplitude and one period.
+CALCULATE / SKETCH
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+
+24. A wave travels at a speed of 360 m/s with frequency 90 Hz. (a) Calculate its wavelength. (b) If its
+frequency doubles while its speed is unchanged, calculate the new wavelength and compare.
+CALCULATE WAVELENGTH
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+
+25. Explain simple versus composite analog signals. A composite signal contains sinusoidal
+components at 2 Hz (3 V), 4 Hz (2 V), and 6 Hz (4 V). Sketch its frequency-domain spectrum and label
+both axes.
+COMPARE / FREQUENCY SPECTRUM
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+
+26. A digital system can operate with 2, 4, 8, or 16 levels. Calculate the number of bits represented by
+each level in each case using log₂ L. Give the possible 2 -bit patterns for the four-level case.
+CALCULATE LEVELS
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+
+27. A digital link sends 3,600 bits uniformly over 1.2 s. Calculate (a) the bit rate in bps and (b) the time
+needed to send one bit in seconds and milliseconds.
+CALCULATE BIT RATE
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+
+28. A four-level signal uses the fixed mapping 00 → 0 V, 01 → 1 V, 10 → 2 V, and 11 → 3 V. Each level lasts 2
+ms. Sketch the voltage-time waveform for 10 00 11 01 01. Determine the total number of bits and the
+total transmission time.
+DRAW A DIGITAL WAVEFORM
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+
+29. Differentiate bit rate, theoretical bandwidth, and effective bandwidth as described in the lecture. A
+link has a theoretical transfer rate of 10 Mbps but an effective rate of 6 Mbps. How long does a 24 -
+megabit file take to transfer at each rate? Ignore additional startup delays.
+COMPARE / CALCULATE
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+
+  Data Communication · Lecture 3 Revision | 4
+
+30. Discuss how bit rate and available bandwidth influence (a) downloading a movie, (b) attending an
+online class, and (c) playing an online game. Give one realistic example for each activity.
+APPLICATION / EXPLAIN
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+_______________________________________________________________________
+
+  Data Communication · Lecture 3 Revision | 5
+
+Answer Key — Part 1: Multiple-Choice Questions
+Correct answers and brief explanations:
+  Q  Answer  Explanation
+  1  A  Analog signals vary continuously with time.
+  2  C  Computer data represented as discrete binary states are digital.
+  3  B  Peak amplitude is the maximum signal value, commonly expressed in volts.
+  4  A  Frequency is cycles per second, measured in hertz.
+  5  C  Phase describes the time-zero position of the waveform.
+  6  D  T = 1/f = 1/5 = 0.2 s.
+  7  B  20 ms = 0.020 s; f = 1/0.020 = 50 Hz.
+  8  A  λ = v/f = 340/170 = 2 m.
+  9  C  f = v/λ = 300/0.5 = 600 Hz.
+  10  D  From λ = v/f, wavelength is inversely proportional to frequency for fixed v.
+  11  A  Composite analog signals contain multiple simple sine-wave components.
+  12  B  The lecture identifies Fourier analysis for component analysis.
+  13  C  Time-domain graphs show amplitude versus time.
+  14  A  Frequency-domain graphs show the amplitudes of frequency components.
+  15  D  Periodic signals repeat in time at regular intervals.
+  16  B  Speech is provided as an example of a non-periodic signal.
+  17  C  The lecture uses positive voltage for 1 and zero voltage for 0.
+  18  A  The bit interval is the duration of one bit.
+  19  D  log₂(16) = 4 bits per level.
+  20  B  Bit rate = 2400/0.8 = 3000 bps.
+  21  C  Theoretical is the potential maximum; effective is the achieved data rate after overhead and conditions.
+
+  Data Communication · Lecture 3 Revision | 6
+
+Model Answers — Part 2
+Q22. Analog versus digital signals
+Analog signals vary continuously with time; examples include analog sound and smoothly varying temperature
+readings. Digital signals use a limited set of discrete levels, typically 0 and 1 for binary signals; an example is a
+computer-data waveform. Sketch smooth variations for analog and flat high/low intervals for digital. Label time
+(horizontal) and amplitude/voltage (vertical).
+
+Q23. Peak amplitude, frequency, and period
+Given A = 5 V and f = 4 Hz. The period is T = 1/f = 1/4 = 0.25 s. Three complete cycles take 3T = 0.75 s. Mark the peak
+as +5 V and the duration of one complete cycle as 0.25 s.
+
+Q24. Calculate wavelength, then double the frequency
+(a) v = 360 m/s; f = 90 Hz. λ = v/f = 360/90 = 4 m.
+(b) New frequency = 180 Hz. With unchanged speed, new wavelength = 360/180 = 2 m. Therefore doubling
+frequency halves wavelength.
+
+  Data Communication · Lecture 3 Revision | 7
+
+Q25. Simple and composite analog signals
+A simple sine wave has one frequency and cannot be decomposed into simpler sine-wave components. A
+composite analog signal combines multiple sinusoidal components; the lecture mentions Fourier analysis to
+identify them. For the given composite signal, the spectrum has three spikes at 2, 4, and 6 Hz with heights 3, 2, and
+4 V, respectively. Horizontal axis: frequency (Hz); vertical axis: amplitude (V).
+
+Q26. Number of bits per signal level
+Apply n = log₂ L, where L is the number of distinct levels:
+L = 2 → n = 1 bit per level.
+L = 4 → n = 2 bits per level.
+L = 8 → n = 3 bits per level.
+L = 16 → n = 4 bits per level.
+For L = 4, the four 2-bit patterns are 00, 01, 10, and 11.
+
+Q27. Bit rate and bit interval
+Data transmitted = 3,600 bits; elapsed time = 1.2 s.
+(a) Bit rate = 3,600 bits / 1.2 s = 3,000 bps.
+(b) Assuming uniform bit duration, bit interval = 1/3,000 s = 0.000333... s ≈ 0.333 ms.
+
+Q28. Four-level waveform and total time
+Using the specified mapping: 10 → 2 V, 00 → 0 V, 11 → 3 V, 01 → 1 V, 01 → 1 V.
+There are five 2-bit groups, so total data = 5 × 2 = 10 bits.
+Each level lasts 2 ms, so total transmission time = 5 × 2 ms = 10 ms. Draw five successive flat intervals at 2, 0, 3, 1,
+and 1 V.
+
+Q29. Bit rate, theoretical and effective bandwidth
+Bit rate: number of bits transmitted per second (bps). The lecture describes theoretical bandwidth as potential
+maximum transfer capacity and effective bandwidth as the actual achievable rate considering overhead,
+conditions, and protocols.
+File size = 24 megabits (Mb). At a theoretical rate of 10 Mb/s: time = 24/10 = 2.4 s. At an effective rate of 6 Mb/s:
+time = 24/6 = 4 s. Thus the practical transfer takes longer in this illustration.
+
+  Data Communication · Lecture 3 Revision | 8
+
+Q30. Real-life uses of bit rate and bandwidth
+(a) Movie download: a higher effective transfer rate can reduce waiting time; a high-bit-rate video usually requires
+more data (e.g., a large HD movie takes longer over a slow connection).
+(b) Online class: sufficient available capacity and video bit rate support clear video and audio; insufficient capacity
+can force reduced quality or interruptions (e.g., a live video lecture may freeze when the network is overloaded).
+(c) Online gaming: enough available bandwidth is needed for game traffic; interruptions or competing traffic can
+affect the experience (e.g., gameplay can become inconsistent while another device downloads a large file).
+
+Quick Formula Reference
+The following formulas summarize the lecture rules used in the revision:
+  • Frequency and period: f = 1/T, T = 1/f
+  • Wavelength: λ = v/f (v = wave speed, f = frequency)
+  • Bits per signal level: n = log₂ L (L = number of distinct levels)
+  • Bit rate: R = number of transmitted bits / transmission time
+  • Bit interval for uniformly transmitted bits: 1/R
+
+  Data Communication · Lecture 3 Revision | 9

@@ -1,0 +1,374 @@
+Lecture 10
+
+  PROGRAMMING (2)
+
+  BY: D R . M O H AMMED A B D ELFAT TA H
+
+2025  DR. MOHAMMED ABDELFATTAH  1
+
+Objectives
+ ➢ Review (Abstract Class)  ➢ Marker or Tagged Interface
+  ➢ Nested Interface:
+ ➢ Interfaces  ✓  Within Other Interface
+  ✓  Within Class
+ ➢ Multiple Interfaces
+  ➢ Interfaces and Classes:
+ ➢ Interface inheritance  ✓ Similarities
+  ✓ Differences
+ ➢ Interface (Java 8):
+  ✓ Relationship
+  ✓  Default Method
+  ➢ Difference Between Abstract
+  ✓  Static Method
+  Class and Interface
+
+Abstraction
+Abstract Classes and Methods.
+Data abstraction is the process of hiding certain details and showing only essential information to the
+user. Abstraction can be achieved with either abstract classes or interfaces (which you will learn more
+about in the next lectures).
+
+The abstract keyword is a non-access modifier, used for classes and methods:
+❑ Abstract class: is a restricted class that cannot be used to create objects (to access it, it must be
+  inherited from another class).
+
+❑ Abstract method: can only be used in an abstract class, and it does not have a body. The body is
+  provided by the subclass (inherited from).
+
+Note: An abstract class can have both abstract and regular methods.
+
+Abstraction
+ abstract class Animal
+
+ {
+
+  public abstract void animalSound();
+  // will generate an error
+
+  Animal myObj = new Animal();
+  public void sleep() {
+
+  System.out.println("Zzz");
+
+  }
+
+ }
+
+Example - Abstract Class
+ // Abstract class  public class Main {
+ abstract class Animal {
+  public static void main(String[] args) {
+  // Abstract method (does not have a body)  // Create a Cat object
+  public abstract void animalSound();  Cat myCat = new Cat();
+  myCat.animalSound();
+  // Regular method  myCat.sleep();
+  public void sleep() {
+  System.out.println("Zzz");  }
+  }
+ }  }
+
+ // Subclass (inherit from Animal)
+ class Cat extends Animal {
+
+  public void animalSound() {  // Output
+  // The body of animalSound() is provided here
+  System.out.println("The cat says: Meow Meow");  The cat says: Meow Meow
+  }
+ }  Zzz
+
+Abstract Class Rules
+
+Interface
+Another way to achieve abstraction in Java, is with interfaces.
+An interface is a completely "abstract class" that is used to group related methods with empty bodies.
+
+  // interface
+  interface Animal
+  {
+  public void animalSound(); // interface method (does not have a body)
+  public void run(); // interface method (does not have a body)
+  }
+
+❑ To access the interface methods, the interface must be "implemented" by another class with the implements
+  keyword (instead of extends).
+❑ The body of the interface method is provided by the "implement" class.
+
+  Example
+// Interface  class Main {
+interface Animal {
+  // interface method (does not have a body)  public static void main(String[] args) {
+  public void animalSound();  Cat myCat = new Cat();  // Create a Cat object
+  // interface method (does not have a body)  myCat.animalSound();
+  public void sleep();  myCat.sleep();
+}
+  }
+  }
+// Cat "implements" the Animal interface
+class Cat implements Animal {
+  public void animalSound() {
+  // The body of animalSound() is provided here
+  System.out.println("The cat says: Mowe Mowe");
+  }
+  public void sleep() {
+  // The body of sleep() is provided here
+  // Output
+  System.out.println("Zzz");
+  }  The cat says: Mowe Mowe
+}  Zzz
+
+Notes
+❑ Like abstract classes, interfaces cannot be used to create objects.
+
+❑ Interface methods do not have a body - the body is provided by the "implement" class.
+
+❑ On implementation of an interface, you must override all of its methods.
+
+❑ Interface methods are by default abstract and public
+
+❑ Interface attributes are by default public, static and final.
+
+❑ An interface cannot contain a constructor (as it cannot be used to create objects).
+
+Why And When To Use Interfaces?
+❑ To achieve security - hide certain details and only show the important details of an object (interface).
+
+❑ Java does not support "multiple inheritance" (a class can only inherit from one superclass).
+
+❑ However, it can be achieved with interfaces, because the class can implement multiple interfaces.
+
+  Note Please: To implement multiple interfaces, separate them with a comma.
+
+  Multiple Interfaces
+  To implement multiple interfaces, separate them with a comma.
+interface FirstInterface {  class Main {
+  public void myMethod(); // interface method
+}  public static void main(String[] args) {
+  DemoClass myObj = new DemoClass();
+interface SecondInterface {
+  myObj.myMethod();
+  public void myOtherMethod(); // interface method
+}  myObj.myOtherMethod();
+  }
+
+class DemoClass implements FirstInterface, SecondInterface {  }
+  public void myMethod() {
+  System.out.println("Some text..");
+  }
+
+  public void myOtherMethod() {  // Output
+  System.out.println("Some other text...");  Some text..
+  }  Some other text...
+}
+
+Multiple inheritance in Java by interface
+If a class implements multiple interfaces, or an interface extends multiple interfaces, it is known as
+multiple inheritance.
+
+Interface inheritance
+A class implements an interface, but one interface extends another interface.
+  interface Printable{
+  void print();
+  }
+  interface Showable extends Printable{
+  void show();
+  }
+
+  class TestInterface4 implements Showable{
+  public void print(){System.out.println("Hello");}
+  public void show(){System.out.println("Welcome");}
+
+  public static void main(String args[]){
+  TestInterface4 obj = new TestInterface4();
+  obj.print();  // Output
+  obj.show();  Hello
+  }
+  }  Welcome
+
+Default Method in Interface (Java 8)
+Since Java 8, we can have method body in interface. But we need to make it default method.
+  interface Drawable{
+  void draw();
+
+  default void msg(){System.out.println("default method");}
+  }
+
+  class Rectangle implements Drawable{
+  public void draw(){System.out.println("drawing rectangle");}
+  }
+
+  class TestInterfaceDefault{
+  public static void main(String args[]){
+  Drawable d=new Rectangle();  //Output
+  d.draw();  drawing rectangle
+  d.msg();
+  }  default method
+  }
+
+Static Method in Interface (Java 8)
+Since Java 8, we can have static method in interface.
+  interface Drawable{
+  void draw();
+
+  static int cube(int x){return x*x*x;}
+  }
+
+  class Rectangle implements Drawable{
+  public void draw(){System.out.println("drawing rectangle");}
+  }
+
+  class TestInterfaceStatic{
+  public static void main(String args[]){
+  Drawable d=new Rectangle();  //Output
+  d.draw();
+  System.out.println(Drawable.cube(3));  drawing rectangle
+  }  27
+  }
+
+What is marker or tagged interface?
+An interface which has no member is known as a marker or tagged interface, for example, Serializable,
+Cloneable, Remote, etc.
+
+They are used to provide some essential information to the JVM so that JVM may perform some useful
+operation.
+
+  //How Serializable interface is written?
+
+  public interface Serializable{
+
+  }
+
+Nested Interface
+An interface can have another interface which is known as a nested interface.
+
+  interface printable
+  {
+
+  void print();
+
+  interface MessagePrintable
+  {
+  void msg();
+  }
+
+  }
+
+Example
+ interface Showable{
+  void show();
+
+  interface Message{
+  void msg();
+  }
+ }
+
+ class TestNestedInterface1 implements Showable.Message{
+
+  public void msg(){System.out.println("Hello nested interface");}
+
+  public static void main(String args[]){
+  Showable.Message message=new TestNestedInterface1();
+  message.msg();
+  }  // Output
+ }  Hello nested interface
+
+Nested Interface Within Class
+ class A{
+  interface Message{
+  void msg();
+  }
+ }
+
+ class TestNestedInterface2 implements A.Message{
+  public void msg(){System.out.println("Hello nested interface");}
+
+  public static void main(String args[]){
+  A.Message message=new TestNestedInterface2();
+  message.msg();
+  }
+ }
+  // Output
+  Hello nested interface
+
+Interfaces and Classes: Similarities
+An interface is similar to a class in many ways, for example:
+
+❑ An interface can contain any number of methods.
+
+❑ An interface is written in a file with a .java extension, with the name of the interface matching the
+  name of the file.
+
+❑ The byte code of an interface appears in a .class file.
+
+Interfaces and Classes: Differences
+However, an interface is different from a class in several ways, including:
+
+❑ You cannot instantiate an interface.
+
+❑ An interface does not contain any constructors.
+
+❑ All of the methods in an interface are abstract.
+
+❑ An interface cannot contain instance fields. The only fields that can appear in an interface must be
+  declared both static and final.
+
+❑ An interface is not extended by a class; it is implemented by a class.
+
+❑ An interface can extend multiple interfaces.
+
+Relationship Between Classes and Interfaces
+A class extends another class, an interface extends another interface, but a class implements an
+interface.
+
+Difference Between Abstract Class and Interface
+Abstract class and interface both are used to achieve abstraction where we can declare the abstract methods. Abstract class and
+interface both can't be instantiated. But there are many differences between abstract class and interface that are given below.
+  Abstract class  Interface
+ 1) Abstract class can have abstract and non-abstract methods.  Interface can have only abstract methods. Since Java 8, it can have default and
+  static methods also.
+ 2) Abstract class doesn't support multiple inheritance.  Interface supports multiple inheritance.
+
+ 3) Abstract class can have final, non-final, static and non-static variables.  Interface has only static and final variables.
+
+ 4) Abstract class can provide the implementation of interface.  Interface can't provide the implementation of abstract class.
+
+ 5) The abstract keyword is used to declare abstract class.  The interface keyword is used to declare interface.
+
+ 6) An abstract class can extend another Java class and implement multiple Java An interface can extend another Java interface only.
+ interfaces.
+ 7) An abstract class can be extended using keyword "extends".  An interface can be implemented using keyword "implements".
+
+ 8) A Java abstract class can have class members like private, protected, etc.  Members of a Java interface are public by default.
+
+ 9)Example:  Example:
+ public abstract class Shape{  public interface Drawable{
+ public abstract void draw(); }  void draw(); }
+
+Note Please: Simply, abstract class achieves partial abstraction (0 to 100%) whereas interface achieves fully abstraction (100%).
+
+Properties of Java Interface
+
+❑ An interface is implicitly abstract. You do not need to use the abstract keyword while declaring an
+  interface.
+
+❑ Each method in an interface is also implicitly abstract, so the abstract keyword is not needed.
+
+❑ Methods in an interface are implicitly public.
+
+Properties of Java Interface
+Interface fields are public, static and final by default, and the methods are public and abstract.
+
+Rules for implementing Java Interfaces
+When implementation interfaces, there are several rules:
+
+❑ A class can implement more than one interface at a time.
+
+❑ A class can extend only one class, but implement many interfaces.
+
+❑ An interface can extend another interface, in a similar way as a class can extend another class.
+
+  Thanks
+
+References:
+https://www.w3schools.com & https://www.tutorialspoint.com & https://www.javatpoint.com
+
+2025  DR. MOHAMMED ABDELFATTAH  27

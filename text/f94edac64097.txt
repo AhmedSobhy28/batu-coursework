@@ -1,0 +1,823 @@
+Lecture 7
+
+  PROGRAMMING (2)
+
+  BY: D R . M O H AMMED A B D ELFAT TA H
+
+2025  DR. MOHAMMED ABDELFATTAH  1
+
+Lecture Objectives
+➢  Review  ➢  Constructor Overloading
+➢  Methods Variables Arguments  ➢  static Keyword
+➢  Class Methods Types:  ➢  Class’s finalize( ) Method
+  ✓  Static Method
+  ➢  this Keyword:
+  ✓  Instance Method
+  ✓  Variables
+  ✓  Accessor Method (getter)
+  ✓  Methods
+  ✓  Mutator Method (setter)
+  ✓  Constructors
+➢  Class Constructor
+  ➢  Access/Non-Access Modifiers
+➢  Constructor Types:
+  ➢  Encapsulation
+  ✓  Default Constructor
+  ✓  No-Args Constructor  ➢  Packages
+  ✓  Parameterized Constructor  ➢  Examples
+
+Methods Variables Arguments
+JDK 1.5 enables you to pass a variable number of arguments of the same type to a method. The
+parameter in the method is declared as follows:
+
+typeName... parameterName
+
+❑ Only one variable-length parameter may be specified in a method.
+
+❑ This parameter must be the last parameter.
+
+❑ Any regular parameters must precede it.
+
+Example
+ public class Main {
+  public static void main(String args[]) {
+  // Call method with variable args
+  printMax(34, 3, 3, 2, 56.5);
+  }
+
+  public static void printMax( double... numbers) {
+  if (numbers.length == 0) {
+  System.out.println("No argument passed");
+  return;
+  }
+
+  double result = numbers[0];
+
+  for (int i = 1; i < numbers.length; i++)
+  if (numbers[i] > result)
+  result = numbers[i];
+
+  System.out.println("The max value is " + result);  // Outputs
+  }  The max value is 56.5
+ }
+
+Class Methods
+Methods are declared within a class, and that they are used to perform certain actions.
+
+myMethod() prints a text (the action), when it is called. To call a method, write the method's name
+followed by two parentheses () and a semicolon;
+
+  public class Main
+ public class Main  {
+ {  static void myMethod()
+  {
+  static void myMethod()  System.out.println("Hello World!");
+  }
+  {
+  public static void main(String[] args)
+  System.out.println("Hello World!");
+  {
+  }  myMethod();
+  }
+ }  }
+
+  // Outputs "Hello World!"
+
+Static vs. Public
+Static method can be accessed without creating an object of the class, unlike public, which can only be
+accessed by objects.
+An example to demonstrate the differences between static and public methods.
+
+Static vs. Public
+  public class Main {
+  // Static method
+  static void myStaticMethod() {
+  System.out.println("Static methods can be called without creating objects");
+  }
+
+  // Public method
+  public void myPublicMethod() {
+  System.out.println("Public methods must be called by creating objects");
+  }
+
+  // Main method
+  public static void main(String[] args) {
+  Main.myStaticMethod(); // Call the static method
+  // myPublicMethod(); This would compile an error
+
+  Main myObj = new Main(); // Create an object of Main
+  myObj.myPublicMethod(); // Call the public method on the object
+  }
+  }
+  // Output  Static methods can be called without creating objects
+  Public methods must be called by creating objects
+
+Example
+public class Main {
+  // Create a fullThrottle() method
+  public void fullThrottle() {
+  System.out.println("The car is going as fast as it can!");
+  }
+
+  // Create a speed() method and add a parameter
+  public void speed(int maxSpeed) {
+  System.out.println("Max speed is: " + maxSpeed);
+  }
+
+  // Inside main, call the methods on the myCar object
+  public static void main(String[] args) {
+  Main myCar = new Main();  // Create a myCar object
+  myCar.fullThrottle();  // Call the fullThrottle() method
+  myCar.speed(200);  // Call the speed() method
+  }  //Output
+}  The car is going as fast as it can!
+  Max speed is: 200
+
+Using Multiple Classes
+public class Main {
+  // Static method
+  static void myStaticMethod() {
+  System.out.println("Static methods can be called without creating objects");
+  }
+
+  public void fullThrottle() {
+  System.out.println("The car is going as fast as it can!");
+  }
+
+  public void speed(int maxSpeed) {
+  System.out.println("Max speed is: " + maxSpeed);
+  }
+}  public class Test {
+  public static void main(String[] args) {
+  Main.myStaticMethod(); // Call the static method
+
+  Main myCar = new Main();  // Create a myCar object
+  myCar.fullThrottle();  // Call the fullThrottle() method
+  myCar.speed(200);  // Call the speed() method
+  }
+  }
+
+Accessor/Mutator Methods
+There are another types of instance method: “Accessor Method” and “Mutator Method”.
+❑ Accessor Method: The method(s) that reads the instance variable(s) is known as the accessor method. We can
+  easily identify it because the method is prefixed with the word get. It is also known as getters. It returns the
+  value of the private field. It is used to get the value of the private field.
+
+❑ Mutator Method: The method(s) read the instance variable(s) and also modify the values. We can easily
+  identify it because the method is prefixed with the word set. It is also known as setters or modifiers. It does not
+  return anything. It accepts a parameter of the same data type that depends on the field. It is used to set the
+  value of the private field.
+
+class Student  public String getName()  public void setName(String strName)
+{  {  {
+  private String name;  return name;  name = strName;
+}  }  }
+
+Accessor/Mutator Methods
+  class Student
+  {
+
+  private String name;
+
+  public String getName()
+  {
+  return name;
+  }
+
+  public void setName(String strName)
+  {
+  name = strName;
+  }
+
+  }
+
+  Example
+class Student {
+  private int age;
+  private String name;
+
+  public int getAge() {
+  return age;  //accessor method
+  }
+  public void setAge(int nAge){
+  age = nAge;  //mutator method
+  }
+  public String getName(){
+  return name;
+  }
+  public void setName(String strName){
+  name = strName;
+  }
+
+  public void display(){
+  System.out.println("Student age: "+age);
+  System.out.println("Student name: "+name);
+  }
+}
+
+  Example
+class Student {
+  public class Main {
+  private int age;
+  public static void main(String args[]) {
+  private String name;
+  Student studObject_1 =new Student();
+  public int getAge() {  studObject_1.setAge(20);
+  return age;  //accessor method  studObject_1.setName("Mohammed");
+  }
+  public void setAge(int nAge){  System.out.println("Student age: "+ studObject_1.getAge());
+  age = nAge;  //mutator method  System.out.println("Student name: "+ studObject_1.getName());
+  }
+  public String getName(){
+  return name;  studObject_1.display();
+  }  }
+  public void setName(String strName){  }
+  name = strName;
+  }  //Output
+  Student age: 20
+  public void display(){  Student name: Mohammed
+  System.out.println("Student age: "+age);
+  System.out.println("Student name: "+name);
+  }  Student age: 20
+}  Student name: Mohammed
+
+Java Class
+A class is a group of objects which have common properties. It is a template or blueprint from which
+objects are created. It is a logical entity. It can't be physical.
+A class in Java can contain:
+❑ Fields
+❑ Methods
+  ✓  Static Method
+  ✓  Instance Method
+  ✓  Accessor Method
+  ✓  Mutator Method
+  ➢  Abstract Method
+
+❑ Constructors
+❑ Final Method
+❑ Nested class and interface
+
+Constructors
+A constructor in Java is a special method that is used to initialize objects. The constructor is called when
+an object of a class is created. It can be used to set initial values for object attributes.
+
+Please Note:
+❑ Constructor name must match the class name, and it cannot have a return type (like void).
+❑ Also note that the constructor is called when the object is created.
+❑ All classes have constructors by default: if you do not create a class constructor yourself, Java creates
+  one for you. However, then you are not able to set initial values for object attributes.
+
+  class ClassName {
+  //This is the constructor.
+  ClassName() {
+  }
+  }
+
+Example
+ public class Main  // Note Please
+ {  // You can declare an object,
+  // and after that initialize it, as:
+  // Creating a constructor
+  Main()  Main obj_x ;
+  {
+  System.out.println("Hello, World!");  obj_x = new Main();
+  }
+
+  public static void main(String[] args)
+  {
+  System.out.println("The main() method.");
+
+  // Creating a class's object
+  // that will invoke the constructor
+  Main obj_x = new Main();
+  // Outputs
+  }
+  The main() method.
+ }
+  Hello, World!
+
+Constructors Types
+There are three different types of constructors in Java.
+
+Default Constructor
+If you do not create any constructor in the class, Java provides a default constructor that initializes the
+object. Default Constructor (A Class Without Any Constructor).
+
+Example
+  public class Main
+  {
+  int num1;
+  int num2;
+
+  public static void main(String[] args)
+  {
+  // We didn't created any structure
+  // a default constructor will invoke here
+  Main obj_x = new Main();
+
+  // Printing the values
+  System.out.println("num1 : " + obj_x.num1);
+  System.out.println("num2 : " + obj_x.num2);  // Outputs
+  }  num1 : 0
+  }  num2 : 0
+
+No-Args Constructor
+As the name specifies, the No-argument constructor does not accept any argument. By using the No-Args
+constructor you can initialize the class data members and perform various activities that you want on
+object creation.  public class Main {
+  int num1; int num2;
+
+  // Creating no-args constructor
+  Main() {
+  num1 = -1;
+  num2 = -1;
+  }
+
+  public static void main(String[] args) {
+  // no-args constructor will invoke
+  Main obj_x = new Main();
+
+  // Printing the values
+  System.out.println("num1 : " + obj_x.num1);
+  // Outputs
+  System.out.println("num2 : " + obj_x.num2);
+  }  num1 : -1
+  }  num2 : -1
+
+Example
+public class Main {
+  int x;  // Create a class attribute
+
+  // Create a class constructor for the Main class
+  public Main() {
+  x = 5;  // Set the initial value for the class attribute x
+  }
+
+  public static void main(String[] args) {
+  Main myObj = new Main(); // Create an object of class Main (This will call the constructor)
+  System.out.println(myObj.x); // Print the value of x
+  }
+}  // Outputs 5
+
+Parameterized Constructor
+A constructor with one or more arguments is called a parameterized constructor.
+Most often, you will need a constructor that accepts one or more parameters. Parameters are added to a
+constructor in the same way that they are added to a method, just declare them inside the parentheses
+after the constructor's name.
+
+  class MyClass  public class ConsDemo
+  {  {
+  int x;  public static void main(String args[])
+  {
+  // Following is the constructor  MyClass t1 = new MyClass( 10 );
+  MyClass(int i )  MyClass t2 = new MyClass( 20 );
+  {  System.out.println(t1.x + " " + t2.x);
+  x = i;  }
+  }
+  }  }
+
+Example 1
+  public class Main {
+  int x;
+
+  public Main(int y) {
+  x = y;
+  }
+
+  public static void main(String[] args) {
+  Main myObj = new Main(5);
+  System.out.println(myObj.x);
+  }
+  }  // Outputs 5
+
+Example 2
+public class Main {
+  int num1; int num2;
+
+  // Creating parameterized constructor
+  Main(int a, int b) {
+  num1 = a;
+  num2 = b;
+  }
+
+  public static void main(String[] args) {
+  // Creating two objects by passing the values to initialize the attributes. parameterized constructor will invoke
+  Main obj_x = new Main(10, 20);
+  Main obj_y = new Main(100, 200);
+  // Outputs
+  // Printing the objects values
+  System.out.println("obj_x");  obj_x
+  System.out.println("num1 : " + obj_x.num1);  num1 : 10
+  System.out.println("num2 : " + obj_x.num2);  num2 : 20
+  System.out.println("obj_y");
+  System.out.println("num1 : " + obj_y.num1);  obj_y
+  System.out.println("num2 : " + obj_y.num2);  num1 : 100
+  }  num2 : 200
+}
+
+Example 3
+  public class Main
+  {
+  int modelYear;
+  String modelName;
+
+  public Main(int year, String name)
+  {
+  modelYear = year;
+  modelName = name;
+  }
+
+  public static void main(String[] args)
+  {
+  Main myCar = new Main(2020, "BMW");
+  System.out.println(myCar.modelYear + " " + myCar.modelName);
+  }
+  }
+  // Outputs  2020 BMW
+
+Constructor Overloading
+Constructor overloading means multiple constructors in a class. When you have multiple constructors
+with different parameters listed, then it will be known as constructor overloading.
+
+  class MyClass
+  {
+  int x;
+
+  MyClass()
+  {
+  x = 0;
+  }
+
+  MyClass(int i )
+  {
+  x = i;
+  }
+  }
+
+Example 1
+public class Main {
+  int modelYear=2024;
+  String modelName;
+
+  public Main(String name) {
+  modelName = name;
+  }
+
+  public Main(int year, String name) {
+  modelYear = year;
+  modelName = name;
+  }
+
+  public static void main(String[] args) {
+  Main myCar1 = new Main("Mercedes");
+  System.out.println(myCar1.modelYear + " " + myCar1.modelName);
+  // Outputs
+  Main myCar2 = new Main(2020, "BMW");  2024 Mercedes
+  System.out.println(myCar2.modelYear + " " + myCar2.modelName);
+  }  2020 BMW
+}
+
+Difference Between Constructor and Method
+
+  Constructor  Method
+
+A constructor is used to initialize the state of an object.  A method is used to expose the behavior of an object.
+
+A constructor must not have a return type.  A method must have a return type.
+
+The constructor is invoked implicitly.  The method is invoked explicitly.
+
+The Java compiler provides a default constructor if you The method is not provided by the compiler in any case.
+don't have any constructor in a class.
+
+The constructor name must be same as the class name.  The method name may or may not be same as the class name.
+
+Static Keyword
+Static keyword refers that attributes and methods belongs to the class, rather than an object.
+  public class Main {
+  //Java Program to demonstrate the use of an instance variable
+  //which get memory each time when we create an object of the class.
+
+  int count=0;  //will get memory each time when the instance is created.
+
+  Main(){
+  count++; //incrementing value
+  System.out.println(count);
+  }
+
+  public static void main(String args[]){
+  //Creating objects
+  Main c1=new Main();  // Output
+  Main c2=new Main();  1
+  Main c3=new Main();  1
+  }  1
+  }
+
+Static Keyword
+ public class Main {
+  //Java Program to illustrate the use of static variable which
+  //is shared with all objects.
+
+  static int count=0;  //will get memory only once and retain its value.
+
+  Main(){
+  count++; //incrementing value
+  System.out.println(count);
+  }
+
+  public static void main(String args[]){
+  //Creating objects
+  Main c1=new Main();
+  Main c2=new Main();  // Output
+  Main c3=new Main();  1
+  }
+ }
+
+Static Keyword
+Static keyword refers that attributes and methods belongs to the class, rather than an object.
+
+Also, Static keyword can be used with:
+
+✓ Variables
+
+✓ Methods
+
+❑ Classes
+
+❑ Block
+
+ finalize( ) Method
+❑ It is possible to define a method that will be called just before an object's final destruction by the
+  garbage collector. This method is called finalize( ), and it can be used to ensure that an object
+  terminates cleanly.
+❑ For example, you might use finalize( ) to make sure that an open file owned by that object is closed.
+❑ To add a finalizer to a class, you simply define the finalize( ) method. The Java runtime calls that
+  method whenever it is about to recycle an object of that class.
+❑ Inside the finalize( ) method, you will specify those actions that must be performed before an object
+  is destroyed.
+❑ The finalize( ) method has this general form:  protected void finalize( )
+  {
+  // finalization code here
+❑ Here, the keyword protected is a specifier that prevents  }
+
+  access to finalize( ) by code defined outside its class.
+
+finalize( ) Method
+public class JavafinalizeExample1 {
+  public static void main(String[] args)
+  {
+  JavafinalizeExample1 obj = new JavafinalizeExample1();
+  obj = null;
+  // calling garbage collector
+  System.gc();
+  System.out.println("end of garbage collection");
+
+  }
+
+  protected void finalize()
+  {
+  System.out.println("finalize method called");
+  //Output
+  }
+  end of garbage collection
+}
+  finalize method called
+
+this Keyword
+this is a keyword in Java which is used as a reference to the object of the current class, with in an instance
+method or a constructor. Using this you can refer the members of a class such as constructors, variables
+and methods.
+❑ The keyword this is used only within instance methods or constructors.
+❑ The keyword this is used to differentiate the instance variables from local variables if they have same
+  names, within a constructor or a method.
+  class Student
+  {
+  int age;
+
+  Student(int age)
+  {
+  this.age = age;
+  }
+  }
+
+  Example 1 (Variables)
+class Student {
+  String name; int age;  public class Main {
+  public static void main(String[] args) {
+  // no-args constructor
+  Student() {  // invokes no-args constructor
+  this.name = "Unknown";  Student std1 = new Student();
+  this.age = 0;
+  }  // invokes parameterized constructor
+  Student std2 = new Student("Mohammed");
+  // parameterized constructor having one parameter
+  Student(String name) {  // invokes parameterized constructor
+  this.name = name;  Student std3 = new Student("Ali", 25);  //Output
+  this.age = 0;  std1...
+  }  // Printing details
+  Name : Unknown
+  System.out.println("std1...");
+  // parameterized constructor having both parameters  std1.printDetails();  Age : 0
+  Student(String name, int age) {
+  this.name = name;  System.out.println("std2...");  std2...
+  this.age = age;  std2.printDetails();  Name : Mohammed
+  }
+  System.out.println("std3...");  Age : 0
+  public void printDetails() {  std3.printDetails();
+  System.out.println("Name : " + this.name);  }  std3...
+  System.out.println("Age : " + this.age);  }  Name : Ali
+  }
+  Age : 25
+}
+
+  Example 2 (Methods)
+public class This_Example {
+  int num = 10;  // Instance variable num  This_Example(int num) {
+  this();  // Invoking the default constructor
+  This_Example() {
+  System.out.println("This is an example program on keyword this");  // Assigning the local variable num  to the instance variable  num.
+  }  this.num = num;
+  }
+
+  public void print() {
+  int num = 20;  // Local variable num
+  public void greet() {
+  System.out.println("Hi Welcome to Tutorialspoint");  // Printing the local variable
+  }  System.out.println("value of local variable num is : "+num);
+
+  // Printing the instance variable
+  System.out.println("value of instance variable num is : "+this.num);
+  public static void main(String[] args) {  this.greet();  // Invoking the greet method of a class
+  // Instantiating the class
+  }
+  This_Example obj1 = new This_Example();
+  obj1.print();  // Invoking the print method  // Output
+  This is an example program on keyword this
+  // Passing a new value to the num variable through parametrized constructor  value of local variable num is : 20
+  This_Example obj2 = new This_Example(30);  value of instance variable num is : 10
+  Hi Welcome to Tutorialspoint
+  obj2.print();  // Invoking the print method again  This is an example program on keyword this
+  }  value of local variable num is : 20
+}  value of instance variable num is : 30
+  Hi Welcome to Tutorialspoint
+
+Example 3 (Constructors)
+Call one type of constructor (parametrized constructor or default) from other in a class. It is known as
+explicit constructor invocation.
+
+  class Student
+  {
+  int age
+
+  Student()
+  {
+  this(20);
+  }
+
+  Student(int age)
+  {
+  this.age = age;
+  }
+  }
+
+Packages
+A package in Java is used to group related classes. Think of it as a folder in a file directory.
+We use packages to avoid name conflicts, and to write a better maintainable code.
+
+Packages are divided into two categories:
+
+❑ Built-in Packages (packages from the Java API).
+
+❑ User-defined Packages (create your own packages).
+
+Built-in Packages
+The Java API is a library of prewritten classes, that are free to use, included in the Java Development
+Environment.
+
+❑ Library contains components for managing input, database programming, and much much more.
+
+❑ Library is divided into packages and classes. Meaning you can either import a single class (along with
+  its methods and attributes), or a whole package that contain all the classes that belong to the
+  specified package.
+
+  import package.name.Class;  // Import a single class
+
+  import package.name.*;  // Import the whole package
+
+Example
+  //Import a Class
+  //Import a Package
+  import java.util.Scanner;  import java.util.*;
+
+  public class Main {
+  public static void main(String[] args) {
+  Scanner myObj = new Scanner(System.in);
+  System.out.println("Enter user name: ");
+
+  String userName = myObj.nextLine();
+  System.out.println("User name is: " + userName);
+  }
+  }
+
+User-defined Packages
+To create your own package, you need to understand that Java uses a file system directory to store them.
+Just like folders on your computer.
+❑ To create a package, use the package keyword.
+❑ Save the file as MyPackageClass.java, and compile it.
+
+  package mypack;
+  C:\Users\YourPath>javac MyPackageClass.java
+  class MyPackageClass {
+  C:\Users\YourPath>javac -d . MyPackageClass.java  public static void main(String[] args) {
+  System.out.println("This is my
+  // To run the package  package!");
+  }
+  C:\Users\YourPath>java mypack.MyPackageClass  }
+
+  Note:
+  - The -d keyword specifies the destination for where to save the class file. You can use any directory name, like c:/user (windows),
+  or, if you want to keep the package within the same directory, you can use the dot sign ".", like in the example above.
+  - The package name should be written in lower case to avoid conflict with class names.
+
+Modifiers
+We divide modifiers into two groups:
+
+❑ Access Modifiers - controls the access level.
+
+❑ Non-Access Modifiers - do not control access level, but provides other functionality.
+
+Access Modifiers
+For classes, you can use either public or default.
+
+ Modifier  Description
+
+ public  The class is accessible by any other class
+
+ default  The class is only accessible by classes in the
+  same package. This is used when you don't
+  specify a modifier. You will learn more about
+  packages in the next lectures.
+
+public class Test {  class Test {
+
+}  }
+
+Access Modifiers
+For attributes, methods and constructors, you can use the one of the following:
+
+ Modifier  Description
+public  The code is accessible for all classes
+private  The code is only accessible within the declared class
+
+default  The code is only accessible in the same package. This
+  is used when you don't specify a modifier.
+
+protected  The code is accessible in the same package
+  and subclasses. You will learn more about subclasses
+  and superclasses in the next lectures.
+
+Access Modifiers
+
+Non-Access Modifiers
+For classes, you can use either:
+
+❑ final
+
+❑ abstract
+
+They will be studied in the next lectures.
+
+Encapsulation
+The meaning of Encapsulation, is to make sure that "sensitive" data is hidden from users. To achieve this,
+you must:
+
+❑ Declare class variables/attributes as private.
+
+❑ Provide public get and set methods to access and update the value of a private variable.
+
+Example
+  public class Main {
+public class Person {  public static void main(String[] args) {
+  // private = restricted access  Person myObj = new Person();
+  private String name;  myObj.name = "John"; // error
+  System.out.println(myObj.name); // error
+  // Getter  }
+  public String getName() {  }
+  return name;
+  }  public class Main {
+  public static void main(String[] args) {
+  // Setter  Person myObj = new Person();
+  public void setName(String newName) {  // Set the value of the name variable to "John"
+  this.name = newName;  myObj.setName("Mohammed");
+  }  System.out.println(myObj.getName());
+}  }
+  }
+
+Why Encapsulation?
+
+  Thanks
+
+References:
+https://www.w3schools.com & https://www.tutorialspoint.com & https://www.javatpoint.com
+
+2025  DR. MOHAMMED ABDELFATTAH  50

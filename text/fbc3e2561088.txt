@@ -1,0 +1,5 @@
+Course: Data Communication  Lecturer: Dr. Maha Fathy
+  Assignment (2)
+
+Please provide with some descriptions and details?
+What is modulation? And its advantages in communication system.

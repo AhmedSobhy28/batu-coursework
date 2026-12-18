@@ -1,0 +1,169 @@
+CCNA sheet
+
+1. What is a primary purpose of dynamic routing protocols?
+  A) Assign IP addresses to PCs B) Discover networks and maintain routing tables
+  C) Encrypt Ethernet frames D) Translate private addresses using NAT
+2. What does the route source code at the beginning of a routing-table entry indicate?
+  A) The packet's payload B) The interface speed
+  C) The source of the route or routing method D) The destination host name
+3. Which type of routing protocol operates within an autonomous system?
+  A) Interior Gateway Protocol (IGP) B) Exterior Gateway Protocol (EGP)
+  C) DNS D) DHCP
+4. Which protocol listed in the lecture is an Exterior Gateway Protocol?
+  A) RIPv2 B) OSPFv2
+  C) EIGRP D) BGP-4
+5. Which protocol is classified as a link-state protocol in the lecture?
+  A) RIPv2 B) OSPFv2
+  C) BGP-4 D) RIPng
+6. Which protocol is classified as path-vector in the lecture?
+  A) OSPFv3 B) EIGRP for IPv6
+  C) BGP-MP D) IS-IS for IPv6
+7. Which is the first general step in dynamic routing operation?
+  A) Encrypt packets B) Discover neighbors
+  C) Assign MAC addresses D) Disable routing
+8. After discovering neighbors, what do routers generally do next?
+  A) Exchange routing information B) Change all IP addresses
+  C) Remove routing tables D) Stop sending packets
+9. What is the next major step after exchanging routing information?
+  A) Calculate best paths B) Create usernames
+  C) Translate domain names D) Configure wireless passwords
+10. At which OSI layer does RIP operate?
+  A) Physical Layer B) Data Link Layer
+  C) Network Layer (Layer 3) D) Application Layer
+11. What metric does RIP use to select a route?
+  A) Bandwidth B) Hop count
+  C) Reliability D) Delay only
+12. What does hop count measure?
+  A) Number of switches in a LAN B) Number of routers traversed toward a destination
+  C) Number of IP addresses in a subnet D) Link bandwidth in Mbps
+13. According to the lecture, what is RIP's maximum usable hop count?
+  A) 5 B) 10
+  C) 15 D) 30
+14. How often do RIP routers periodically exchange their complete routing tables?
+  A) Every 5 seconds B) Every 15 seconds
+  C) Every 30 seconds D) Every 120 seconds
+
+15. RIP is described as being primarily suitable for which network size?
+  A) Only global Internet backbones B) Small to medium-sized networks
+  C) Only a single computer D) Only wireless sensor networks
+16. Which is a limitation of RIP mentioned in the lecture?
+  A) It cannot maintain routing tables B) Its scalability is limited
+  C) It requires optical fiber D) It operates only at Layer 1
+17. Which RIP version is listed for IPv4?
+  A) RIPng B) RIPv2
+  C) OSPFv3 D) BGP-MP
+18. Which RIP version is listed for IPv6?
+  A) RIPng B) RIPv2
+  C) OSPFv2 D) BGP-4
+19. What does OSPF stand for?
+  A) Open Shortest Path First B) Optimal Switching Path Function
+  C) Open System Packet Forwarding D) Operational Shortest Packet Flow
+20. How does OSPF choose a path, according to the lecture?
+  A) It always selects the path with the most routers B) It selects the path with the lowest total cost
+  C) It chooses randomly D) It always chooses the oldest route
+21. Which algorithm does OSPF use to calculate its best path?
+  A) DUAL B) Spanning Tree
+  C) Shortest Path First (SPF)/Dijkstra D) Path-vector algorithm
+22. Which item is one of the three OSPF components listed in the lecture?
+  A) Packets B) NAT translations
+  C) Wireless channels D) User accounts
+23. Which of the following is another OSPF component listed in the lecture?
+  A) Database B) DHCP pool
+  C) VLAN trunk D) Access point
+24. What is the third OSPF component listed alongside packets and database?
+  A) Algorithm B) Firewall
+  C) DNS resolver D) EtherChannel
+25. Which OSPF packet is used to discover neighboring routers?
+  A) Hello B) LSACK only
+  C) Query D) Reply
+26. What does the OSPF abbreviation DD refer to?
+  A) Dynamic Discovery B) Database Description
+  C) Destination Data D) Direct Delivery
+27. What is the purpose of an OSPF Link-State Request (LSR) packet?
+  A) Request link-state information B) Acknowledge every Ethernet frame
+  C) Assign an IP address D) Advertise a DHCP lease
+28. Which OSPF packet carries link-state updates?
+  A) Hello B) LSU
+  C) LSACK D) DD only
+29. Which OSPF packet acknowledges link-state information?
+  A) LSACK B) LSR
+  C) Hello D) Query
+30. How many OSPF packet types are listed in the lecture?
+
+  A) Three B) Four
+  C) Five D) Seven
+31. What is the full name of EIGRP?
+  A) Enhanced Interior Gateway Routing Protocol B) External Internet Gateway Route Process
+  C) Enhanced IP Group Relay Protocol D) Ethernet Integrated Gateway Routing Process
+32. How is EIGRP characterized in the lecture?
+  A) A path-vector protocol B) An advanced distance-vector routing protocol
+  C) A static routing method D) A link-layer switching protocol
+33. Which earlier Cisco protocol is identified as EIGRP's predecessor?
+  A) OSPF B) BGP
+  C) IGRP D) RIPng
+34. Which routing capability does EIGRP support?
+  A) Classless routing B) Only classful routing
+  C) Only IPv4 private addressing D) Only static routes
+35. Which algorithm does EIGRP use to determine the best path?
+  A) Dijkstra's SPF B) DUAL
+  C) Bellman-Ford only D) Path-vector selection
+36. What does DUAL stand for?
+  A) Dynamic Update and Learning B) Diffusing Update Algorithm
+  C) Direct User Access Link D) Distributed Universal Address Lookup
+37. Which item is a metric considered by EIGRP?
+  A) Bandwidth B) Screen resolution
+  C) Monitor size D) File permissions
+38. Which group contains EIGRP metrics named in the lecture?
+  A) Bandwidth, delay, load, reliability B) IP address, subnet mask, DNS, gateway
+  C) Temperature, voltage, current, power D) SSID, channel, encryption, antenna
+39. What is the default value of EIGRP K1 in the lecture?
+  A) 0 B) 1
+  C) 3 D) 5
+40. What is the default value of EIGRP K3 in the lecture?
+  A) 0 B) 1
+  C) 4 D) 5
+41. What are the default values of K2, K4, and K5 in the lecture?
+  A) All equal to 1 B) All equal to 0
+  C) All equal to 2 D) K2=1, K4=0, K5=1
+42. What are EIGRP K-values used for?
+  A) Constants involved in metric calculation B) Naming router interfaces
+  C) Assigning MAC addresses D) Encrypting routing packets
+43. What is the main purpose of EIGRP Hello packets?
+  A) Establish and maintain neighbor relationships B) Carry user web pages
+  C) Assign subnet masks D) Acknowledge all TCP segments
+44. Which multicast address is given for EIGRP Hello messages?
+  A) 224.0.0.5 B) 224.0.0.6
+  C) 224.0.0.10 D) 239.255.255.250
+45. What is the purpose of EIGRP Update packets?
+  A) Send routing updates B) Request a route from a neighbor
+
+  C) Respond to a Query only  D) Discover DNS servers
+46. According to the lecture, EIGRP Update messages may be sent using which methods?
+  A) Broadcast only B) Unicast and multicast
+  C) Anycast only D) TCP unicast only
+47. Which EIGRP packet asks for routing information or an update?
+  A) Hello B) Query
+  C) Reply D) ACK
+48. Which EIGRP packet responds to a Query and can include alternate routes?
+  A) Update B) Reply
+  C) Hello D) LSACK
+49. What is the purpose of EIGRP ACK packets?
+  A) Provide feedback/acknowledgment for Update, Query, or Reply packets  B) Calculate OSPF cost
+  C) Discover a new autonomous system D) Set the hop count to 15
+50. How are EIGRP Reply messages sent, according to the lecture?
+  A) Multicast B) Broadcast
+  C) Unicast D) They are never transmitted
+
+  Answer Key
+Answers are collected here at the end of the document.
+
+1. B  2. C  3. A  4. D  5. B
+6. C  7. B  8. A  9. A  10. C
+11. B  12. B  13. C  14. C  15. B
+16. B  17. B  18. A  19. A  20. B
+21. C  22. A  23. A  24. A  25. A
+26. B  27. A  28. B  29. A  30. C
+31. A  32. B  33. C  34. A  35. B
+36. B  37. A  38. A  39. B  40. B
+41. B  42. A  43. A  44. C  45. A
+46. B  47. B  48. B  49. A  50. C

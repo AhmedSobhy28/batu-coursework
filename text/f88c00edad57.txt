@@ -1,0 +1,136 @@
+DHCP sheet.
+1. What does DHCPv4 dynamically assign to network clients?
+  A. IPv4 addresses and other network configuration information
+  B. MAC addresses only
+  C. Domain names only
+  D. Physical switch ports
+2. DHCPv4 operates using which communication model?
+  A. Peer-to-peer
+  B. Client/server
+  C. Ring
+  D. Masterless
+3. What is the main purpose of a DHCP address lease?
+  A. To make an address permanent
+  B. To assign an address for a limited period
+  C. To translate private addresses
+  D. To identify a switch
+4. What may happen when a DHCP lease expires?
+  A. The client must request another address
+  B. The subnet mask becomes zero
+  C. The router shuts down
+  D. The MAC address changes
+5. When a lease expires, what can happen to the released address?
+  A. It is deleted permanently
+  B. It returns to the address pool for reallocation
+  C. It becomes a broadcast address
+  D. It becomes a DNS server
+6. Which two IP distribution types are introduced in the lecture?
+  A. Public and private
+  B. Static and dynamic
+  C. Unicast and multicast
+  D. Local and global
+7. How is a static IP address assigned according to the lecture?
+  A. Automatically by DHCP only
+  B. Manually for each host
+  C. By the DNS server
+  D. By the broadcast address
+8. Why should a manually assigned static IP be unique?
+  A. To avoid IP conflicts
+  B. To increase the lease time
+  C. To change the MAC address
+  D. To enable broadcasting
+9. In the example network 192.168.1.0/24, which address is the network address?
+  A. 192.168.1.1
+  B. 192.168.1.254
+
+  C. 192.168.1.0
+  D. 192.168.1.255
+10. In the same example network, which address is the broadcast address?
+  A. 192.168.1.0
+  B. 192.168.1.255
+  C. 192.168.1.1
+  D. 192.168.1.254
+11. Which Windows command is shown for viewing detailed dynamic IP information?
+  A. ping
+  B. ipconfig /all
+  C. tracert
+  D. netstat -r
+12. Which message is sent first when a DHCP client wants to obtain a lease?
+  A. DHCPOFFER
+  B. DHCPACK
+  C. DHCPDISCOVER
+  D. DHCPREQUEST
+13. What is the correct order of the four DHCP lease acquisition messages?
+  A. Discover, Offer, Request, Acknowledgment
+  B. Offer, Discover, Acknowledgment, Request
+  C. Request, Discover, Offer, Acknowledgment
+  D. Discover, Request, Acknowledgment, Offer
+14. How is the initial DHCPDISCOVER message sent?
+  A. As a broadcast
+  B. As a unicast to the DNS server
+  C. As a multicast to the gateway only
+  D. As a TCP connection
+15. What source IPv4 address is used in the DHCPDISCOVER example?
+  A. 255.255.255.255
+  B. 192.168.1.1
+  C. 0.0.0.0
+  D. 127.0.0.1
+16. What destination IPv4 address is used in the DHCPDISCOVER example?
+  A. 0.0.0.0
+  B. 255.255.255.255
+  C. 192.168.1.255
+  D. 192.168.1.1
+17. Which information can be included in a DHCPOFFER?
+  A. Dynamic IP, subnet mask, and lease time
+  B. MAC address and username only
+  C. Only the DNS domain
+  D. Only the default route metric
+18. What does the DHCPREQUEST message do during initial address assignment?
+  A. Approves the suggested dynamic IP
+  B. Releases the address pool
+
+  C. Changes the server address
+  D. Broadcasts a DNS query
+19. What does DHCPACK contain?
+  A. A new MAC address
+  B. IP configuration settings acknowledging the request
+  C. A list of all switches
+  D. A routing table
+20. When does a client normally begin the lease renewal process?
+  A. After the computer is removed from the network
+  B. Prior to lease expiration
+  C. Only after the router restarts
+  D. When the DNS server fails
+21. During lease renewal, to which server does the client first send DHCPREQUEST?
+  A. Any host on the internet
+  B. The DHCP server that originally offered the address
+  C. The DNS server
+  D. The default gateway's ISP
+22. If a DHCPACK is not received during renewal within the specified time, what can the client do?
+  A. Broadcast another DHCPREQUEST
+  B. Stop using IPv4 permanently
+  C. Change its MAC address
+  D. Send a DHCPDISCOVER to the DNS server
+23. Which Cisco IOS command excludes an address range from DHCP assignment?
+  A. ip dhcp pool
+  B. ip dhcp excluded-address
+  C. default-router
+  D. show ip dhcp binding
+24. Which Cisco IOS command creates a DHCP pool named LAN?
+  A. ip dhcp pool LAN
+  B. ip dhcp excluded-address LAN
+  C. network LAN
+  D. service dhcp LAN
+25. Which command displays IPv4-address-to-MAC-address bindings provided by the DHCP
+service?
+  A. show running-config | section dhcp
+  B. show ip dhcp server statistics
+  C. show ip dhcp binding
+  D. ipconfig /all
+
+  ANSWER KEY
+1. A  2. B  3. B  4. A  5. B
+6. B  7. B  8. A  9. C  10. B
+11. B  12. C  13. A  14. A  15. C
+16. B  17. A  18. A  19. B  20. B
+21. B  22. A  23. B  24. A  25. C

@@ -1,0 +1,312 @@
+Course: JAVA (2)  Lecturer: Dr. Mohammed AbdelFattah
+Semester: 1st term 2026/2027.  Assistants: Engs. / Osama El-Samadony, Mostafa El-Mansy, Mohammed Osama,
+  Mohammed Saeed, Hazem Hamdy, Mena-Allah, Mariem Fathy, Youssef Mohammed,
+  Mohammed Adel, AbdelRahman Ibrahim
+  Tutorial: Sheet 7
+
+  Part A – True or False
+  Write T for True and F for False in the space provided.
+
+  1. A static method belongs to the class rather than to individual objects. ( ___ )
+
+  2. An instance method can directly access both static and non-static variables of its class. (
+
+  ___ )
+
+  3. A getter method is used to modify the value of a private variable. ( ___ )
+
+  4. A constructor must have the same name as its class. ( ___ )
+
+  5. If a programmer does not define any constructor, Java automatically provides a default
+
+  constructor. ( ___ )
+
+  6. A class can have multiple constructors with different parameter lists. ( ___ )
+
+  7. The this keyword can be used inside a static method to refer to the current object. ( ___ )
+
+  8. Static variables are shared among all objects of the same class. ( ___ )
+
+  9. The finalize() method is guaranteed to execute before an object is removed from
+
+  memory. ( ___ )
+
+  10.Encapsulation is achieved by declaring class variables as private and providing public
+
+  getter and setter methods. ( ___ )
+
+  P a g e 1 of 9
+
+  Part B – Multiple Choice Questions
+  Circle the correct answer (a, b, c, or d).
+
+  1. Which keyword is used to declare a static method?
+
+  a) public
+  b) static
+  c) final
+  d) this
+
+  2. Which type of method is used to retrieve the value of a private variable?
+
+  a) Mutator method
+  b) Constructor
+  c) Accessor method
+  d) Static method
+
+  3. What is the main purpose of a constructor in Java?
+
+  a) To destroy an object
+  b) To initialize an object
+  c) To return a value
+  d) To access static variables only
+
+  4. Which constructor is automatically provided by Java if no constructor is explicitly declared in a class?
+
+  a) Parameterized constructor
+  b) Copy constructor
+  c) Default constructor
+  d) Static constructor
+
+  5. What is constructor overloading?
+
+  a) Defining multiple constructors with different parameter lists
+  b) Defining multiple classes with the same name
+  c) Calling a constructor multiple times
+  d) Defining a constructor inside a method
+
+  P a g e 2 of 9
+
+  6. Which keyword is used to refer to the current object?
+
+  a) super
+  b) static
+  c) this
+  d) current
+
+  7. Which statement correctly calls another constructor in the same class?
+
+  a) super()
+  b) this()
+  c) new()
+  d) static()
+
+  8. Which access modifier allows a member to be accessed only within its own class?
+
+  a) public
+  b) protected
+  c) private
+  d) static
+
+  9. What is the main purpose of encapsulation?
+
+  a) To make all variables public
+  b) To hide internal data and control access to it
+  c) To prevent object creation
+  d) To eliminate constructors
+
+  10. Which statement about the finalize() method is correct?
+
+  a) It is called every time an object is created.
+  b) It is used to initialize static variables.
+  c) It may be invoked by the garbage collector before reclaiming an object, but its execution is not guaranteed.
+  d) It is used to overload constructors.
+
+  P a g e 3 of 9
+
+  Part C – Predict the Program Output
+  Study each Java program carefully and write the expected output.
+
+  Question 1 – Static Variable
+  class Counter {
+  static int count = 0;
+
+  Counter() {
+  count++;
+  }
+
+  Counter c1 = new Counter();
+  Counter c2 = new Counter();
+  Counter c3 = new Counter();
+
+  System.out.println(Counter.count);
+  }
+  }
+  Expected Output:
+
+  Question 2 – Constructor Overloading
+  class Student {
+  String name;
+  int age;
+
+  Student() {
+  name = "Unknown";
+  age = 0;
+  }
+
+  Student(String n, int a) {
+  name = n;
+  age = a;
+  }
+
+  void display() {
+  System.out.println(name + " - " + age);
+  }
+
+  Student s1 = new Student();
+  Student s2 = new Student("Omar", 20);
+
+  s1.display();
+  s2.display();
+  }
+  }
+  Expected Output:
+
+  P a g e 4 of 9
+
+  Question 3 – this Keyword
+  class Employee {
+  int salary;
+
+  Employee(int salary) {
+  this.salary = salary;
+  }
+
+  void display() {
+  System.out.println("Salary = " + salary);
+  }
+
+  Employee e = new Employee(5000);
+  e.display();
+  }
+  }
+  Expected Output:
+
+  Question 4 – Static and Instance Methods
+  class Test {
+  static void showStatic() {
+  System.out.println("Static Method");
+  }
+
+  void showInstance() {
+  System.out.println("Instance Method");
+  }
+
+  Test.showStatic();
+
+  Test obj = new Test();
+  obj.showInstance();
+  }
+  }
+  Expected Output:
+
+  P a g e 5 of 9
+
+  Question 5 – Constructor Chaining
+  class Box {
+  int length;
+
+  Box() {
+  this(10);
+  System.out.println("Default Constructor");
+  }
+
+  Box(int length) {
+  this.length = length;
+  System.out.println("Parameterized Constructor");
+  }
+
+  Box b = new Box();
+  System.out.println("Length = " + b.length);
+  }
+  }
+  Expected Output:
+
+  P a g e 6 of 9
+
+  Part D – Find and Correct the Errors
+  Each program contains one or more errors. Identify the errors and rewrite the corrected code.
+
+  Question 1 – Static Method
+  class Student {
+  int age = 20;
+
+  static void display() {
+  System.out.println(age);
+  }
+
+  display();
+  }
+  }
+
+  Identify and correct the errors:
+
+  Question 2 – Constructor
+  class Employee {
+  void Employee() {
+  System.out.println("Employee Created");
+  }
+
+  Employee e = new Employee();
+  }
+  }
+
+  Identify and correct the errors:
+
+  P a g e 7 of 9
+
+  Question 3 – this Keyword
+  class Student {
+  int id;
+
+  static void setID(int id) {
+  this.id = id;
+  }
+
+  Student s = new Student();
+  s.setID(101);
+  }
+  }
+
+  Identify and correct the errors:
+
+  Question 4 – Constructor Overloading
+  class Car {
+  String model;
+
+  Car(String model) {
+  this.model = model;
+  }
+
+  Car() {
+  System.out.println("Default Constructor");
+  this("Unknown");
+  }
+  }
+
+  Identify and correct the errors:
+
+  P a g e 8 of 9
+
+  Question 5 – Encapsulation
+
+  class Account {
+  private double balance;
+
+  public double getBalance() {
+  return balance;
+  }
+
+  public void setBalance(double balance) {
+  balance = balance;
+  }
+
+  Account a = new Account();
+  a.setBalance(5000);
+  System.out.println(a.getBalance());
+  }
+  }
+
+  Identify and correct the errors:
+
+  P a g e 9 of 9

@@ -1,0 +1,41 @@
+Networks Administration - Lab Assignment
+
+  Lec-4 Assignment: Case Questions
+  Applied Troubleshooting Scenarios on DHCP, DNS Resolution, ARP & Routing
+
+Choose the correct Answer & State why each choice is correct or wrong
+  Assignment Case 1: Server Reachability During DHCP Failure (Test5)
+  Scenario: You are a network administrator. The network contains a server named Test5
+  configured with a DHCP client reservation. The DHCP server fails, and users report they
+  cannot access resources on Test5. You want Test5 to remain available even when it
+  cannot obtain or renew a lease from the DHCP server.
+   Option A: Configure a static IP address.
+   Option B: On the Alternate Configuration tab of TCP/IP properties, configure IP
+  settings.
+   Option C: Configure the DHCP scope in the 169.254.0.1–169.254.255.254 range.
+   Option D: On the DHCP server, configure the DHCP 001 Resource Location Servers
+  reservation option for Test5.
+
+  Assignment Case 2: APIPA Address & Unreachable DHCP Console (Test6)
+  Scenario: You administer the Active Directory domain test.com containing two domain
+  controllers, three file servers, and a DHCP server named Test6. All clients are DHCP
+  clients. Users cannot connect to the file servers. Running ipconfig /all on an affected client
+  shows DHCP Enabled: Yes, Autoconfiguration Enabled: Yes, Autoconfiguration IP Address:
+  169.254.199.76, and Subnet Mask: 255.255.0.0. In the DHCP console on Test6,
+  testking6.testking.com / Test6 shows Status: Not connected.
+   Option A: Start the DHCP service on Test6.
+   Option B: Increase the number of addresses available in the scope on Test6.
+   Option C: Authorize the DHCP server in Active Directory.
+   Option D: Add the Test6 computer account to the Administrators domain local
+  group.
+
+  Assignment Case 3: Cross-Subnet Packet Forwarding & DNS Verification
+  Scenario: Client H1 (128.192.98.130, subnet mask 255.255.255.0, default gateway
+  128.192.98.1) needs to reach a web server on subnet 128.192.95.0 (IP 128.192.95.30)
+  after resolving its domain name.
+   Question 3a: How does H1 determine that 128.192.95.30 is on a different subnet,
+  and what MAC address does H1 place in its outgoing Ethernet frame?
+   Question 3b: What happens to the destination IP address and destination MAC
+  address as the packet moves through the local gateway and remote gateway?
+   Question 3c: If H1 receives stale DNS data or a secondary DNS server appears out
+  of sync with the primary server, which commands help diagnose and fix the issue?

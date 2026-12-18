@@ -1,0 +1,268 @@
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course Title:  Lecturers: Prof. Mohamed E. NASSAR – Prof. Osama EL NAHASS
+Microprocessor  Prof. Hayman EL SAYED
+Course Code: ITS505  Assistant: Eng. Mohamed EL-FAYOUMI – Eng. Moustafa ABD EL WAHAB
+Semester: Fall 2025  Eng. Abd El Fatah EL HEFNY – Eng. Belal ADEL
+
+  Tutorial 1: Introduction To Microprocessor And Computer
+A.  Conceptual questions:
+  1) What is the difference between the internal and external data bus?
+  2) Sketch the logical and physical memory for the 80286 processor.
+  3) How many memory locations can be accessed by 8086/8088? How many input
+  /output devices can be accessed by 8086/8088?
+  4) What is meant pipelined execution in general?
+  5) Draw the block diagram of a computer system showing address, data and
+  control Bus.
+  1) Internal data bus  inside microprocessor itself connecting between registers,
+  ELU, CU, ………
+  External data bus  outside microprocessor, it connects microprocessor to
+  memory and I/Os
+
+  2) Logical and physical memory for 80286 16MB memory. It is 32bit
+  microprocessor.
+  32bit external data bus, it should be compatible with byte ( 4 banks of memory )
+  16MB = 224 byte  24 add lines.
+  Logical Memo
+
+  Physical Memo
+
+  Page 1 of 9
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  3) How many memory locations can be accessed by 8086/8088 ?
+  8088/8086 has 20 add.lines.
+  It can reach 220 =1 M location
+  From special instruction "port addressing modes"
+  "Instruction" In AL/AX , input address
+  output address, AL/AX
+  # of inputs/outputs devices can be acceded equal 216
+
+  4) pipelined execution
+  to keep the bus busy all the time like in 8088/8086
+
+  5)
+
+B.  Review questions:
+  Page 2 of 9
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  1) What is the difference between the data bus of 8086 and 8088? Sketch the
+  logical and physical memory for the 8086 and 8088.
+  2) State the address bus and data bus for thee following processor :
+  i. 8086  ii. 8088
+  3) What is the function of the control bus?
+  4) Illustrate, with drawing only, the basic internal architecture of the 8086/8088
+  microprocessors.
+
+  1) Difference between 8088/8086 data bus
+  Both have 16 bit internal data bus
+  8088 has 8 bit external data bus while 8086 has 16 bits external data bus
+  8088 and 8086 have the same logical memory
+
+  8088 Physical Memory
+
+  8086 Physical Memory
+
+  Page 3 of 9
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  2) 8086
+  Address bus  20 line add
+  Data bus  16 bit
+  Address bus  20 line add
+  Data bus  8 bit
+
+  3) Control bus carries the control signals read, write , activating memory, I/O
+  devices, byte or word operation, …………………
+
+  4) Basic internal architecture for 8088/8086
+
+  Page 4 of 9
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+ C.  Answer the following questions:
+  Given an (16KB) RAM, starting from the address 0000h
+  1) How many address line does it require? Find its highest address?
+  2) The contents of memory location B00H are FFH and those at B01 are 00H.
+  What is the word stored at the address B00H?
+  3) How many double words 00567CFFH will be stored in memory starting at
+  address 0A00H?
+Given 16KB RAM starting from address 0000H
+  1) # of add.lines
+  16K byte = 24 . 210 Byte = 214 Byte
+  Need 14 add. Lines
+  Memory address start from
+  0000  0000  0000  0000  b
+  0  0  0  0  0000H
+
+  Ends at "its highest address" :
+  0011  1111  1111  1111  b
+  3  F  F  F  3FFFH
+
+  2) Word stored @ add B00H  00FFH
+
+  Page 5 of 9
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  00H  0B01H
+  FFH  0B00H
+
+  3) 00567CFFH store it in 0A00H address
+  00567CFFH  00 56 7C FF H
+
+  00H  0A03H
+  56H  0A02H
+  7CH  0A01H
+  FFH  0A00H
+
+  …………………………………………………………………………………………….
+
+D. List the four general-purpose data registers. Explain their primary functions.
+  General purpose registers :
+  a. AX  * used with pot addressing
+  * in MUL/DIV instructions
+
+  b. BX  * used in XLAT instruction.
+  * as offset for data seg. Address
+
+  c. CX  * used in counting with loop, JMP, …..…
+
+  d. DX  * in DIV/MUL instructions
+  * in strings
+
+E.  List the 8086/8088 internal registers used for memory segmentation.
+
+  8086/8088 reg. for segmentations
+  For segment starts  for offset
+  DS  BX,SI,DI
+  CS  IP
+  ES  DI
+  SS  SP/BP
+………………………………………………………………………………………….
+
+  Page 6 of 9
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+F.  State whether the following statements are right or wrong and correct the
+  wrong one:
+  1) The physical memory organization of the 8086 allows the transfer of 2 bytes in
+  one operation while the 8088 can only transfer one byte in an operation.
+  2) The prefetch queue in a LIFO memory of 2byte wide queue and 3 locations deep
+  in the 8086 while it is one byte wide and 4 location deep in 8088.
+  3) In the flag register, if TF=0 then the 8086/8088 microprocessor operates in the
+  normal mode.
+  4) The address bus, data bus and the control bus can be bidirectional.
+  5) The BIU needs IP register to operate.
+  6) If the number of ones of an operation is odd, then P flag =0.
+
+  1-True
+  2-False, it is FIFO memory not LIFO
+  3-True
+  4-False, data bus is BI-Direction, address bus /control bus are uni-direction.
+  5-True
+  6-True
+  ………………………………………………………………………………………......
+
+G. Give and operation example which results in Over flow flag=1.
+
+  Ex. On overflow flag=1
+
+  81  1000  0001  -ve
+  F0  1111  0000  -ve
+  0111  0001  +ve
+
+  OF=1
+  ………………………………………………………………………………………......
+
+H. Explain the function of flag (CF, PF, AF, ZF, SF, TF).
+
+  CF =1 ……………… if result has carry or brrow
+  CF
+  CF= 0 ……………… Other wise
+  PF= 1 ………………. For even number of 1s
+  PF
+  PF = 0 …………….... For odd number of 1s
+  AF = 1……………… if carry / borrow
+  AF
+  AF = 0 ……………... other wise
+
+  Page 7 of 9
+
+ ‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  • Hold the carry / borrow between low nibble and high nibble in low
+  byte Only……
+  ZF = 1 ………………… if result is zero
+  ZF
+  ZF = 0 ……………….... if result is not Zero
+  SF = 1 ………………….. if number is positive
+  SF  SF = 0 ………………..… if number is negative
+  • SF: is the MSB of the result of any arithmetic or logic operation
+  TF = 1 ……………………. Single step mode (Debug mod)
+  TF
+  TF = 0 ……………………. Normal mode
+
+I.  Explain, Show how FR is affected by add two numbers:
+  1) (A5H, 77H)
+  2) (38H, 2FH)
+
+  1)
+
+  01110111
+  +  10100101
+  1 carry  00011100
+  ZF = 0,  SF = 0,  CF = 1,  PF = 1,
+
+  2)
+  0010  2F
+  0011  38
+  0110  0111
+  CF =0,  SF = 0,  AF = 1
+  ZF =0,  OF =0,  PF = 0
+  …………………………………………………………………………………………….
+
+J.  Show how the flag register is affected by
+  MOV AX,94C2H
+  MOV BX, 323EH
+  ADD AX, BX
+  MOV DX, AX
+  MOV CX, DX
+
+  1-MOV AX,94C2H
+  2-MOV BX,323EH
+  3-ADD AX,BX
+  4-MOV DX,AX
+  5-MOV CX,DX
+  Page 8 of 9
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  Meaning of program:
+
+  Line 1: it puts 94C2H in AX.
+  "AX=94C2H"
+
+  Line 2: it puts 323EH in BX.
+  "BX=323EH "
+  Line 3: it adds content of BX to content of AX & puts result in AX.
+  AX+BX  AX
+  Line 4: copies the value in AX to DX.
+  Line 5: copies the value of DX to CX.
+
+  AX  1001  0100  1100  0010
+  +  BX  0011  0010  0011  1110
+  C700H  1100  0111  0000  0000
+
+  OF=0, ZF=0, SF=1 , CF=0 , AF=1 , PF=1
+………………………………………………………………………………………….
+
+  ……BEST WISHES……
+
+  Page 9 of 9

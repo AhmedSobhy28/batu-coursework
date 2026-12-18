@@ -1,0 +1,383 @@
+Microprocessor
+
+A Historical Background
+•The Microprocessor Age:
+ – World’s first microprocessor is the Intel 4004. (1971
+  • A 4-bit microprocessor-programmable controller on a chip.
+  –A bit is a binary digit with a value of one or zero.
+  –4-bit wide memory location often called a nibble.
+  • The 4004 instruction set contained 45 instructions.
+  • Fabricated with P-channel MOSFET technology (state-of-
+  the-art at that time).
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ –The 8008 microprocessor (Intel 1971).
+  • Extended 8-bit version of 4004 microprocessor.
+  • Expanded memory of 16K bytes.
+  – A byte is generally an 8-bit-wide binary number and a K is 1024.
+  • Memory size often specified in K bytes.
+  • Contained additional instructions, 48 total.
+  • Provided opportunity for application in more advanced systems.
+  – Engineers developed demanding uses for 8008.
+  • Somewhat small memory size, slow speed, and instruction set limited 8008
+  usefulness.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ – The 8080 microprocessor (Intel 1973).
+  • 8080 addressed four times more memory.
+
+  –64K bytes vs. l6K bytes for 8008.
+  • Executed additional instructions; 10x faster.
+
+  –Addition takes 20 µs on an 8008-based system, required only
+  2.0 µs on an 8080-based system.
+  • TTL (transistor-transistor logic) compatible.
+
+  –The 8008 was not directly compatible.
+  • Interfacing made easier and less expensive.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ –The 8085 microprocessor (Intel 1977):
+  • Last 8-bit, general-purpose microprocessor .
+  • Slightly more advanced than 8080; executed software at an even higher speed.
+  • 769,230 instructions per second vs. 500,000 per second on the 8080.
+  • Main advantages of 8085 were its internal clock generator and system controller, and
+  higher clock frequency.
+  • Higher level of component integration reduced
+  the 8085’s cost and increased its usefulness.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ –The Modern microprocessor, 8086 (Intel 1978), 8088 (Intel 1979):
+  • Higher speed and larger memory size allowed 8086 & 8088 to replace smaller minicomputers in many
+  applications.
+  • Another feature was a 4- or 6-byte instruction cache or queue that pre-fetched instructions before they
+  were executed.
+  – Queue sped operation of many sequences of instruction.
+  • Basis for the much larger instruction caches found in modem microprocessors.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ –The Modern microprocessor, 8086 (Intel 1978), 8088 (Intel 1979):
+  • Increased memory size and additional instructions led to many efficient and sophisticated applications.
+  • Improvements to the instruction set included multiply and divide instructions.
+  – Missing on earlier microprocessors.
+  • Number of instructions increased.
+  – From 45 on the 4004, to 246 on the 8085.
+
+Computer Data Formats
+•ASCII data format:
+ – (American Standard Code for Information Interchange) data format, represents
+  alphanumeric characters in computer memory.
+ – Standard ASCII code is a 7-bit code.
+ – Assigns binary patterns for:
+  • Numbers 0 to 9.
+  • All English alphabet letters, upper- and lower-case.
+  • Also many control codes & punctuation marks.
+
+Computer Data Formats
+ •ASCII data format:
+
+Computer Data Formats
+•Unicode data format:
+ – Many Windows‐based applications use the Unicode system to store alphanumeric data.
+ – Stores each character as 16‐bit data.
+ – Codes 0000H–00FFH are the same as standard ASCII code.
+ – Remaining codes, 0100H–FFFFH, store all special characters from many character sets.
+ – Allows software for Windows to be used in many countries around the world.
+
+Basic Memory Arch : All MPs Support byte operation.
+
+[1] For 8088 MP
+
+  Data Bus = 8 bit
+  Memory = 1 M byte  20 line in Add Bus
+  .. 8 bit .. Only one bank of memory.
+
+ D7 : D0  FFFFF H
+
+Data Bus
+
+  00000 H
+
+Basic Memory Arch : All MPs Support byte operation.
+[1] For 8086 MP
+  Data Bus = 16 bit
+  It can fetch 16 bit in one instruction But it must
+  Support Byte operation (we need two Banks)
+  .. 8 bit .. Only one bank of memory.
+  FFFFF  FFFFE
+  FFFFD  FFFFB
+
+  00003  00002
+  00001  00000
+
+ Selecting The Bank
+ By A0
+  16 bit
+
+Basic operation of 8086/8088 :
+❖ The MP executes a program (List of instruction) by repeatedly
+  cycling From (3) steps:
+  1) fetch an instruction from memory.
+  2) Decode the instruction (read it)
+  3) Execute the instruction (do what it says)
+❖ 8085/8080 didn’t use pipeline technique.
+  They couldn’t fetch on instruction while it is executing
+  another.
+❖ 8088/8086 MP could fetch a new instruction while executing
+  another  This is called “Pipelining”.
+❖ To make the CPU faster, there are two methods:
+  1) increase the operating freq.
+  2) Change the internal Architecture.
+
+[2] Bus Interface unite (BIU):
+  ❖ BIU interfaces with the bus and fetches instructions, Read
+  operands and writes results.
+  ❖ BIU contains a buffer called “instruction pre fetch queue”
+  to store instructions waiting for execution.
+  ❖ This Buffer size is 6 bytes in 8086 (2 byte wide
+  of 3 locations deep)
+  For 8088
+  Pre fetch queue buffer is 4 bytes
+  (1 byte wide of 4 Locations deep )
+  Note
+  Pre fetch queue is FIFO Memory
+  (First In First out )
+  ❖ While EU is executing instructions, BIU Looks ahead
+  and fetch more instructions for memory .
+  ➢ This is called “Pip lining” or “Pre fetching”
+
+  Introduction to the INTEL 8086 microprocessor
+❖ The processors 8086 to 80286 contains 16-bit internal architecture ,
+  80386 up to Pentium pro has 32-bit internal architecture.
+
+❖The word 16-bit means that its arithmetic logical unit, internal
+ registers, and most of its instructions are designed to work with 16-
+ bit binary words.
+
+❖The 8086 has a 16-bit data bus, so it can read data form or write data
+ to memory and ports either 16-bits or 8-bits at a time.
+
+❖ The 8086 has a 20-bit address bus, so it can address any one of 220
+  or 1,048,576 memory locations.
+
+❖ Each of the 1,048,576 memory addresses of the 8086 represents a
+  byte-wide location.
+
+ Internal Microprocessor Architecture
+(7) Address Bus :It is unidirectional bus from the
+  microprocessor to the memory or I/O, it contains address
+  information that being put out by the processor
+
+(8) Data Bus: It is bidirectional bus. The information flows
+  between the processor and the external memory or I/O.
+
+(9) Control Bus : It control information between the
+  processor and the memory or I/O such as :
+  R/W : Read - Write.
+  DT/R : Data transfer-reception
+  M/IO : Memory Input-output
+
+  Real Mode Memory Addressing
+• The 80286 and above operate in either the real or protected mode.
+• Only the 8086 and 8088 operate exclusively in the real mode.
+• Real mode operation allows the microprocessor to address only
+  the first 1M byte of memory space even if it is the Pentium 4
+  microprocessor.
+• Note that the first 1M byte of memory is called either the real
+  memory or conventional memory system.
+• The DOS operating system requires the microprocessor to operate
+  in the real mode.
+• Real mode operation allows application software written for the
+  8086/8088, which contains only 1M byte of memory, to function
+  in the 80286 and above without changing the software.
+
+  Example: The real mode memory-addressing, using a
+  segment address plus an offset.
+❖ The segment register = 1000H,
+❖ The starting address= 10000H.
+❖ In the real mode, each segment
+  register is internally appended with a
+  0H on its rightmost end.
+❖ a memory segment that begins at
+  location 10000H and ends at location
+  1FFFFH— 64K bytes in length.
+❖ It also shows how an offset address,
+  sometimes called a displacement, and
+  of F000H selects location 1F000H in
+  the memory system.
+
+  Generating a Memory address
+[1]  Logical address :
+  Segment : offset  EX: CS: 0100H
+[2]  Physical Address:
+  ❖  Physical address should be 20 bits.
+  ❖  Physical address = Segment*10H + offset.
+  ❖  Starting add of segment = segment Reg * 10H .
+  ❖  Ending add of segment = Seg. Reg * 10H + FFFF H
+
+Ex.1  Segment  Reg = 1000H
+  offset  Reg = 1234H
+  PA = 1000H * 10H + 1234H = 11234H
+
+LA = 1000H : 1234H
+❖ Start add. For Seg = 10000H .
+  End add. For this Seg = 10000H + FFFFH = 1FFFFH .
+
+  Data-Addressing Modes
+  Transfers a copy of a byte or word from the
+Register addressing
+  source register or memory location to the
+  mode
+  destination register or memory location.
+
+  MOV  AX, BX
+
+Indirect program memory addressing
+
+  Stack memory addressing modes
+The stack plays an important role in all microprocessors. It holds data
+temporarily and stores return addresses for procedures. The stack
+memory is a LIFO (last-in, first-out) memory, which describes the way
+that data are stored and removed from the stack. Data are placed onto
+the stack with a PUSH instruction and removed with a POP instruction.
+The CALL instruction also uses the stack to hold the return address for
+procedures and a RET (return) instruction to remove the return address
+from the stack.
+
+  Stack memory addressing modes
+The stack memory is maintained by two registers: the stack pointer (SP
+or ESP) and the stack segment register (SS). Whenever a word of data is
+pushed onto the stack, the high-order 8-bits are placed in the location
+addressed by SP − 1. The low-order 8-bits are placed in the location
+addressed by SP − 2. The SP is then decremented by 2 so the next word of
+data is stored in the next available stack memory location. The SP/ESP
+register always points to an area of memory located within the stack
+segment. The SP/ESP register adds to SS × 10H to form the stack memory
+address in the real mode.
+
+  Example:
+AX = AB07 H
+BX = 249A H
+
+  Design of Memory Bank
+The available memory is1Kx 8bit, it means that, the capacity is 1K, and
+the width is 8-bit
+
+Example : The available memory is1Kx 8bit. Design a bank of memory
+4Kx16 ?
+Solution :
+
+  Example:
+Design a memory bank of 1024x16, where the available memory is 128x
+8bit?
+Solution :
+
+  128 (memory capacity) = 2 7
+
+  1024 (memory capacity) = 2 10
+
+  Then the decoder is (3x8)
+
+  What is Arduino?
+Arduino is an open-source electronic prototyping platform based on easy-
+to-use hardware and software.
+It allows users to write programs (called sketches) in a simplified version
+of C/C++.
+It can read input (from sensors, buttons) and control outputs (LEDs,
+motors, displays).
+Common types: Arduino Uno, Mega, Nano, Due.
+
+  Why Use ATmega32?
+ATmega32 is an 8-bit AVR microcontroller used in many Arduino boards.
+Key specifications:  32 KB Flash memory (for program storage)
+  2 KB SRAM (for variables)
+  1 KB EEPROM (non-volatile storage)
+  32 I/O pins (PORTA–PORTD)
+  3 Timers (Timer0, Timer1, Timer2)
+  ADC with 10-bit resolution
+  UART, SPI, I2C interfaces
+
+Microcontroller vs Microprocessor
+
+Feature  Microprocessor  Microcontroller
+Components  CPU only  CPU + Memory + I/O + Timers
+Cost  High  Low
+Speed  Very High  Moderate
+Application  Computers, Servers Embedded Systems
+Example  Intel 8086  ATmega32
+
+ AVR Architecture – Harvard Architecture
+ATmega32 is built on Harvard Architecture, where:
+  Program memory (Flash) and Data memory (SRAM) are separated.
+  CPU can fetch instructions and access data simultaneously,
+  increasing speed.
+Memory Components:
+  Flash Memory: Stores the program instructions.
+  SRAM: Used for temporary variables during execution.
+  EEPROM: Stores permanent data even when power is off.
+
+  ATmega32 Block Diagram
+The ATmega32 internal structure includes:
+
+  CPU Core: Executes instructions.
+  Program Counter: Points to the next instruction.
+  Flash Memory: 32 KB for program code.
+  SRAM & EEPROM: For data and permanent storage.
+  I/O Ports (A–D): Interface to external devices.
+  Timers, ADC, Serial Communication Units: For hardware control.
+
+  Memory Organization
+
+Memory Type  Size  Function
+Flash  32 KB  Program storage
+SRAM  2 KB  Temporary variables
+EEPROM  1 KB  Permanent data
+Register File  32 bytes  Fast access by CPU
+
+  Memory Organization
+ATmega32 has 4 main ports (A, B, C, D), each with 8 pins = 32 I/O pins.
+
+Each port has 3 control registers:
+  DDRx (Data Direction Register): Defines input/output mode. (1 =
+  Output, 0 = Input)
+  PORTx: Sets output value (HIGH or LOW).
+  PINx: Reads input value from the pin.
+ Example:
+
+  Structure of an Arduino Program
+Code Example
+
+Embedded C LED Blink (Register Level)
+Code:
+
+  Bitwise Operations
+Common Operators:
+ AND (&): Mask bits.
+ OR (|): Set bits.
+ XOR (^): Toggle bits.
+ NOT (~): Invert bits.
+ SHIFT LEFT (<<), SHIFT RIGHT (>>): Move bits.
+
+  Explanation:
+
+  Power and Clock System
+The microcontroller’s clock defines how fast it can execute instructions
+and control time-sensitive operations (like delays or PWM signals).
+
+  Operating voltage: 5V DC (regulated).
+  Clock frequency: 16 MHz (crystal oscillator).
+  The clock controls instruction speed—1 cycle ≈ 62.5 ns at 16 MHz.
+
+  Real-World Applications
+Examples:
+
+Smart Home Automation
+Traffic Light Controller
+Temperature and Humidity Monitoring
+Motor Speed Control
+Robotics and Drones

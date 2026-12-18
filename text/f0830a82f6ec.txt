@@ -1,0 +1,99 @@
+Information
+  Technology
+
+Computer Architecture
+
+Table of contents
+
+ 01  Microprocessor
+  02 Pipelining
+
+  03  Cache  04 Buses
+
+Microprocessor
+
+Speeding it up
+
+  Pipelining
+
+Pipelining is a technique modern processors use to improve performance by
+
+executing multiple instructions simultaneously. It breaks down the execution of
+
+instructions into several stages, where each stage completes a part of the
+
+instruction. These stages can overlap, allowing the processor to work on
+
+different instructions at various stages of completion, similar to an assembly line
+
+in manufacturing.
+
+  Pipelining
+Each instruction in a process is divided into 4 stages
+
+• Instruction fetch (IF): the process of reading the operation code from the memory
+  location
+• Instruction decode (ID): decodes the binary instruction and decides how to deal with the
+  electrical signal (the instruction) based on the instruction
+• Instruction execute (IE): arithmetical and logical operations are performed on the
+  operands to execute the instruction
+• Result(RW): store the result in memory
+
+Pipelining
+
+Pipelining
+
+ • Without pipelining, the 5 instructions need 20 time slots
+ • With pipelining, the 5 instructions need 8 time slots
+
+  Pipelining
+Performance Measures of Instruction Pipelining
+1. The latency of a pipeline:
+ It is defined as the Time required for an instruction to propagate through the pipeline. Its unit is a
+time unit like microseconds or nanoseconds.
+  Latency = # Pipeline stages * Cycle time
+2. Throughput of a pipeline:
+ It is the rate at which instructions can start and finish, i.e., the number of instructions finished per
+second.
+  Throughput = # instructions Executed / Total Execution Time
+3. The speedup:
+ It is a quantitative measure of performance achievement, generally compared with non-pipelined
+scenarios.
+  Speedup = non-pipelined Execution Time / pipelined Execution Time
+
+  Pipelining
+Performance Measures of Instruction Pipelining: numerical
+example
+  • In slide no. 8, the example contains 5 instructions. Each instruction contains 4 stages.
+  • In addition, each stage needs a one-time slot to execute. Therefore,
+  latency = 4 *1 = 4
+  throughput = 5 / 20 = 1/4.
+  This means that one instruction will need 4-time slots to finish.
+  speedup = 20 / 8 = 2.5.
+ So, if the execution time of the non-pipelining takes 20 time slots to complete, and the pipelining
+  version will take (20/2.5) 8 time slots, the speedup is “2.5x”.
+
+  Cache Memory
+Each instruction in a process is divided into 4 stages
+• Multiple layers of memory between the processor and main memory
+
+• Is smaller and faster than main memory
+
+• Used to speed up memory access by placing in the cache data from main memory that is likely to be
+  used shortly
+
+• A greater performance improvement may be obtained by using multiple levels of cache, with level 1
+  (L1) closest to the core and additional levels (L2, L3, etc.) progressively farther from the core
+
+Buses
+
+Buses
+Address Bus
+
+Buses
+Data Bus
+
+Buses
+Control Bus
+
+  Thank You

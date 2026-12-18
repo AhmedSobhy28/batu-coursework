@@ -1,0 +1,200 @@
+Program memory-
+Addressing Modes
+
+Program memory-Addressing Modes
+Direct program  Used with JMP, and CALL instructions in low
+  memory  level language , Also used with GOTO, and
+  addressing  GOSUP instructions in high level language.
+
+  JMP [10000H]
+  Go directly to a memory location
+  CS×10H+IP
+  1000H×10H+0000H
+
+Program memory-Addressing Modes
+Relative program
+  The term relative means “ relative to the
+  memory
+  instruction pointer(IP)”
+  addressing
+
+  JUMP [2]
+  2 Adds to the instruction pointer
+  IP + 2
+  The new IP address =10000 + 2 =10002
+
+Relative program memory addressing
+  JUMP [2]
+  IP + 2
+  The new IP address =10002 + 2 =10004
+
+Program memory-Addressing Modes
+  The microprocessor allows several forms of
+Indirect program indirect program  memory  addressing  for
+  JMP, and CALL. It can use any 16-bir register
+  memory
+  (AX,BX,CX,DX,SP,DI, or SI) , any relative
+  addressing  register ([BP],[BX],[DI], or [SI], and any
+  relative register with displacment.
+
+  JMP [AX]
+  JMP to CS × 10 H +AX +IP
+
+Indirect program memory addressing
+
+  Stack memory addressing modes
+The stack plays an important role in all microprocessors. It holds data
+temporarily and stores return addresses for procedures. The stack
+memory is a LIFO (last-in, first-out) memory, which describes the way
+that data are stored and removed from the stack. Data are placed onto
+the stack with a PUSH instruction and removed with a POP instruction.
+The CALL instruction also uses the stack to hold the return address for
+procedures and a RET (return) instruction to remove the return address
+from the stack.
+
+  Stack memory addressing modes
+The stack memory is maintained by two registers: the stack pointer (SP
+or ESP) and the stack segment register (SS). Whenever a word of data is
+pushed onto the stack, the high-order 8-bits are placed in the location
+addressed by SP − 1. The low-order 8-bits are placed in the location
+addressed by SP − 2. The SP is then decremented by 2 so the next word of
+data is stored in the next available stack memory location. The SP/ESP
+register always points to an area of memory located within the stack
+segment. The SP/ESP register adds to SS × 10H to form the stack memory
+address in the real mode.
+
+Stack memory addressing modes
+
+  Stack memory addressing modes
+Whenever data are popped from the stack [see Figure , the low-order 8-
+bits are removed from the location addressed by SP. The high-order 8-
+bits are removed from the location addressed by SP + 1. The SP register is
+then incremented by 2.
+
+Stack memory addressing modes
+
+  Memory Organization
+
+  Any date stored in the memory: stored in two parts:
+1. Lower byte stored in the even byte of memory
+2. Higher byte stored in the odd byte of memory
+
+  Example:
+AX = AB07 H
+BX = 249A H
+
+  Example:
+The initial values of 8086 mP registers are shown, the memory is
+  AX = AB07  BX = 249A  CX = 9A20
+  DX = 0200  IP = 00A0  CS = 0100
+  SS = B000  SP = 0108  DS = 8000
+(A)By appropriate MOV instruction, AX register is stored at memory
+location 0800H, and BX in 0806H. Show the memory content ?
+(B) Show the stake memory contents after the following sequence of
+instructions ?
+  (1) PUSH CX
+  (2) PUSH BX
+  (3) POP DX
+
+  Example:
+Solution : (A)
+  The memory location of AX=DSx10H+offset
+  =80000H+ 0800H=80800H
+  The memory location of BX=DSx10H+offset
+  =80000H+ 0806=80806H
+
+  Example:
+Solution : (B)
+  The memory location in stake memory =SSx10H+SP
+  =B0000H+ 0108H=B0108H
+
+  POP DX : Then DX = 249A, and SP at B0106
+
+  Example:
+Solution : (B)
+  The memory location in stake memory =SSx10H+SP
+  =B0000H+ 0108H=B0108H
+
+  POP DX : Then DX = 249A, and SP at B0106
+
+  Design of Memory Bank
+The available memory is1Kx 8bit, it means that, the capacity is 1K, and
+the width is 8-bit
+
+Example : The available memory is1Kx 8bit. Design a bank of memory
+4Kx16 ?
+Solution :
+
+Memory Bank 4Kx16-bit
+
+1K (memory capacity) = 1024 = 2 10
+
+4K (memory capacity) = 4096 = 2 12
+
+Then the decoder is (2x4)
+
+  Example:
+Design a memory bank of 1024x16, where the available memory is 128x
+8bit?
+Solution :
+
+  128 (memory capacity) = 2 7
+
+  1024 (memory capacity) = 2 10
+
+  Then the decoder is (3x8)
+
+Memory Bank 1024x16-bit
+
+Questions and Answers
+
+1) What do the following MOV instructions accomplish?
+(a) MOV AX, BX  (b)MOV BX, AX
+(c) MOV BL, CH  (d)MOV ESP, EBP
+(e) MOV AX, CS
+
+(2,3,4)
+List the 8-bit , 16-bit, and 32-bit registers that are used for
+register addressing.
+
+(8) Select an instruction for each of the following tasks:
+(a) copy EBX into EDX  (b)copy BL into CL
+(c) copy SI into BX  (d)copy DS into AX
+(e) copy AL into AH
+
+(9)Select an instruction for each of the following tasks:
+(a) move a 12H into AL  (b)move a 123AH into AX
+(c) move a CDH into CL  (d)move a 1000H into SI
+(e) move a 1200A2H into EBX
+
+(21)Suppose that DS = 0200H, BX= 0300H, and DI = 400H.
+Determine the memory address ac­cessed by each of the following
+instructions, assuming real mode operation:
+ (a) MOV  AL, [1234H]  (b) MOV  EAX, [BX]
+ (c) MOV  [DI], AL
+
+(27)Suppose that DS = 1000H, SS = 2000H, BP = 1000H, and DI =
+0100H. Determine the memory address accessed by each of the
+following instructions, assuming real mode operation:
+ (a) MOV  AL, [BP+DI]  (b) MOV  CX, [DI]
+ (c) MOV  EDX, [BP]
+
+(29)Suppose that DS = 1200H, BX = 0100H, and SI = 0250H.
+Determine the address accessed by each of the following
+instructions, assuming real mode operation:
+ (a) MOV  [100H], DL  (b)MOV  [SI+100H], EAX
+ (c) MOV  DL, [BX+100H]
+
+(30)Suppose that DS = 1100H, BX = 0200H, LIST = 0250H, and SI =
+0500H, determine the ad­dress accessed by each of the following
+instructions, assuming real mode operation:
+ (a) MOV  LIST[SI], EDX  (b)MOV  CL, LIST[BX+SI]
+ (c) MOV  CH, [BX+SI]
+
+(31)Suppose that DS = 1300H, SS = 1400H, BP = 1500H, and SI =
+0100H. Determine the address accessed by each of the following
+instructions, assuming real mode operation:
+ (a) MOV  EAX, [BP+200H]
+ (b) MOV  AL, [BP+SI-200H]
+
+End of Lecture 4

@@ -1,0 +1,49 @@
+Information Technology Department
+
+  ‫كلية تكنولوجيا الصناعة والطاقة‬
+  3rd Year
+Faculty of Industrial and Energy Technology
+
+Course: JAVA (2)  Lecturer: Dr. Mohammed AbdelFattah
+Semester: 1st term 2026/2027.  Assistants: Engs. / Osama El-Samadony, Mostafa El-Mansy, Mohammed Osama,
+  Mohammed Saeed, Hazem Hamdy, Mena-Allah, Mariem Fathy, Mohammed Adel
+
+  Tutorial: Sheet 8
+
+  Write T (True) or F (False):
+  Q1. If you want other classes to inherit from a class, use the final keyword.  (  )
+
+  Q2. super keyword is used to differentiate the members of superclass from the members of subclass, if they
+  have same names.  (  )
+
+  Q3. Java language support Multiple and Hybrid inheritance.  (  )
+
+  Q4. The inheritance in which there is only one base class and one derived class is known as Hierarchical
+  inheritance.  (  )
+
+  Q5. Multilevel inheritance involves multiple base classes.  (  )
+
+  Q6. Polymorphism allows us to perform a single action in different ways.  (  )
+
+  Q7. Compile-time polymorphism is also known as static polymorphism and it is implemented by method
+  overriding.  (  )
+
+  Q8. The inheritance in which only one base class and multiple derived classes is known as single inheritance.
+  (  )
+
+  Q9. this keyword is used to invoke the superclass constructor from subclass.  (  )
+
+  Q10. It is allowed to inherit from the “final class”.  (  )
+
+  Q11. Run time polymorphism is also known as dynamic method dispatch and it is implemented by the method
+  overloading.  (  )
+
+  Write the following program:
+  Q12. Develop the “Person” class and apply the following concepts:
+
+  ➢ Three types of inheritance (Single, Multilevel, and Hierarchical).
+
+  ➢ Two types of Polymorphism (Compile Time, Run Time).
+
+  P a g e 1 of 1
+  JAVA PROGRAMMING

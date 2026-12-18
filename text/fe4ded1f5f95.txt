@@ -1,0 +1,16 @@
+Assignment (2)
+Please put 8086 in the end of your report
+
+Use EasyCPU to solve the following problem:
+Take photos for EasyCPU results for all value in ALL registers and memories. LESS PHOTOS MORE CLEVER.
+
+The initial values of 8086 mP registers are shown, the memory is:
+
+(A) By appropriate MOV instruction, AX register is stored at memory
+  location 0800H, and BX in 0806H. Show the memory content ?
+
+(B) Show the stake memory contents after the following sequence of
+  instructions ?
+  (1) PUSH CX
+  (2) PUSH BX
+  (3) POP DX

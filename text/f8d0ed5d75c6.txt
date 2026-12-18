@@ -1,0 +1,142 @@
+‫جامعة برج العرب التكنولوجية‬
+  BORG AL ARAB TECHNOLOGICAL UNIVERSIT Y
+
+  ‫كلية تكنولوجيا الصناعة والطاقة‬
+  Faculty of Industrial and Energy Technology
+
+  Information Technology Department  3rd Year
+
+  COURSE  SEMESTER
+  Data Communications  1st Term 2026/2027
+
+  LECTURER  T E A C H I N G A S S I S TA N T
+  Dr. Maha Fathi  Eng. Ahmed Sultan
+  ‫ مها فتحي‬.‫د‬
+
+  TUTORIAL 3
+
+  Data Communications
+  SHEET (3)
+
+  Answer the following questions. Write your answer on the line under each question.
+
+Student name  Student ID  Group
+
+  How is wavelength defined in signal processing?
+
+  What formula is used to calculate wavelength?
+
+  Explain composite analog signals and provide an application.
+
+  If a signal has a frequency of 10 Hz, what is its period?
+
+  Calculate the wavelength of a signal traveling at a speed of 300 m/s with a frequency of 50 Hz.
+
+  If a digital signal has 4 levels, how many bits are required per level?
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Tutorial 3 · Sheet (3)  Page 1 of 6
+
+  ‫جامعة برج العرب التكنولوجية‬  3rd Year
+  INFORMATION TECHNOLOGY DEPARTMENT  Tutorial 3 · Sheet (3)
+
+  7  A signal has a bit rate of 2000 bps. How many bits are transmitted in 5 seconds?
+
+  If the peak amplitude of an analog signal is 5 volts, what is the maximum value of the signal?
+
+  What is the significance of Fourier analysis in signal processing?
+
+  Describe the time domain representation of signals.
+
+  What insight does the frequency domain representation provide?
+
+  Differentiate between periodic and non-periodic signals.
+
+  What is the characteristic of a periodic signal?
+
+ 14  Provide an example of a non-periodic signal.
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Data Communications  Page 2 of 6
+
+  ‫جامعة برج العرب التكنولوجية‬  3rd Year
+  INFORMATION TECHNOLOGY DEPARTMENT  Tutorial 3 · Sheet (3)
+
+ 15  Define a digital signal.
+
+  How does a digital signal represent information?
+
+  What are the distinct levels in a digital signal?
+
+  Explain the concept of bit length or bit interval.
+
+  What is bit rate, and how is it measured?
+
+  Describe the noise immunity characteristic of digital signals.
+
+  How can digital signals have more than two levels?
+
+ 22  Explain the formula for determining the number of bits per level in a digital signal.
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Data Communications  Page 3 of 6
+
+  ‫جامعة برج العرب التكنولوجية‬  3rd Year
+  INFORMATION TECHNOLOGY DEPARTMENT  Tutorial 3 · Sheet (3)
+
+ 23  How many bits are required per level for a digital signal with four levels?
+
+  Calculate the number of bits needed for a digital signal with eight levels.
+
+  What is bitrate, and why is it significant?
+
+  Explain the difference between bandwidth and bitrate.
+
+  How can bandwidth be compared to the size of a pipe?
+
+  What is theoretical bandwidth?
+
+  Describe effective bandwidth and its importance.
+
+ 30  Provide examples of applications that require high bandwidth.
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Data Communications  Page 4 of 6
+
+  ‫جامعة برج العرب التكنولوجية‬  3rd Year
+  INFORMATION TECHNOLOGY DEPARTMENT  Tutorial 3 · Sheet (3)
+
+ 31  What role does amplitude play in analog signals?
+
+  How does the phase of a waveform affect its representation?
+
+  What is the typical measurement unit for peak amplitude?
+
+  Describe the process of converting time-domain signals into frequency-domain.
+
+  What is the role of the Fourier Transform in signal analysis?
+
+  How are sound waves classified in terms of signal types?
+
+  What does a higher bitrate indicate about audio or video quality?
+
+ 38  How does noise affect analog signals compared to digital signals?
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Data Communications  Page 5 of 6
+
+  ‫جامعة برج العرب التكنولوجية‬  3rd Year
+  INFORMATION TECHNOLOGY DEPARTMENT  Tutorial 3 · Sheet (3)
+
+ 39  What are the advantages of using digital signals over analog signals?
+
+  In what situations might composite analog signals be used?
+
+  How does the amplitude of a signal relate to its information content?
+
+  Give an example of a signal that might be considered non-periodic.
+
+  What is the significance of the speed of a wave in relation to wavelength?
+
+  Explain how temperature variations can be classified as an analog signal.
+
+  What does it mean for digital signals to be resilient to distortion?
+
+  GOOD LUCK
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Data Communications  Page 6 of 6

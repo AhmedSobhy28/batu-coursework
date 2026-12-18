@@ -1,0 +1,85 @@
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course: Computer Architecture  Lecturers: Dr. ………..
+Semester: 1st term 2025/2026.  Assistant: Eng ………., Eng……….,
+
+  Tutorial 8: Computer Architecture
+
+Q1. Choose the correct answer:
+1. What is an instruction set?
+ A. A collection of opcodes
+ B. A type of computer architecture
+ C. A set of instructions for a computer
+ D. A design trade-off
+
+2. What are two-address instructions?
+ A. Instructions that use two operands
+ B. Instructions that require two memory addresses
+ C. Instructions that can perform two operations
+ D. Instructions that have two opcodes
+
+3. What does the term 'design trade-offs' refer to?
+ A. Balancing performance and cost
+ B. Choosing between different opcodes
+ C. Selecting the number of addresses
+ D. Deciding on instruction formats
+
+4. What is one of the elements of an instruction mentioned?
+ A. Opcodes
+ B. Variables
+ C. Functions
+ D. Loops
+
+  Page 1 of 5
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+5. What is a key aspect of the design decisions mentioned?
+ A. Performance
+ B. Cost
+ C. Complexity
+ D. All of the above
+
+Q2. Answer the following questions:
+1. Compare zero-, one-, two-, and three-address machines by writing
+programs to compute
+  X = (A + B * C) / (D- E * F)
+
+2. Let us assume that variables X and Y correspond to locations 504 and
+403. What is the simplest set of machine instructions for this high-level
+instruction (X=X+Y)?
+
+  Page 2 of 5
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+3. What are the elements of instruction?
+
+4. What are the points that should be considered in Design Decisions?
+
+  Page 3 of 5
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Q1. Answers:
+1. C
+2. A
+3. A
+4. A
+5. D
+
+Q2. Answers:
+  1.
+
+  2.
+
+  Page 4 of 5
+
+  ‫‪Information Technology Department‬‬
+‫كلية تكنولوجيا الصناعة والطاقة‬  ‫‪3rd Year‬‬  ‫جامعة برج العرب التكنولوجية‬
+
+  ‫‪3.‬‬
+
+  ‫‪4.‬‬
+
+  ‫‪Page 5 of 5‬‬

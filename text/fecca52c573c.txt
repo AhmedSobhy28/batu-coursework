@@ -1,0 +1,50 @@
+Networks Administration  Lecture 1
+
+  Topic: Introduction to Communications and Networking
+
+  Student Worksheet
+
+  Learning outcomes: By the end of this worksheet, you should be able to distinguish network types, identify
+  common network components, explain Intranet and Extranet, describe layered network models, and match
+  selected protocols/standards to their layers.
+  1. Complete
+  1) A network that connects computers within a room or building is a …………………………..
+  2) A network that covers a wider geographical area (more than a few tens of kilometres, as
+  described in the lecture) is a …………………………..
+  3) An organization-only private network using Internet technologies is an …………………………..
+  4) A private network that gives invited external users access to selected resources is an …………………………..
+  5) The OSI model contains ……… layers, while the Internet model in this lecture contains …….. layers.
+
+  2. Match the component to its role
+  Components  Roles
+  1. Router ____  A. Requests and uses network resources
+  2. File server ____  B. Directs traffic between networks
+  3. Print server ____  C. Provides shared file storage
+  4. Client computer ____ D. Manages print requests for a shared printer
+
+  3. Intranet, Extranet, or Internet?
+  1. Employees use a private company website to read HR policies. …………………………..
+  2. A member of the public searches for information using a public search engine. …………………………..
+  3. A supplier is allowed to check selected inventory information through a secure company portal.
+  …………………………..
+  4. University staff share announcements through an internal portal. …………………………..
+  5. A hospital allows an authorized insurance company to access specific claims information.
+  …………………………..
+  6. Anyone can visit a public news website. …………………………..
+
+  4. OSI model and Internet model
+  1. List the seven OSI layers in order from lowest to highest.
+
+  2. List the five Internet-model layers in order from lowest to highest.
+
+  c. Which OSI layer is responsible for routing decisions? …………………………..
+  d. Which OSI layer formats data for presentation and may provide compression or translation?
+  …………………………..
+  e. Which layer deals with individual bits being transmitted through the network?
+  …………………………..
+
+  5. Match the standard/protocol to the layer
+  Write the layer number from the lecture.
+  1. HTTP: …………….  2. TCP: …………….
+  3. IP: …………….  4. Ethernet: …………….
+  5. FTP: …………….  6. IMAP: …………….

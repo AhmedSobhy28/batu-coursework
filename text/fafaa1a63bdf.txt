@@ -1,0 +1,135 @@
+Lecture (7)
+" Data Communication”
+  Network Models
+
+ Presented by: Dr. Maha Fathy
+
+Layered Tasks
+
+As an example, let us consider two friends who communicate through postal
+mail. The process of sending a letter to a friend would be complex if there were
+no services available from the post office.
+
+The OSI Model
+
+Established in 1947, the International Standards Organization (ISO) is a
+multinational body dedicated to worldwide agreement on international
+standards. An ISO standard that covers all aspects of network
+communications is the Open Systems Interconnection (OSI) model. It was
+first introduced in the late 1970s.
+
+Topics discussed in this section:
+  Layered Architecture
+  Peer-to-Peer Processes
+  Encapsulation
+
+Seven Layers of the OSI Model
+
+Interaction Between OSI Layers
+
+An Exchange Using the OSI Model
+
+An Exchange Using the OSI Model
+
+This figure illustrates Encapsulation and Decapsulation in
+the OSI Model, showing how data is prepared for
+transmission at Computer A (Sender) and recovered at
+Computer B (Receiver).
+The main idea is:
+Encapsulation: Each OSI layer adds control information
+to the data as it moves downward through the sender.
+Decapsulation: Each corresponding layer removes its
+control information as the data moves upward through the
+receiver.
+
+Topics Discussed in This Section
+
+  1. Physical Layer
+
+  2. Data Link Layer
+
+  3. Network Layer
+
+  4. Transport Layer
+
+  5. Session Layer
+
+  6. Presentation Layer
+
+  7. Application Layer
+
+Physical Layer
+
+  The physical layer is responsible for movements of individual bits
+  from one hop (node) to the next.
+
+Data Link Layer
+
+  The data link layer is responsible for moving frames from one hop
+  (node) to the next.
+
+Network Layer
+
+  The network layer is responsible for the delivery of individual packets
+  from the source host to the destination host.
+
+Hop-to-Hop Delivery (NW Layer)
+
+Source-to-Destination Delivery
+
+  Transport Layer
+
+  Process-to-Process Delivery
+
+  The transport layer is responsible for the delivery of a message from
+  one process to another.
+
+•  H4: The Transport Layer header.
+•  Data:.egassem lanigiro eht fo noitrop A
+
+Reliable Process-to-Process Delivery
+
+Reliable Process-to-Process Delivery
+
+This figure illustrates Reliable Process-to-Process Delivery at the Transport
+Layer (Layer eht fo seitilibisnopser eht neewteb ecnereffid eht snialpxe dna ) 4
+Network Layer (Layer eht dna ) 3Transport Layer (Layer .) 4
+The most important concept is:
+• Network Layer: gnisu rehtona ot )tsoh( retupmoc eno morf stekcap srevileD IP
+  addresses.
+• Transport Layer: retupmoc eno no ssecorp noitacilppa na morf atad srevileD
+  gnisu retupmoc rehtona no ssecorp noitacilppa tcerroc eht ot port numbers.
+
+Session Layer
+
+  The session layer is responsible for dialog control and
+  synchronization.
+
+Presentation Layer
+
+  The presentation layer is responsible for translation, compression,
+  and encryption.
+
+  Sender  •Encapsulation  Receiver • Decapsulation
+  From Application Layer  To Application Layer
+
+  Translation / formatting  Translation to output format
+
+  Compression  Decompression
+
+  Encryption  Decryption
+
+  H6  Encoded data (D6)  H6  Encoded data (D6)
+
+  To Session Layer  From Session Layer
+
+  Layer 6 converts data into a suitable representation; the receiver reverses the operations.
+
+Application Layer
+
+  The application layer provides network services to user applications
+  and access to network resources.
+
+Summary of the OSI Layers
+
+Thank you!

@@ -1,0 +1,238 @@
+Lecture 2 | Revision Questions
+  Prepared by Dr. Maha Fathy
+
+  Analog and Digital Signals
+Part 1 — Multiple-Choice Questions
+Choose the one best answer (A, B, C, or D). Show any rough calculations in the available space.
+
+1. Analog data are characterized by:
+  A. Continuous values  |  B. Only two values, 0 and 1
+  C. Values that cannot change  |  D. Always being transmitted by a cable
+2. Which is one form of data discussed in the lecture?
+  A. Router ports  |  B. Sensor readings
+  C. Cable insulation  |  D. Network switches
+3. Which statement correctly describes digital signals?
+  A. They have infinitely many values in a range  |  B. They cannot carry information
+  C. They use a limited number of signal levels  |  D. They always take the shape of a sine wave
+4. Which component converts the original data into a suitable electromagnetic signal?
+  A. Receiver  |  B. Communication channel
+  C. Transmitter  |  D. Destination file
+5. In a communication system, the main purpose of the channel is to:
+
+  A. Calculate frequency
+  B. Carry the signal from transmitter to receiver
+  C. Store all transmitted files permanently  |  D. Convert radians into degrees
+6. A simple periodic analog signal is:
+  A. A single sine wave  |  B. A sum of five different sine waves
+  C. Any digital pulse train  |  D. A signal with no frequency
+7. A composite periodic analog signal can be formed by:
+  A. Repeating one sample only  |  B. Combining several sine waves
+  C. Removing the communication channel  |  D. Replacing time with data size
+8. For a periodic signal with period T and frequency f, the correct relation is:
+  A. f = T  |  B. f = T²
+  C. f = 1/T  |  D. f = T/2
+9. A signal has a period of 25 ms. Its frequency is:
+  A. 4 Hz  |  B. 25 Hz
+  C. 40 Hz  |  D. 400 Hz
+
+10. A sine wave has a frequency of 500 Hz. Its period is:
+  A. 2 ms  |  B. 5 ms
+  C. 0.5 ms  |  D. 20 ms
+
+  Data Communication · Lecture 2 Revision | 1
+
+11. Convert 0.125 ms into microseconds:
+  A. 0.125 μs  |  B. 1.25 μs
+  C. 12.5 μs  |  D. 125 μs
+12. A time interval of 0.004 s equals:
+  A. 0.4 ms  |  B. 4 ms
+  C. 40 ms  |  D. 400 ms
+13. The frequency 2 MHz is equivalent to:
+  A. 2 × 10³ Hz  |  B. 2 × 10⁶ Hz
+  C. 2 × 10⁹ Hz  |  D. 2 × 10⁻⁶ Hz
+
+14. A signal has a frequency of 4 kHz. The period is:
+  A. 25 μs  |  B. 250 μs
+  C. 2.5 ms  |  D. 4 ms
+
+15. The period of a signal is 8 ns. Its frequency is:
+  A. 8 MHz  |  B. 12.5 MHz
+  C. 125 MHz  |  D. 800 MHz
+
+16. A signal has a period of 0.5 μs. Its frequency is:
+  A. 0.5 MHz  |  B. 2 MHz
+  C. 20 kHz  |  D. 5 kHz
+17. A phase shift of 1/8 of a complete cycle corresponds to:
+  A. 30°  |  B. 45°
+  C. 60°  |  D. 90°
+18. A phase shift of 1/3 of a cycle in radians is:
+  A. π/6  |  B. π/3
+  C. 2π/3  |  D. 3π/2
+19. A composite signal contains frequencies from 2.2 kHz to 9.2 kHz. Its bandwidth is:
+  A. 7 kHz  |  B. 9.2 kHz
+  C. 11.4 kHz  |  D. 2.2 kHz
+20. A periodic signal is composed of 150, 450, 750, and 1050 Hz sine waves. Its bandwidth is:
+  A. 300 Hz  |  B. 600 Hz
+  C. 900 Hz  |  D. 1200 Hz
+21. In the frequency domain, three separate sine-wave components of different frequencies are
+represented by:
+  A. One flat line at all frequencies  |  B. Three spikes at their component frequencies
+  C. A single spike at time zero  |  D. No graph because they are periodic
+
+  Data Communication · Lecture 2 Revision | 2
+
+Part 2 — Essay, Calculation & Sketching
+Show steps and units for numerical problems. Label all axes, signal levels, and frequencies in sketches.
+
+22. Compare analog data/signals with digital data/signals. Give one example of each and sketch one
+continuous analog waveform and one discrete-level digital waveform.
+COMPARE / SKETCH
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+23. Sketch and label the block diagram showing how data are converted to electromagnetic signals and
+then recovered. State the role of the transmitter, channel, and receiver.
+SKETCH / EXPLAIN
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+24. A periodic signal has a period of 40 ms. Calculate (a) its frequency in hertz and (b) its frequency in
+kilohertz. Show all unit conversions.
+CALCULATE
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+25. A periodic signal has a frequency of 125 kHz. Calculate its period in (a) seconds, (b) microseconds,
+and (c) milliseconds.
+CALCULATE
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+26. Express a time period of 0.6 ms in (a) microseconds, (b) nanoseconds, and (c) seconds. Show the
+powers-of-ten conversions.
+CONVERT UNITS
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+27. A sine wave is shifted by 5/12 of a complete cycle relative to time zero. Calculate its phase in (a)
+degrees and (b) radians.
+CALCULATE PHASE
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+28. A composite periodic signal contains five sine waves at 100, 250, 400, 550, and 700 Hz. Each
+component has an amplitude of 10 V. (a) Calculate its bandwidth. (b) Sketch and label its frequency
+spectrum.
+CALCULATE / SKETCH
+
+  Data Communication · Lecture 2 Revision | 3
+
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+29. A composite signal contains three sine waves: 6 Hz at 3 V, 12 Hz at 6 V, and 18 Hz at 4 V. (a) Sketch
+the frequency-domain spectrum. (b) Determine its bandwidth. (c) Explain what the time-domain signal
+represents.
+CALCULATE / SPECTRUM
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+30. Using labeled sketches, explain the difference between the period of a sine wave in the time domain
+and its wavelength in the spatial (distance) domain.
+SKETCH / COMPARE
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+  Data Communication · Lecture 2 Revision | 4
+
+Answer Key — Part 1: Multiple-Choice Questions
+Correct answers and brief explanations:
+Q  Answer  Explanation
+1  A  Analog data can take continuous values.
+2  B  Temperature, pressure, and speed readings are data forms.
+3  C  Digital signals use a limited set of levels.
+4  C  The transmitter performs the data-to-signal conversion.
+5  B  The channel provides the path through which the signal travels.
+6  A  A simple periodic analog signal is a sine wave.
+7  B  A composite signal consists of multiple sine-wave components.
+8  C  Frequency and period are reciprocals.
+9  C  T = 0.025 s, so f = 1/0.025 = 40 Hz.
+10  A  T = 1/500 s = 0.002 s = 2 ms.
+11  D  1 ms = 1000 μs; therefore 0.125 ms = 125 μs.
+12  B  Multiply seconds by 1000 to get milliseconds.
+13  B  Mega = 10⁶.
+14  B  T = 1/4000 s = 0.00025 s = 250 μs.
+15  C  1/(8 × 10⁻⁹ s) = 125 × 10⁶ Hz = 125 MHz.
+16  B  T = 0.5 × 10⁻⁶ s; f = 2 × 10⁶ Hz.
+17  B  (1/8) × 360° = 45°.
+18  C  (1/3) × 2π = 2π/3 radians.
+19  A  B = 9.2 − 2.2 = 7.0 kHz.
+20  C  B = fmax − fmin = 1050 − 150 = 900 Hz.
+21  B  Each sine-wave component is represented by its own spectral line.
+
+  Data Communication · Lecture 2 Revision | 5
+
+Model Answers — Part 2
+Q22. Analog versus digital data and signals
+Analog data/signal: continuous-valued, e.g., a varying microphone voltage. Digital data/signal: discrete states or
+levels, e.g., a sequence of binary values (0 and 1). Signals are the electromagnetic representation used to
+communicate information. Typical sketches:
+
+Q23. Data-to-signal communication chain
+Data → Transmitter → Electromagnetic signal → Communication channel → Receiver → Recovered data.
+The transmitter converts data into a suitable signal; the channel carries the signal; the receiver reconstructs the
+data. Example: a mobile voice message is converted into a signal, transmitted wirelessly, and reconstructed at the
+receiving phone.
+
+Q24. Period = 40 ms; calculate frequency
+T = 40 ms = 40 × 10⁻³ s = 0.040 s.
+f = 1/T = 1/0.040 = 25 Hz.
+In kilohertz: 25 Hz ÷ 1000 = 0.025 kHz.
+
+Q25. Frequency = 125 kHz; calculate period
+f = 125 kHz = 125 × 10³ Hz = 125,000 Hz.
+T = 1/f = 1/125,000 s = 0.000008 s = 8 × 10⁻⁶ s.
+Thus T = 8 μs = 0.008 ms.
+
+Q26. Convert 0.6 ms into other units
+(a) 0.6 ms × 10³ μs/ms = 600 μs.
+(b) 0.6 ms × 10⁶ ns/ms = 600,000 ns.
+(c) 0.6 ms × 10⁻³ s/ms = 0.0006 s = 6 × 10⁻⁴ s.
+
+Q27. Phase shift = 5/12 cycle
+One cycle is 360° = 2π radians.
+Phase (degrees) = (5/12) × 360° = 150°.
+Phase (radians) = (5/12) × 2π = 5π/6 rad ≈ 2.618 rad.
+
+Q28. Five spectral components: bandwidth and spectrum
+The lowest frequency is 100 Hz and the highest is 700 Hz.
+B = fhigh − flow = 700 − 100 = 600 Hz.
+Draw five separate vertical lines at 100, 250, 400, 550, and 700 Hz, each reaching 10 V.
+
+  Data Communication · Lecture 2 Revision | 6
+
+Q29. Three spectral components: spectrum and bandwidth
+(a) Draw lines at 6 Hz (3 V), 12 Hz (6 V), and 18 Hz (4 V).
+(b) B = 18 − 6 = 12 Hz.
+(c) The time-domain signal is the sum of the three sine waves: a composite periodic analog waveform.
+
+Q30. Time period versus wavelength
+Period T is the time required for one complete cycle, measured in seconds (or subunits). Wavelength λ is the spatial
+distance between corresponding points on successive cycles (such as adjacent peaks). The lecture illustrates
+period on a time plot and wavelength on a propagation-distance plot.
+
+  Data Communication · Lecture 2 Revision | 7

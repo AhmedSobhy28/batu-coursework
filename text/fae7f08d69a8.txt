@@ -1,0 +1,298 @@
+Lecture 5 | Revision Questions
+  Prepared by Dr. Maha Fathy
+  Transmission
+Part 1 — Multiple-Choice Questions
+Choose the one best answer (A, B, C, or D). Use consistent units and show brief calculations for numerical
+questions.
+1. In the lecture, bandwidth in the context of a network connection refers to:
+  A. The total number of signal errors
+  B. The strength of unwanted noise
+  C. The maximum possible data-transfer rate
+  D. The time required for one bit
+2. Which factor can reduce the effective data rate when many users transmit at the same time?
+  A. Network congestion
+  B. Increasing signal quality
+  C. Removing overhead
+  D. Lowering network traffic
+3. Protocol overhead is best described as:
+  A. The physical length of a cable
+  B. A signal amplifier
+  C. A type of thermal noise
+  D. Extra communication information that reduces the useful data rate
+4. Transmission impairment means:
+  A. Increasing the maximum channel capacity
+  B. Degradation of a signal during transmission
+  C. Converting a digital signal into text
+  D. Eliminating all delay
+
+5. Which of the following is NOT one of the three main transmission impairments covered?
+  A. Attenuation
+  B. Routing
+  C. Noise
+  D. Distortion
+
+6. Attenuation refers to:
+  A. Extra random interference introduced into a signal
+  B. A change in the meaning of data
+  C. The number of transmitted bits
+  D. A reduction in signal strength over distance
+
+  Data Communication | Lecture 5 Revision | Page 1
+
+7. Which set includes factors influencing attenuation?
+  A. Distance, medium type, and signal frequency
+  B. File name and text font
+  C. Screen resolution and screen size
+  D. Number of pages in a document
+8. A signal has input power 80 mW and output power 20 mW. What is its attenuation (positive power
+loss)?
+  A. 3.01 dB
+  B. 4 dB
+  C. About 6.02 dB
+  D. 10 dB
+
+9. If a transmission medium produces 10 dB of power attenuation, then its input/output power ratio is:
+  A. 10
+  B. 2
+  C. 20
+  D. 100
+10. A communication path has successive changes of -3 dB, +7 dB, and -6 dB. The overall power change
+is:
+  A. +16 dB
+  B. +2 dB
+  C. -16 dB
+  D. -2 dB
+11. A signal power of 10 mW corresponds to:
+  A. 0 dBm
+  B. +10 dBm
+  C. -10 dBm
+  D. +20 dBm
+
+12. A received power level of -20 dBm equals:
+  A. 0.1 mW
+  B. 1 mW
+  C. 0.01 mW
+  D. 100 mW
+
+13. Thermal noise is mainly associated with:
+  A. The deliberate use of an amplifier
+  B. Only incorrect user passwords
+  C. The number of transmitted frames
+  D. Random motion of electrons in a conductor
+
+14. Unwanted transfer of signals between neighboring communication channels is called:
+  A. Attenuation
+  B. Crosstalk
+  C. Amplification
+  D. Bandwidth
+
+  Data Communication | Lecture 5 Revision | Page 2
+
+15. A signal has power 8 mW and noise power 2 µW. The linear SNR is:
+  A. 4,000
+  B. 4
+  C. 400
+  D. 40,000
+16. For a linear signal-to-noise ratio SNR = 100, the SNR in decibels is:
+  A. 1 dB
+  B. 10 dB
+  C. 20 dB
+  D. 100 dB
+17. Distortion occurs when:
+  A. The signal always loses exactly 3 dB
+  B. The signal waveform changes shape during transmission
+  C. The channel has zero noise power
+  D. Only the signal power increases
+
+18. Which technique mentioned in the lecture helps reduce interference from surrounding signals?
+  A. Increasing crosstalk
+  B. Adding more noise
+  C. Reducing the channel quality
+  D. Cable shielding
+
+19. For a noiseless channel with bandwidth B = 4,000 Hz and four signal levels, the Nyquist limit is:
+  A. 16,000 bps
+  B. 4,000 bps
+  C. 8,000 bps
+  D. 32,000 bps
+
+20. A noiseless 3,000 Hz channel must support 24,000 bps. Under the Nyquist formula, how many levels
+are needed?
+  A. 2
+  B. 4
+  C. 16
+  D. 8
+21. For a noisy channel with B = 3,000 Hz and linear SNR = 15, Shannon capacity is:
+  A. 6,000 bps
+  B. 12,000 bps
+  C. 15,000 bps
+  D. 45,000 bps
+
+Part 2 — Essay, Calculations & Sketches
+Explain your reasoning, write formulas before substituting numbers, include correct units, and label each
+requested sketch.
+
+  Data Communication | Lecture 5 Revision | Page 3
+
+22. Identify and sketch transmission impairments
+Define transmission impairment. Compare attenuation, noise and distortion. Sketch an original signal and show
+how its appearance may change under each type of impairment. Give one practical example for each.
+
+Working / sketch space: _________________________________________________________________
+
+23. Calculate attenuation and amplifier gain
+A signal enters a cable at 80 mW and leaves the cable at 10 mW. An amplifier then increases its power to 100 mW.
+(a) Calculate the cable attenuation in dB. (b) Calculate the amplifier gain in dB. (c) Calculate the overall signed
+power change from the cable input to the amplifier output.
+
+Working / sketch space: _________________________________________________________________
+
+24. Calculate overall gain through several sections
+A signal travels through a line with a loss of 4 dB, then an amplifier with a gain of 9 dB, followed by another line with
+a loss of 3 dB. (a) Find the total change in dB. (b) Is the result a gain or a loss? (c) If the input power is 5 mW,
+calculate the final output power.
+
+Working / sketch space: _________________________________________________________________
+
+25. Convert between milliwatts and dBm
+(a) Convert a received power of -20 dBm to mW and µW. (b) Convert a signal power of 0.5 mW to dBm. (c) Explain
+why dBm is different from an ordinary power gain/loss expressed in dB.
+
+Working / sketch space: _________________________________________________________________
+
+26. Calculate SNR and SNR in decibels
+A receiver measures signal power 12 mW and noise power 3 µW. (a) Calculate the linear SNR. (b) Calculate SNRdB.
+(c) If the noise power becomes 30 µW while signal power is unchanged, find the new SNR and SNRdB.
+
+Working / sketch space: _________________________________________________________________
+
+27. Apply the Nyquist bit-rate formula
+For an ideal noiseless channel with bandwidth 5 kHz: (a) calculate the maximum bit rate for M = 2 signal levels; (b)
+calculate the maximum bit rate for M = 8 levels; (c) determine the number of levels required to support 40 kbps.
+Show your steps.
+
+Working / sketch space: _________________________________________________________________
+
+28. Apply Shannon capacity to a noisy channel
+A noisy channel has bandwidth B = 4 kHz and linear SNR = 31. (a) Calculate its Shannon capacity in bps and kbps.
+(b) If the SNR decreases to 15, calculate the new capacity. (c) Explain briefly why increasing noise reduces the
+data-rate limit.
+
+Working / sketch space: _________________________________________________________________
+
+29. Compare Nyquist and Shannon limits
+A channel has bandwidth 3 kHz. (a) Using Nyquist with eight discrete signal levels, calculate its maximum bit rate if
+noise is negligible. (b) Using Shannon with linear SNR = 63, calculate the channel capacity. (c) Compare the results
+and state what additional factor Shannon includes.
+
+Working / sketch space: _________________________________________________________________
+
+  Data Communication | Lecture 5 Revision | Page 4
+
+30. Analyze a real communication problem
+A voice call becomes faint, contains unwanted hiss, and some speech sounds altered. (a) Identify the most likely
+impairment corresponding to each symptom. (b) Explain the effects on communication quality. (c) Suggest three
+remedies discussed in Lecture 5, and sketch a simple transmission path with a device that restores signal strength.
+
+Working / sketch space: _________________________________________________________________
+
+  Data Communication | Lecture 5 Revision | Page 5
+
+Answer Key — Part 1: Multiple-Choice Questions
+The correct option is listed for each question. Worked numerical explanations are provided immediately below.
+  Q  Ans.  Q  Ans.  Q  Ans.
+  1  C  8  C  15  A
+  2  A  9  A  16  C
+  3  D  10  D  17  B
+  4  B  11  B  18  D
+  5  B  12  C  19  A
+  6  D  13  D  20  C
+  7  A  14  B  21  B
+
+Worked Explanations — Selected MCQs
+Q8. Loss = 10 log10(80/20) = 10 log10(4) = 6.02 dB.
+Q9. 10 log10(Pin/Pout) = 10, so Pin/Pout = 10.
+Q10. Sum the signed changes: -3 + 7 - 6 = -2 dB (net loss).
+Q11. P(dBm) = 10 log10(PmW) = 10 log10(10) = +10 dBm.
+Q12. P(mW) = 10^(dBm/10) = 10^(-2) = 0.01 mW.
+Q15. Convert 8 mW = 8000 µW; SNR = 8000/2 = 4000.
+Q16. SNRdB = 10 log10(100) = 20 dB.
+Q19. R = 2B log2(M) = 2(4000)(2) = 16,000 bps.
+Q20. 24,000 = 2(3000) log2(M), so log2(M) = 4 and M = 16.
+Q21. C = B log2(1 + SNR) = 3000 log2(16) = 12,000 bps.
+
+  Data Communication | Lecture 5 Revision | Page 6
+
+Model Answers — Part 2
+22. Transmission impairment: comparison and sketches
+Transmission impairment is degradation of the signal as it travels through a medium. Attenuation lowers its
+strength; noise adds unwanted electrical signals; distortion changes the waveform shape.
+Examples: attenuation in a long cable; radio static caused by interference; a music or speech waveform altered
+because its frequency components are affected differently.
+
+23. Attenuation and amplifier gain
+Given: cable input P1 = 80 mW, cable output P2 = 10 mW, amplifier output P3 = 100 mW.
+(a) Positive cable attenuation = 10 log10(P1/P2) = 10 log10(80/10) = 10 log10(8) = 9.03 dB.
+(b) Amplifier gain = 10 log10(P3/P2) = 10 log10(100/10) = 10 dB.
+(c) Overall signed gain = 10 log10(P3/P1) = 10 log10(100/80) ≈ +0.97 dB. (Equivalently, -9.03 + 10 = +0.97 dB.)
+
+24. Cascaded losses and gains
+(a) Total signed change = -4 + 9 - 3 = +2 dB.
+(b) Because the net result is positive, it is a 2 dB power gain.
+(c) Power ratio Pout/Pin = 10^(2/10) ≈ 1.5849. Therefore Pout = 5 × 1.5849 = 7.92 mW.
+
+25. dBm and milliwatts
+(a) P(mW) = 10^(dBm/10) = 10^(-20/10) = 0.01 mW = 10 µW.
+(b) P(dBm) = 10 log10(PmW) = 10 log10(0.5) ≈ -3.01 dBm.
+(c) dBm expresses an absolute power relative to 1 mW; ordinary dB expresses a ratio (gain or loss) between two
+powers.
+
+  Data Communication | Lecture 5 Revision | Page 7
+
+26. SNR before and after an increase in noise
+Signal power = 12 mW = 12,000 µW. Original noise power = 3 µW.
+(a) Linear SNR = Ps/Pn = 12,000/3 = 4,000.
+(b) SNRdB = 10 log10(4,000) ≈ 36.02 dB.
+(c) New noise power = 30 µW. New SNR = 12,000/30 = 400; new SNRdB = 10 log10(400) ≈ 26.02 dB.
+The tenfold increase in noise causes SNR to fall by a factor of 10, or 10 dB.
+
+27. Nyquist bit rate for an ideal noiseless channel
+Nyquist formula: R = 2B log2(M), with bandwidth B = 5 kHz = 5,000 Hz.
+(a) M = 2: R = 2 × 5,000 × log2(2) = 10,000 bps = 10 kbps.
+(b) M = 8: R = 2 × 5,000 × log2(8) = 30,000 bps = 30 kbps.
+(c) For R = 40 kbps: 40,000 = 2 × 5,000 × log2(M); log2(M) = 4; M = 2^4 = 16 levels.
+
+28. Shannon capacity for a noisy channel
+Shannon formula: C = B log2(1 + SNR), where SNR is the linear power ratio (not dB).
+(a) At B = 4,000 Hz and SNR = 31: C = 4,000 log2(32) = 4,000 × 5 = 20,000 bps = 20 kbps.
+(b) For SNR = 15: C = 4,000 log2(16) = 4,000 × 4 = 16,000 bps = 16 kbps.
+(c) Greater noise lowers SNR and therefore reduces log2(1 + SNR), lowering the capacity limit.
+
+29. Nyquist versus Shannon capacity
+(a) Nyquist, noiseless ideal: R = 2 × 3,000 × log2(8) = 18,000 bps = 18 kbps.
+(b) Shannon, noisy channel with SNR = 63: C = 3,000 log2(64) = 3,000 × 6 = 18,000 bps = 18 kbps.
+(c) Both examples give the same numerical value of 18 kbps, but describe different limits. Nyquist uses bandwidth
+and number of discrete signal levels for a noiseless channel; Shannon additionally includes the signal-to-noise
+ratio of a noisy channel.
+
+30. Practical communication problem
+(a) Faint audio: attenuation (loss of strength). Hiss: noise/interference. Changed speech waveform: distortion.
+(b) These can reduce clarity, increase error rates and cause corrupted or lost information, possibly requiring
+retransmission.
+(c) Lecture-based remedies: use amplification when the signal becomes weak; use shielded cables to reduce
+interference; choose a better-quality medium such as fiber optics to reduce attenuation and improve quality.
+Simple path: Sender → transmission medium (attenuation) → amplifier → receiver. An amplifier strengthens the
+signal but does not necessarily remove noise or distortion.
+
+  Data Communication | Lecture 5 Revision | Page 8
+
+Formula Reference — Lecture 5
+• Attenuation as positive loss (dB) = 10 log10(Pin/Pout).
+• Signed power gain (dB) = 10 log10(Pout/Pin); gains and losses add algebraically across stages.
+• Power in dBm = 10 log10(PmW); power in mW = 10^(dBm/10).
+• Linear SNR = Ps/Pn; SNRdB = 10 log10(SNR).
+• Nyquist (noiseless): R = 2B log2(M).
+• Shannon (noisy): C = B log2(1 + SNR), where SNR is the linear power ratio.
+  End of Lecture 5 Revision Questions
+
+  Data Communication | Lecture 5 Revision | Page 9

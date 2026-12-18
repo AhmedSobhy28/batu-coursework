@@ -1,0 +1,102 @@
+Mini-projects for DATA COMMUNICATION
+
+Instructions for the students:
+
+Please choose only a one mini project and make a full report containing all project details
+(Introduction on the area of the project, aim, code, results,..) all in one word or pdf file.
+
+The project and report can be grouped up to maximum 10 students
+
+01 Analog and Digital Signal Visualization
+  Aim: Generate a continuous-looking analog sine wave and a binary digital waveform, then compare how
+  the two signals change with time.
+  Suggested setup: Use a 5 Hz sine wave for 1.6 s and the bit sequence 1 0 1 1 0 0 1 0 with a 0.2 s bit
+  interval.
+  • Two clearly labeled plots: smooth sinusoidal variation and rectangular digital levels.
+  • A short explanation of continuous amplitude versus discrete signal values.
+  Suggested MATLAB functions: linspace, sin, plot, stairs, xlabel, ylabel, subplot
+
+02 Frequency, Period, Amplitude and Phase Explorer
+  Aim: Explore the effect of frequency, period, amplitude and phase on a sinusoidal waveform.
+  Suggested setup: Try f = 2, 5 and 10 Hz; amplitudes A = 1 and 2; phases φ = 0 and π/2.
+  • Graphs showing more cycles at higher frequencies, taller waves at larger amplitudes and horizontal
+  shifts when phase changes.
+  • Correct periods: 0.50 s, 0.20 s and 0.10 s for 2, 5 and 10 Hz.
+  Suggested MATLAB functions: sin, pi, plot, legend, title
+
+03 Composite Signal and Frequency Spectrum Using FFT
+  Aim: Construct a composite signal from several sine waves and identify its frequency components with
+  the Fast Fourier Transform (FFT).
+  Suggested setup: Sample at 1000 Hz for 1 s. Combine 10, 30 and 70 Hz sine waves with amplitudes 1,
+  0.6 and 0.3.
+  • An irregular composite waveform created by adding the three sine waves.
+  • An FFT spectrum with identifiable peaks near 10, 30 and 70 Hz.
+  Suggested MATLAB functions: sin, fft, abs, plot, stem
+
+  Prepared by Dr. Maha Fathy • 1
+
+04 Bits per Symbol for 2-, 4- and 8-Level Signals
+  Aim: Show how increasing the number of signal levels allows a symbol to represent more bits.
+  Suggested setup: Use the 12-bit string 101100111000 and L = 2, 4 and 8 levels; group consecutive bits
+  into symbols.
+  • Three digital plots with 2, 4 and 8 different permitted amplitude levels.
+  • A results table: 1, 2, 3 bits/symbol and 12, 6, 4 symbols to carry 12 bits, respectively.
+  Suggested MATLAB functions: log2, reshape, bin2dec, stairs, table
+
+05 Attenuation and Noise Simulation
+  Aim: Model a transmitted signal that loses amplitude and is corrupted by random noise; examine the
+  effect on signal quality.
+  Suggested setup: Use a 20 Hz sine wave, attenuation factor 0.5, and noise standard deviations of 0.05
+  and 0.20.
+  • Plots comparing the transmitted, attenuated, and two noisy received signals.
+  • A small SNR table showing that greater noise power produces a lower SNR in dB.
+  Suggested MATLAB functions: randn, mean, log10, plot
+
+06 Bandwidth and Simple Low-Pass Filtering
+  Aim: Investigate how a low-pass operation retains slowly varying signal components while reducing
+  faster oscillations.
+  Suggested setup: Create a signal containing 5 Hz and 50 Hz sinusoidal components; use a 1000 Hz
+  sampling rate.
+  • Before/after waveforms showing that high-frequency oscillations are strongly suppressed.
+  • Frequency plots demonstrating reduction of the 50 Hz component while most of the 5 Hz component
+  remains.
+  Suggested MATLAB functions: filter, ones, fft, plot
+
+07 Basic Digital Modulation: ASK and FSK
+  Aim: Encode the same binary message using amplitude-shift keying (ASK) and frequency-shift keying
+  (FSK) and compare the waveforms.
+  Suggested setup: Use bits 1 0 1 1 0 0 1 0, bit duration 0.1 s, and a sampling rate of 2000 Hz.
+  • ASK changes signal amplitude while the carrier frequency stays fixed.
+  • FSK changes the oscillation frequency according to the transmitted bit.
+  Suggested MATLAB functions: sin, repelem or indexing, plot, subplot
+
+  Prepared by Dr. Maha Fathy • 2
+
+08 Cascaded Cable Loss and Amplifier Gain in dB
+  Aim: Calculate how signal power changes after several cable and amplifier stages, using decibels.
+  Suggested setup: Start with 10 mW input power. Apply three stages: cable −3 dB, amplifier +8 dB and
+  cable −2 dB.
+  • Net power gain = +3 dB and final power ≈ 19.95 mW.
+  • A correctly labeled stage-by-stage power plot and a calculation table.
+  Suggested MATLAB functions: log10, 10.^(), bar, table
+
+09 Nyquist Bit Rate and Shannon Capacity Calculator
+  Aim: Compare theoretical bit-rate limits for an ideal noiseless channel and a noisy channel.
+  Suggested setup: Use bandwidth B = 3000 Hz; Nyquist level counts L = 2, 4, 8; Shannon SNR values 10,
+  20 and 30 dB.
+  • Nyquist rates of 6, 12 and 18 kbps for 2, 4 and 8 levels.
+  • Shannon capacity increases with SNR; explain why channel noise places a fundamental upper bound
+  on information rate.
+  Suggested MATLAB functions: log2, 10.^(), plot, bar, table
+
+10 Network Topology Visualization and Link Count
+
+  Aim: Draw common network topologies and compare their connections and basic response to failures.
+  Suggested setup: Model five end devices; include a central switch in the star and a shared backbone in
+  the bus.
+  • Four labeled topology diagrams made using MATLAB.
+  • For five end devices: 5 ring links, 5 switch-to-device star links, and 10 full-mesh links; short
+  comparison of failure tolerance.
+  Suggested MATLAB functions: plot, line, scatter or graph, for loops
+
+  Prepared by Dr. Maha Fathy • 3

@@ -1,0 +1,307 @@
+Lecture 5
+
+  PROGRAMMING (2)
+
+  BY: D R . M O H AMMED A B D ELFAT TA H
+
+2025  DR. MOHAMMED ABDELFATTAH  1
+
+Lecture Objectives
+  ❑ Java GUI
+
+  ❑ GUI Components
+
+  ❑ NetBeans Installation
+
+  ❑ Swing Class Hierarchy
+
+  ❑ JFrame Container
+
+  ❑ JOptionPane
+
+  ❑ Other Components
+
+  ❑ Examples
+
+2025  DR. MOHAMMED ABDELFATTAH  2
+
+Java GUI
+Usually, the choice of a Java framework depends on the specific project needs
+and requirements. Some of the best frameworks include:
+
+❑ Swing
+❑ JavaFX
+❑ Java SWT
+❑ Java AWT
+❑ Java Web Frameworks
+
+More info.: https://medium.com/@christiegmarie89/what-are-the-best-java-gui-frameworks-in-2024-aca3ba21983b
+
+2025  DR. MOHAMMED ABDELFATTAH  3
+
+Java Swing
+❑ One of the well-known GUI frameworks, Java Swing, is a component of the
+  Java Foundation Classes and provides a collection of tools for creating
+  online applications.
+
+❑ Swing is renowned for having a lightweight design that makes it ideal for
+  slick and responsive user interfaces.
+
+❑ This makes it perfect for a wide range of uses, from sophisticated
+  commercial software systems to simple-to-use apps.
+
+2025  DR. MOHAMMED ABDELFATTAH  4
+
+JavaFX
+❑ Another popular Java GUI framework that was created as a substitute for
+  Swing is JavaFX, which was constructed by Oracle.
+
+❑ JavaFX is mostly utilized for contemporary UI development and multimedia
+  integration.
+
+❑ This framework's high degree of flexibility and extensive feature set make it
+  an excellent option for creating aesthetically attractive and highly
+  interactive applications.
+
+2025  DR. MOHAMMED ABDELFATTAH  5
+
+Java AWT
+❑ The acronym for the older Java GUI framework is AWT, or Abstract Window
+  Toolkit.
+
+❑ Java AWT's components are lightweight and native.
+
+❑ This indicates that it renders using the platform's native GUI components.
+  The AWT framework, which is frequently used in conjunction with JavaFX
+  and Swing for complicated applications, is perfect for creating lightweight
+  and straightforward user interfaces.
+
+2025  DR. MOHAMMED ABDELFATTAH  6
+
+SWT
+ ❑ The Eclipse Foundation created the well-known GUI framework known as
+  SWT, or Standard Widget Toolkit.
+
+ ❑ In contrast to Swing or JavaFX, SWT renders using native components. This
+  gives it a native appearance and feel.
+
+ ❑ Furthermore, a lot of Eclipse-centric apps are made with this GUI
+  framework. It may be used for stand-alone applications with ease, though.
+
+2025  DR. MOHAMMED ABDELFATTAH  7
+
+LibGDX
+ ❑ LibGDX is a Java-oriented game development framework that is utilized for
+  both desktop and mobile game development, whereas JavaFX, Swing,
+  AWT, and SWT are commonly used for desktop applications.
+
+ ❑ It offers a wide range of features and tools for making interactive apps and
+  2D and 3D games.
+
+2025  DR. MOHAMMED ABDELFATTAH  8
+
+NetBeans
+An integrated Java development environment is called NetBeans. Using a
+collection of modular software components known as modules, NetBeans
+enables the development of applications. NetBeans is compatible with Linux,
+Solaris, macOS, and Windows.
+
+Link:
+https://netbeans.apache.org/front/main/download/nb22/
+
+2025  DR. MOHAMMED ABDELFATTAH  9
+
+NetBeans Installation
+
+2025  DR. MOHAMMED ABDELFATTAH  10
+
+NetBeans Installation
+
+2025  DR. MOHAMMED ABDELFATTAH  11
+
+Java Swing Class Hierarchy Diagram
+
+2025  DR. MOHAMMED ABDELFATTAH  12
+
+GUI Components in Java
+You can use Java's plenty of GUI components to construct graphical user interfaces. The six
+most popular Java Swing GUI elements are as follows:
+
+❑ JFrame
+
+❑ JPanel
+
+❑ JButton
+
+❑ JLabel
+
+❑ JTextField
+
+❑ JTextField
+2025  DR. MOHAMMED ABDELFATTAH  13
+
+Containment Hierarchy
+  ✓ To make a component visible, its
+  containment hierarchy must be
+  included into a JFrame o another
+  window object.
+
+  ✓ JPanels are containers to which
+  usually we add components.
+
+2025  DR. MOHAMMED ABDELFATTAH  14
+
+JFrame
+
+2025  DR. MOHAMMED ABDELFATTAH  15
+
+JFrame Example 1
+
+2025  DR. MOHAMMED ABDELFATTAH  16
+
+JFrame Example 2
+
+2025  DR. MOHAMMED ABDELFATTAH  17
+
+JOptionPane
+JOptionPane can be used to inform the user about something or to ask for some input. The
+class has many public constructors and many static methods to show dialogs.
+✓ showMessageDialog()
+✓ showConfirmDialog()
+✓ showInputDialog()
+✓ showOptionDialog()
+
+Parameters:
+• parentComponent  • options
+• message  • icon
+• messageType  • title
+• optionType  • initialvalue
+2025  DR. MOHAMMED ABDELFATTAH  18
+
+JOptionPane: Message Types
+
+2025  DR. MOHAMMED ABDELFATTAH  19
+
+Example
+ import javax.swing.JOptionPane;
+ import static javax.swing.JOptionPane.showConfirmDialog;
+ import static javax.swing.JOptionPane.showInputDialog;
+ import static javax.swing.JOptionPane.showMessageDialog;
+
+ private static void demo() {
+  String name = showInputDialog(null, "What's your name");
+  int result = showConfirmDialog(null, "Your name is: " + name + "\n Is it right?");
+  if (result == JOptionPane.OK_OPTION) {
+  showMessageDialog(null, "Hi " + name + "!");
+  } else {
+  showMessageDialog(null, "Try again", "Incorrect name", JOptionPane.ERROR_MESSAGE);
+  }
+ }
+
+2025  DR. MOHAMMED ABDELFATTAH  20
+
+Software Development Life Cycle
+Cycle
+This presentation will explore the Software Development Life Cycle
+(SDLC), its phases, and popular methodologies. We'll learn how to
+efficiently design, develop, and deploy high-quality software.
+
+ MA
+
+  preencoded.png
+
+Introduction to the SDLC
+What is the SDLC?  Why is it Important?
+
+The SDLC outlines the structured process of building  It ensures efficient project management, reduces risk,
+software, from initial planning to final deployment and  promotes collaboration, and ultimately leads to successful
+ongoing maintenance. It's a roadmap for software  software development.
+development.
+
+Phases of the SDLC
+
+  Requirement Gathering: Identifying and documenting the  1
+  specific needs and functionalities of the software.
+
+  2  Design: Creating blueprints for the software's architecture,
+  user interface, and data structures.
+
+  Development: Writing the actual code that brings the  3
+  software to life, using programming languages and
+  frameworks.
+  4  Testing: Rigorously evaluating the software's functionality,
+  performance, and security to ensure it meets the defined
+  requirements.
+Deployment: Releasing the software to end-users, making it  5
+  accessible and operational.
+
+  6  Maintenance: Ongoing updates, bug fixes, and
+  enhancements to ensure the software remains functional
+  and meets evolving needs.
+
+Waterfall Model
+  Requirement Gathering
+  Requirements are thoroughly documented at the start.
+
+  Design
+  Detailed design specifications are created.
+
+  Development
+  Coding and development proceed sequentially.
+
+  Testing
+  Testing is conducted after development is completed.
+
+  Deployment
+  The software is deployed and maintained.
+
+Agile Methodology
+  Iterative Development  Continuous Feedback
+  Work is broken down into  Stakeholders provide
+  small iterations, allowing for  feedback throughout the
+  flexibility and adaptation to  development process,
+  changing requirements.  ensuring the software meets
+  their needs.
+
+  Team Collaboration
+  Agile emphasizes collaboration, communication, and shared
+  responsibility among team members.
+
+Continuous Integration and Deployment
+
+Automated Builds  Automated Testing  Frequent Deployment
+The software is automatically built  Automated tests are run to ensure  New features and bug fixes are
+and tested with every code change.  the software functions as expected.  released to users regularly.
+
+Testing and Quality Assurance
+Assurance
+
+Bug Detection  Functional Testing
+Identifying and fixing software  Verifying that the software meets
+defects before deployment.  the defined requirements.
+
+Performance Testing  Security Testing
+Evaluating the software's speed,  Assessing the software's
+responsiveness, and stability  vulnerability to security threats.
+under load.
+
+Best Practices for Effective SDLC
+
+  1  2
+  Clear Communication  Documentation
+  Ensure effective communication  Maintain thorough documentation
+among team members, stakeholders,  throughout the development process.
+  and customers.
+
+  3  4
+  Code Reviews  Continuous Improvement
+  Conduct regular code reviews to  Regularly evaluate and improve the
+improve quality and identify potential  SDLC process to optimize efficiency
+  issues.  and effectiveness.
+
+  Thanks
+
+References:
+https://www.w3schools.com & https://www.tutorialspoint.com & https://www.javatpoint.com
+
+2025  DR. MOHAMMED ABDELFATTAH  29

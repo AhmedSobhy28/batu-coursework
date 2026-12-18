@@ -1,0 +1,220 @@
+Module 2: Switching
+Concepts
+Switching, Routing, and
+Wireless Essentials v7.0
+(SRWE)
+
+Switching Concept
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  2
+
+  MAC Address
+  Media Access Control
+▪ The MAC address is recorded in Network Interface Card (NIC).
+▪ The MAC address is unique for the device.
+▪ There are several names for MAC address as:
+  ➢ Ethernet address.
+  ➢ Lan address.
+  ➢ Physical address.
+  ➢ Hardware address.
+  ➢ Universal address.
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  3
+
+  MAC Address
+▪ Mac address has 48 bits divided into two parts
+  Organization Unique  Vendor assigned (NIC
+  Identifier  interface)
+  24 bits  24 bits
+  6 Hexa  6 Hexa
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  4
+
+To find the mac address (cmd –> ipconfig /all)
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  5
+
+  Lan Switching
+The primary function to the switch is to send data
+from source to destination by using MAC address
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  6
+
+© 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  7
+
+© 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  8
+
+The Frame
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  9
+
+  Properties of Switch
+➢MAC address table.
+➢Switches make decisions to forward frames.
+➢Use STP protocol to avoid loops.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  10
+
+MAC address table ( Switch Table – Bridging Table –
+  Content Addressable Memory (CAM))
+it is a table contains the number of port and the MAC address for each device.
+
+Two terms are associated with frames entering
+or leaving an interface:
+  •Ingress – entering the interface
+  •Egress – exiting the interface
+A switch forwards based on the ingress interface
+and the destination MAC address.
+A switch uses its MAC address table to make
+forwarding decisions.
+
+Note: A switch will never allow traffic to be
+forwarded out the interface it received the traffic.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  11
+
+  If A want to send message to D.
+  ARP Protocol  Switch uses MAC so A need to
+  associate MAC for D in its
+  message.
+  A uses ARP cache to know the
+  MAC for IP.
+
+  IF ARP don’t has the MAC then
+  Computer A send message for all
+  computers to ask about the MAC
+ARP  for certain IP.
+(address
+resolution
+protocol)
+
+Save the
+IP and
+MAC for
+connected  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  12
+
+devices
+
+The Switch MAC Address Table
+
+A switch will use the destination MAC address to determine the egress interface.
+Before a switch can make this decision it must learn what interface the destination is
+located.
+A switch builds a MAC address table, also known as a Content Addressable
+Memory (CAM) table, by recording the source MAC address into the table along with
+the port it was received.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  13
+
+Frame Forwarding
+The Switch Learn and Forward Method
+ The switch uses a two step process:
+  Step 1. Learn – Examines Source Address
+  • Adds the source MAC if not in table
+  • Resets the time out setting back to 5 minutes if source is in the table
+  Step 2. Forward – Examines Destination Address
+  • If the destination MAC is in the MAC address table it is forwarded out the specified port.
+  • If a destination MAC is not in the table, it is flooded out all interfaces except the one it was
+  received.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  14
+
+Frame Forwarding
+Switch Forwarding Methods
+Switches use software on application-specific-integrated circuits (ASICs) to make
+very quick decisions.
+A switch will use one of two methods to make forwarding decisions after it receives a
+frame:
+• Store-and-forward switching - Receives the entire frame and ensures the frame
+  is valid. Store-and-forward switching is Cisco’s preferred switching method.
+• Cut-through switching – Forwards the frame immediately after determining the
+  destination MAC address of an incoming frame and the egress port.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  15
+
+Frame Forwarding
+Store-and-Forward Switching
+Store-and-forward has two primary characteristics:
+  • Error Checking – The switch will check the Frame Check Sequence (FCS) for CRC errors.
+  Bad frames will be discarded.
+  • Buffering – The ingress interface will buffer the frame while it checks the FCS. This also
+  allows the switch to adjust to a potential difference in speeds between the ingress and
+  egress ports.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  16
+
+Frame Forwarding
+Cut-Through Switching  • Cut-through forwards the frame immediately
+  after determining the destination MAC.
+  • Fragment (Frag) Free method will check the
+  destination and ensure that the frame is at
+  least 64 Bytes. This will eliminate runts.
+  Concepts of Cut-Through switching:
+  • Is appropriate for switches needing latency
+  to be under 10 microseconds
+  • Does not check the FCS, so it can
+  propagate errors
+  • May lead to bandwidth issues if the switch
+  propagates too many errors
+  • Cannot support ports with differing speeds
+  going from ingress to egress
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  17
+
+© 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  18
+
+© 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  19
+
+© 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  20
+
+© 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  21
+
+Use CSMA protocol to control
+the traffic to avoid data
+collision
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  22
+
+Switching Domains
+Collision Domains
+  Switches eliminate collision domains and
+  reduce congestion.
+  • When there is full duplex on the link the
+  collision domains are eliminated.
+  • When there is one or more devices in
+  half-duplex there will now be a collision
+  domain.
+  • There will now be contention for the
+  bandwidth.
+  • Collisions are now possible.
+  • Most devices, including Cisco and
+  Microsoft use auto-negotiation as the
+  default setting for duplex and speed.
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  23
+
+Switch forward frames
+ ▪ There are 3 cases to send the data for many number of ports (flooding)
+
+ 1. Broadcasting (MAC destination FF-FF-FF-FF)
+
+ 2. Muti-casting (Send data for multiple devices)
+
+ 3. Unicast
+
+ If the source MAC is the same receiver MAC then switch will discard the message.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  24
+
+Switching Domains
+Alleviated Network Congestion
+  Switches use the MAC address table and full-duplex to eliminate collisions and avoid
+  congestion.
+  Features of the switch that alleviate congestion are as follows:
+
+  Protocol  Function
+  Fast Port Speeds  Depending on the model, switches may have up to 100Gbps port speeds.
+  Fast Internal Switching  This uses fast internal bus or shared memory to improve performance.
+  Large Frame Buffers  This allows for temporary storage while processing large quantities of
+  frames.
+  High Port Density  This provides many ports for devices to be connected to LAN with less cost.
+  This also provides for more local traffic with less congestion.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  25

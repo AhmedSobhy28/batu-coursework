@@ -1,0 +1,274 @@
+Lecture 1 | Revision Questions
+  Prepared by Dr. Maha Fathy
+
+  Network Fundamentals
+
+Part 1 — Multiple-Choice Questions
+21 questions • Select the best answer (A, B, C, or D).
+
+1. Which statement best defines communication?
+  A. The process of exchanging information between two or more entities
+  B. The process of storing information on a computer
+  C. The process of processing data without a sender
+  D. The use of cables to connect computers only
+
+2. When a teacher explains a lesson to students, what is the communication medium in the lecture example?
+  A. The teacher
+  B. Air and sound waves
+  C. The students
+  D. The explanation itself
+
+3. A student receives a list of examination marks and determines whether they passed. The pass/fail conclusion is best
+described as:
+  A. Unprocessed data
+  B. A communication protocol
+  C. Information
+  D. A transmission medium
+
+4. The term telecommunication refers to:
+  A. Communication only within a computer
+  B. Communication at a distance
+  C. Sending a message without any receiver
+  D. Representing all data as numbers
+
+5. According to Lecture 1, data communications involve exchanging data between:
+  A. Two devices through a transmission medium
+  B. Only two people speaking in the same room
+  C. Two printers without any medium
+  D. A sender and an application without a receiver
+
+6. A message reaches the wrong user even though its content is unchanged. Which characteristic has failed?
+  A. Jitter
+  B. Delivery
+  C. Accuracy
+  D. Throughput
+
+  Data Communication · Lecture 1 Revision |  1
+
+7. A message arrives at the intended receiver, but some bits are corrupted during transmission. Which characteristic is
+affected?
+  A. Accuracy
+  B. Delivery only
+  C. Jitter only
+  D. Network size
+
+8. A live video meeting requires audio and video to arrive without excessive delay. This is mainly a requirement of:
+  A. Multipoint connection
+  B. Timeliness
+  C. Data representation
+  D. Protocol naming
+
+9. Packets from the same stream arrive at uneven time intervals. This variation is known as:
+  A. Delivery
+  B. Security
+  C. Jitter
+  D. Data representation
+
+10. Which of the following is NOT listed as one of the five components of a data communication system?
+  A. Sender
+  B. Receiver
+  C. Network topology
+  D. Transmission medium
+
+11. The information that passes between a sender and a receiver is called the:
+  A. Protocol
+  B. Message
+  C. Node
+  D. Network criterion
+
+12. Which component specifies the rules that control communication?
+  A. Protocol
+  B. Message
+  C. Sender
+  D. Medium
+
+13. Which option contains only data representation forms listed in the lecture?
+  A. Text, numbers, images, audio, video
+  B. Text, sender, medium, receiver, audio
+  C. Numbers, protocols, networks, images, links
+  D. Audio, throughput, video, security, jitter
+
+14. A device can transmit data to another device, but the communication path does not carry data back. This is:
+  A. Half-duplex
+  B. Full-duplex
+  C. Simplex
+  D. Multipoint
+
+  Data Communication · Lecture 1 Revision |  2
+
+15. Two stations can both send and receive data, but not at the same time. This describes:
+  A. Half-duplex
+  B. Full-duplex
+  C. Simplex
+  D. Point-to-point only
+
+16. Two stations are able to send and receive data at the same time. Which data-flow mode is used?
+  A. Simplex
+  B. Full-duplex
+  C. Half-duplex
+  D. One-way flow
+
+17. Which statement best describes a computer network?
+  A. A set of devices connected by communication links
+  B. A collection of messages with no connected devices
+  C. A single file containing data
+  D. A protocol used only for video
+
+18. Which device can be considered a node in a network?
+  A. Only a computer
+  B. Only a router
+  C. A printer capable of sending or receiving data
+  D. Only a transmission cable
+
+19. Which measure describes the actual useful data successfully delivered per unit of time?
+  A. Jitter
+  B. Throughput
+  C. Accuracy
+  D. Timeliness
+
+20. In the lecture diagram, a single communication link shared by several stations represents a:
+  A. Point-to-point connection
+  B. Multipoint connection
+  C. Full-duplex mode
+  D. Local area network exclusively
+
+21. A network that can span an entire city, such as Alexandria, is classified in the lecture as a:
+  A. LAN
+  B. WAN
+  C. MAN
+  D. Simplex connection
+
+  Data Communication · Lecture 1 Revision |  3
+
+Part 2 — Essay & Practical Questions
+9 questions • Use sketches, comparisons, explanations, and examples as requested.
+
+22. Sketch the five components of a data communication system. Label the sender, receiver, message,
+transmission medium, and protocols. Briefly state the role of each component.
+SKETCH / LABEL
+
+23. Compare data and information. Give one example based on students’ test marks, showing how raw data
+becomes useful information.
+COMPARE / EXAMPLE
+________________________________________________________________________________
+________________________________________________________________________________
+
+24. Explain delivery, accuracy, timeliness, and jitter. For each characteristic, give one communication situation
+showing why it matters.
+EXPLAIN / EXAMPLES
+________________________________________________________________________________
+________________________________________________________________________________
+
+25. Sketch the direction of data flow for simplex, half-duplex, and full-duplex communication. Compare the three
+modes and state whether simultaneous sending and receiving is possible.
+SKETCH / COMPARE
+
+26. Draw a point-to-point connection and a multipoint connection. Explain the difference using two stations and
+then a shared link with several stations.
+SKETCH / COMPARE
+
+  Data Communication · Lecture 1 Revision |  4
+
+27. Compare LAN, MAN, and WAN in terms of geographical coverage. Classify the following examples: (i)
+computers on one office floor; (ii) a network across Alexandria; (iii) a network covering Egypt.
+COMPARE / CLASSIFY
+________________________________________________________________________________
+________________________________________________________________________________
+
+28. A lecturer sends a voice explanation to students. Identify the sender, receiver, message, and medium. Then
+explain how the example illustrates the basic communication process.
+APPLIED EXAMPLE
+________________________________________________________________________________
+________________________________________________________________________________
+
+29. Define a communication protocol. Explain the three questions a protocol must specify: what, how, and when
+data is communicated. Why must the sender and receiver agree on rules?
+EXPLAIN / APPLY
+________________________________________________________________________________
+________________________________________________________________________________
+
+30. A school connects computers and a printer and plans to send files over a wireless connection. Explain how this
+can be a network without a physical cable between each device, and identify the three network criteria
+emphasized in the lecture.
+CASE STUDY
+________________________________________________________________________________
+________________________________________________________________________________
+
+  Data Communication · Lecture 1 Revision |  5
+
+Answer Key Part 1 | Multiple-Choice
+Each answer includes a short reason for revision.
+01. A — Communication involves exchanging information between two or more entities.
+02. B — Air/sound waves carry the message from the teacher to the students.
+03. C — Information is processed data that supports a decision.
+04. B — Telecommunication means communication at a distance.
+05. A — Data communication exchanges data between two devices through a transmission medium.
+06. B — Delivery requires data to reach the correct destination and user.
+07. A — Accuracy requires the delivered data not to contain transmission errors.
+08. B — Timeliness concerns delivering time-sensitive data when it is needed.
+09. C — Jitter is variation in packet arrival time.
+10. C — The five components are sender, receiver, message, protocol, and medium.
+11. B — A message is the data being sent.
+12. A — Protocols are the agreed rules governing communication.
+13. A — Lecture 1 lists text, numbers, images, audio, and video as forms of data.
+14. C — Simplex allows communication in one direction only.
+15. A — Half-duplex permits both directions, but not simultaneously.
+16. B — Full-duplex supports simultaneous bidirectional communication.
+17. A — A network consists of connected devices or nodes.
+18. C — A node can be a computer, printer, or another data-capable device.
+19. B — Throughput is the amount of useful data successfully delivered per unit time.
+20. B — Multipoint connections share a link among several devices.
+21. C — A metropolitan area network covers a city-sized area, between LAN and WAN.
+
+  Data Communication · Lecture 1 Revision |  6
+
+Model Answers Part 2 | Essay & Practical
+Model responses are concise. Equivalent accurate explanations and labeled diagrams are acceptable.
+22. Data communication system components
+•  The five components are sender, receiver, message, protocols, and transmission medium.
+•  Sender: generates/transmits data. Receiver: receives data. Message: the data sent. Medium: carries data and
+  may be wired or wireless. Protocols: agreed rules controlling communication.
+•  The model diagram below is one acceptable sketch.
+
+23. Data versus information
+•  Data are collected facts; information is processed data that helps people make decisions.
+•  Example: a class results sheet contains marks for students (data). Reading a student’s mark and determining pass
+  or fail produces information.
+24. Characteristics of effective communication
+•  Delivery: the message reaches the correct destination/user (e.g., a file must go to its intended student).
+•  Accuracy: delivered data are free of errors (e.g., an exam mark should not change in transit).
+•  Timeliness: time-sensitive data arrive without undue delay (e.g., live audio/video).
+•  Jitter: variation in packet arrival time (e.g., uneven packet arrival can disturb live audio/video).
+25. Simplex, half-duplex, and full-duplex
+•  Simplex: data travel in one direction only; the receiver does not send back over the same flow.
+•  Half-duplex: both ends can send and receive, but not simultaneously.
+•  Full-duplex: both ends can send and receive simultaneously.
+•  The arrows in the model diagram show the permitted direction(s) of data flow.
+
+  Data Communication · Lecture 1 Revision |  7
+
+26. Point-to-point versus multipoint
+•  Point-to-point: one link connects exactly two stations.
+•  Multipoint: several stations use a common/shared communication link.
+•  The model diagram illustrates the contrast.
+
+27. LAN, MAN, and WAN
+•  LAN: local area such as a room, office floor, or building; generally a limited geographical area.
+•  MAN: metropolitan or city-sized area; larger than LAN but smaller than WAN.
+•  WAN: geographically large area, such as a country.
+•  Classifications: (i) LAN; (ii) MAN; (iii) WAN.
+28. Communication in a lecture
+•  Sender: lecturer. Receiver: students. Message: the information or explanation spoken by the lecturer. Medium:
+  air/sound waves.
+•  The lecturer creates the message, sound travels through the medium, and students receive the message.
+29. Protocol and its rules
+•  A protocol is a set of rules that governs data communications.
+•  It specifies what is communicated, how it is communicated, and when communication takes place.
+•  The sender and receiver must follow agreed rules for successful exchange of data.
+30. Wireless links and network criteria
+•  Yes. The lecture includes wireless transmission media: data can travel over a wireless medium rather than a wire
+  or physical cable between devices. The devices remain connected through communication links.
+•  Network criteria: reliability (consistent and correct delivery with few failures), security of data, and performance
+  (higher throughput and lower delay).
+
+  Data Communication · Lecture 1 Revision |  8

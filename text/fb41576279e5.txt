@@ -1,0 +1,22 @@
+Information Technology Department
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course: Computer Architecture  Lecturers: Dr. ………..
+Semester: 1st term 2025/2026.  Assistant: Eng ………., Eng……….,
+
+  Tutorial 2: Computer Architecture
+
+Q1. Chapter 1 Review Questions:
+
+  Page 1 of 2
+
+  Information Technology Department
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Q2. Draw a top–down view of the computer structure
+
+Q3. Draw a diagram showing an operation involving data filtering of a
+recorded noisy soundtrack on the storage, then listening to it through the
+speakers
+
+  Page 2 of 2

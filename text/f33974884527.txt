@@ -1,0 +1,140 @@
+Course: JAVA (2)  Lecturers: Dr. Mohammed AbdelFattah
+Semester: 1st term 2026/2027.  Assistants:
+
+  Tutorial: Sheet 1
+
+Answer the following questions:
+  Q1. Java JDK consists of:
+
+  a. Development tools  b. JVM  c. Libraries  d. All of these
+
+  Q2. Java class file can be run on:
+
+  a. Mac OS  b. Windows OS  c. Linux OS  d. All of these
+
+  Q3. Java language use:
+
+  a. Compiler  b. Commander  c. Interpreter  d. linker
+
+  Q4. Java JRE composes:
+
+  a. JVM  b. Libraries  c. a & b  d. None of these
+
+  Q5. Java language is considered a …… :
+
+  a. Machine Language  b. High-level Language  c. Assembly Language  d. low-level language
+
+  Q6. Java language can be used to:
+
+  a. Desktop Applications  b. Web Applications  c. Mobile Applications  d. All of these
+
+  Q7. ……………………………. is a set of rules, symbols, and characters that allows the user to communicate with the
+  computer.
+
+  P a g e 1 of 4
+
+  Write T (True) or F (False):
+  Q1. Java is a case sensitive programming language.  (  )
+
+  Q2. Blocks of code are denoted by curly bracket { }, which is rigidly enforced.  (  )
+
+  Q3. The character (//) is used in Java language to comment a line of code.  (  )
+
+  Q4. It is not allowed in Java language to use $ as an identifier.  (  )
+
+  Q5. The character (%) is used in Java language to comment multiple lines of codes.  (  )
+
+  Q6. Java variables need explicit declaration to reserve memory space.  (  )
+
+  Q7. Java does not allow these punctuation characters @ and % within its identifiers.  (  )
+
+  Q8. Primitive types are predefined (already defined) in Java.  (  )
+
+  Q9. Widening Casting (automatically) - converting a larger type to a smaller type size.  (  )
+
+  Q10. When compiler reaches a break keyword in switch, it breaks out of the switch block.  (  )
+
+  Q11. A primitive type has always a value, while non-primitive types can be null.  (  )
+
+  Q12. Operators are used to perform operations on variables and values.  (  )
+
+  Q13. Narrowing Casting (manually) - converting a smaller type to a larger size type.  (  )
+
+  Q14. The default keyword in switch statement specifies some code to run if there is no case match.  (  )
+
+  Q15. Non-primitive types are created by the programmer and is not defined by Java (except for String).(  )
+
+  Q16. A method can be declared outside a class.  (  )
+
+  Q17. A method cannot be called multiple times.  (  )
+
+  Q18. Recursion is the technique of making a function call itself.  (  )
+
+  Q19. A method is a block of code which only runs when it is called.  (  )
+
+  Q20. In Java, variables are only accessible inside the region they are created.  (  )
+
+  Q21. Methods are used to perform certain actions, and they are also known as functions.  (  )
+
+  Q22. In method overloading, multiple methods can have the different name with different parameters.(  )
+
+  Q23. Variables declared directly inside a method are available anywhere in the method following the line of
+  code in which they were declared.  (  )
+
+  P a g e 2 of 4
+
+  Write the following programs:
+  Q1. Develop a Java method that read the student information (ID, Name, GPA, Age, Gender, Address), as well as
+  another one to print them.
+
+  Q2. Develop a Java method that compute the factorial for a specific number, where you can use ” Recursion
+
+  Function or Looping Statement”.
+
+  Q3. Develop a Java method that map the meaning of each GPA letters (A, B, C, and D) (“Excellent”, “Very Good”,
+  “God”, and “Failed”).
+
+  Q4. Develop a Java method that compare three numbers, where you need to read them from the user, and you
+  must use.
+
+  Q5. If you have four items (Banana, Mango, Apple, Strawberry), please write a Java method that print these
+  items.
+
+  NB: The factorial of the number 5 equal, 5 * 4 * 3 * 2 * 1 ➔ 120.
+
+  Q6. Write a Java program that maps the meaning of each GPA letter (A, B, C, and D) (“Excellent”, “Very Good”,
+  “God”, and “Failed”), where you must use  ”Switch Statement”.
+
+  Q7. Write a Java program that handles withdrawing cash from an ATM machine, and let the user’s balance is
+  1000 LE. (Use Nested IF Statement).
+
+  Q8. Write a Java program that compares three numbers, where you need to read them from the user, and you
+  must use “Ternary Operator”.
+
+  Q9. Write a Java program that prints numbers from Zero to Ten except number Five twice, where you must use
+  the “While/ Do While Loop”.
+
+  Q10. Write a Java program that prints even numbers between 50 and 100 where you must use “For Loop”.
+
+  P a g e 3 of 4
+
+  Q11. If you have four items (Banana, Mango, Apple, Strawberry), please write a Java program that prints these
+  items, where you must use “For Each Loop”.
+
+  Q12. Write a Java program that prints numbers from Zero to Ten except number Five twice, where you must use
+
+  the “While/ Do While Loop”.
+
+  Q13. Write a Java program that prints even numbers between 50 and 100 where you must use “ For Loop”.
+
+  Q14. If you have four items (Banana, Mango, Apple, Strawberry), please write a Java program that prints these
+
+  items, where you must use “For Each Loop”.
+
+  Q15. Write Java methods that get the sum of three numbers, where you need to read three numbers from the
+
+  user (user may enter integer/float numbers), and return the result. (Use Function Overloading).
+
+  Q16. Write a Java method that prints both Even and Odd numbers between 0 and 20.
+
+  P a g e 4 of 4

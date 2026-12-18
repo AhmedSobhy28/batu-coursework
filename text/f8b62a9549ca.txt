@@ -1,0 +1,70 @@
+Information Technology Department
+
+  ‫كلية تكنولوجيا الصناعة والطاقة‬
+  3rd Year
+Faculty of Industrial and Energy Technology
+
+Course: JAVA (2)  Lecturer: Dr. Mohammed AbdelFattah
+Semester: 1st term 2026/2027.  Assistants: Engs. / Osama El-Samadony, Mostafa El-Mansy, Mohammed Osama,
+  Mohammed Saeed, Hazem Hamdy, Mena-Allah, Mariem Fathy, Mohammed Adel
+
+  Assignment 4
+
+  Student Information
+  Name: ………………………………………………………………………………………………
+
+  Faculty ID: ………………………………………  Mark: ………… / 10
+
+  Write T (True) or F (False):
+
+  Q1. A class may have multiple constructors.  (  )
+
+  Q2. Class does not allow constructors overloading.  (  )
+
+  Q3. Class does not have any constructor by default.  (  )
+
+  Q4. The setter method(s) is used to modify the instance variable(s).  (  )
+
+  Q5. The static method can be accessed by creating an object of the class.  (  )
+
+  Q6. A constructor in Java is a special method that is used to initialize objects.  (  )
+
+  Q7. The instance method can be accessed without creating an object of the class.  (  )
+
+  Q8. The constructor name may not match the class name, and it can have a return type.  (  )
+
+  Q9. Java enables you to pass a variable number of arguments of the same type to a method.  (  )
+
+  Q10. The getter method is used to read the instance variable and is known as the accessor method. (  )
+
+  Q11. The static keyword refers that the attribute/method belongs to the class, rather than an object. (  )
+
+  P a g e 1 of 2
+  JAVA PROGRAMMING
+
+  Information Technology Department
+
+  ‫كلية تكنولوجيا الصناعة والطاقة‬
+  3rd Year
+Faculty of Industrial and Energy Technology
+
+  Write the following program:
+
+  Q. Develop a student class that contains the following data members (id, name, GPA,
+
+  universityName, and universityAddress) and has the following:
+
+  - Make these fields (universityName and universityAddress) as a static attribute.
+
+  - Create a “No-Args Constructor” that initializes the student information with default values.
+
+  -  Create a “Parameterized Constructor” that passes initial values for student objects.
+
+  - Create getter and setter methods for these data members (id, name, and GPA).
+
+  - Create a static method that prints the university information.
+
+  - Create an instance method that prints student information.
+
+  P a g e 2 of 2
+  JAVA PROGRAMMING

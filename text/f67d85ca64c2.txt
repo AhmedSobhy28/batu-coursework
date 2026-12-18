@@ -1,0 +1,83 @@
+CCNA 2
+  Lab 2
+
+Mac Address
+• MAC Address (Media Access Control Address)
+• A unique hardware identifier assigned to a device's network
+  interface card (NIC).
+• Format:
+  • 6 pairs of hexadecimal digits
+  • 00:1A:2B:3C:4D:5E
+  • 3 groups of 4 hex digits
+  • 0007.EC1A.6CE3
+
+IP Address
+• An IP Address (Internet Protocol Address) is a unique number
+  assigned to each device connected to a network.
+• It identifies the device’s location on the network.
+• Example => 192.168.1.10
+• Versions
+  • IPv4 → 32-bit address
+  • IPv6 → 128-bit address
+
+IPv4 Address Structure
+• IPv4 = 32 bits, divided into 4 octets (8 bits each)
+• Example:
+  • 11000000.10101000.00000001.00001010 => 192.168.1.10
+• Each octet ranges from 0 to 255
+
+IP Address Classes Overview
+Class  Range (First Octet)  Purpose
+A  1 – 126  Large Networks
+B  128 – 191  Medium Networks
+C  192 - 223  Small Networks
+
+Class A
+• Range: 1.0.0.0 to 126.255.255.255
+• Default Subnet Mask: 255.0.0.0
+• Network bits: 8
+• Host bits: 24
+• Supports: ~16 million hosts per network
+• Used by: Very large organizations
+
+Class B
+• Range: 128.0.0.0 to 191.255.255.255
+• Default Subnet Mask: 255.255.0.0
+• Network bits: 16 | Host bits: 16
+• Supports: ~65,000 hosts per network
+• Used by: Medium-sized networks
+
+Class C
+• Range: 192.0.0.0 to 223.255.255.255
+• Default Subnet Mask: 255.255.255.0
+• Network bits: 24 | Host bits: 8
+• Supports: 254 hosts per network
+• Used by: Small networks
+
+Subnet Mask
+• A Subnet Mask separates the network portion and the host
+  portion of an IP address.
+• It helps devices know whether another device is on the same
+  network or a different one
+• Example
+  • IP: 192.168.10.10
+  • Subnet Mask: 255.255.255.0
+  • Network: 192.168.10.0
+
+How Subnet Mask Works
+• 1s → Network part
+• 0s → Host part
+
+Packet Tracer Introduction
+• Program Icon
+
+Program Interface
+
+Topology
+
+Press on pc
+
+Configurations
+PC Number  IP Address  Subnet Mask
+PC 2  192.168.1.2  255.255.255.0
+PC 3  192.168.1.3  255.255.255.0

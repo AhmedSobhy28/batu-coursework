@@ -1,0 +1,71 @@
+Information Technology Department
+ ‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+ Course Title:  Lecturers: Prof. Mohamed E. NASSAR – Prof. Osama EL NAHASS
+ Microprocessor  Prof. Hayman EL SAYED
+ Course Code: ITS505  Assistant: Eng. Mohamed EL-FAYOUMI – Eng. Moustafa ABD EL WAHAB
+ Semester: Fall 2025  Eng. Abd El Fatah EL HEFNY – Eng. Belal ADEL
+
+  Tutorial 4: Introduction to Arduino and Embedded C Programming (ATmega32)
+
+A. Fill in the Blanks
+Q1. Arduino is based on the __________ microcontroller family.
+Q2. The ATmega32 microcontroller has __________ kilobytes of Flash memory for program
+storage.
+Q3. The function that executes only once at the start of an Arduino program is called _________.
+Q4. Arduino programs are written in a file with the extension __________.
+Q5. The function used to configure the mode (input/output) of a pin in Arduino is __________.
+Q6. Logic HIGH in Arduino corresponds to a voltage of approximately __________ volts.
+Q7. The temporary data and variables during program execution are stored in __________
+memory.
+Q8. The instruction digitalWrite(13, HIGH) sets pin 13 to a logic level of __________.
+Q9. The register used to set data direction for Port B in Embedded C is called __________.
+Q10. The function used to pause program execution in Arduino is __________.
+Q11. The ATmega32 microcontroller follows the __________ architecture, which separates code
+and data memory.
+Q12. The loop() function in Arduino executes __________.
+Q13. The smallest time unit used in the Arduino delay() function is __________.
+Q14. The binary value representing HIGH logic level in digital systems is __________.
+Q15. The ATmega32 microcontroller provides a total of __________ general-purpose I/O pins.
+
+B. Written Questions
+Q1. Compare the internal structure of the ATmega32 microcontroller with that of the Intel 8086
+microprocessor in terms of architecture, memory organization, and I/O control.
+Q2. Explain the function of DDRx, PORTx, and PINx registers in controlling digital I/O in the
+ATmega32 microcontroller. Provide an example of each.
+Q3. Describe in detail the steps involved when an Arduino program is compiled and uploaded to
+the ATmega32 microcontroller.
+Q4. Justify why the Harvard architecture is more efficient for embedded system design compared
+to Von Neumann architecture.
+Q5. Explain how bitwise operations are used in Embedded C for hardware control, and show
+examples of setting, clearing, and toggling bits in a port register.
+
+  Page 1 of 2
+
+  Information Technology Department
+ ‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+C. Programming Exercises
+Q1. (Arduino C)
+Write a program that blinks an LED connected to pin 13 three times quickly, pauses for 2
+seconds, then repeats.
+
+Q2. (Arduino C)
+Write a program that reads the state of a push button connected to pin 7 and turns ON an LED on
+pin 12 only when the button is pressed.
+
+Q3. (Arduino C)
+Write a program that increases LED blink speed each cycle, starting from 1 second delay and
+reducing by 200 ms until it reaches 200 ms, then restarts.
+
+Q4. (Embedded C)
+Write a program using registers (without Arduino functions) to toggle an LED connected to Port
+B pin 0 every 1 second.
+
+Q5. (Embedded C)
+Write an Embedded C program that turns ON an LED connected to Port C pin 2 when a button
+connected to Port D pin 0 is pressed.
+
+  ……BEST WISHES……
+
+  Page 2 of 2

@@ -1,0 +1,423 @@
+Chapter 2: Scaling VLANs
+
+CCNA Routing and Switching
+
+Scaling Networks v6.0
+
+Broadcast domains with VLANs and routers
+▪ Without VLANs, each group is on a different IP network and on a different switch.
+
+▪ Using VLANs. Switch is configured with the ports on the appropriate VLAN. Still, each group on a different IP
+  network; however, they are all on the same switch.
+
+▪ What are the broadcast domains in each?
+
+  One link per VLAN or a single VLAN
+  Trunk (later)
+  10.1.0.0/16
+  Without  10.1.0.0/16
+  VLANs:  With
+  VLANs
+  10.2.0.0/16  10.2.0.0/16
+
+  10.3.0.0/16  10.3.0.0/16
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  3
+
+Local VLANs
+▪ 2 VLANs or more within a single switch
+
+▪ VLANs address scalability, security, and network management.
+
+▪ Routers in VLAN topologies provide broadcast filtering, security.
+
+▪ Edge ports, where end nodes are connected, are configured as members of a VLAN
+
+▪ The switch behaves as several virtual switches, sending traffic only within VLAN members.
+
+▪ Switches may not bridge any traffic between VLANs.
+
+▪ Traffic should only be routed between VLANs.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  4
+
+VLANs across switches
+▪ Two switches can exchange traffic from one
+  or more VLANs
+
+▪ Inter-switch links are configured as trunks,
+  carrying frames from all or a subset of a switch’s
+  VLANs
+ ▪ Trunking is the point to point connection between
+  more than one Ethernet switch and some other
+  network devices like switch or a router.
+▪ Each frame carries a tag that identifies which
+  VLAN it belongs to
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  5
+
+2.1 VTP, Extended VLANs, and DTP
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  6
+
+VTP Concepts and Operation
+VTP Overview
+ When a new VLAN is created and configured on a switch without the VTP protocol
+ enabled, this must be manually replicated to all switches on the network so they are all
+ aware of the newly created VLAN. This means that the administrator must configure
+ each switch separately, a task that requires a lot of time and adds a considerable
+ amount of overhead depending on the size of the network.
+
+ The configuration of a VLAN includes the VLAN number, name and a few more
+ parameters which will be analysed further on. This information is then stored on each
+ switch's NVRAM and any VLAN changes made to any switch must again be replicated
+ manually on all switches.
+
+ ➢  With the VTP protocol configured and operating, you can forget about running
+  around making sure you have updated all switches as you only need to make the
+  changes on the nominated VTP server switch(es) on your network. This will also
+  ensure these changes are magically propagated to all other switches regardless of
+  where they are.  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  7
+
+  VTP Concepts and Operation
+  VTP Overview
+  •  As the number of switches increases on a small or medium-sized business network, the
+  overall administration required to manage virtual local area networks (VLANs) and
+  trunks in the network becomes challenging.
+
+•  What? VLAN Trunking Protocol (VTP) is protocol used in
+  scalable VLAN to reduces administration in a switched
+  network.
+•  How? The VTP server distributes and synchronizes
+  VLAN information over trunk links to VTP- enabled
+  switches throughout the switched network.
+•  Why? This eliminates the need to configure the new
+  VLAN on every switch.
+•  VTP is a Cisco proprietary protocol that is
+  available on most of the Cisco Catalyst Series
+  products.  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  8
+
+VTP Concepts and Operation
+VTP Overview
+ ▪ VLAN trunking protocol (VTP) allows a network administrator to manage VLANs on a switch
+  configured as a VTP server.
+ ▪ The VTP server distributes and synchronizes VLAN information over trunk links to VTP-
+  enabled switches throughout the switched network.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  9
+
+VTP Concepts and Operation
+VTP Domain
+ ▪ Consists one or more interconnected switches.
+ ▪ All switches in domain share VLAN configuration using VTP advertisements
+ ▪ Switches in different VTP domains don’t exchange VTP messages.
+ ▪ Router define the boundary in each domain
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  10
+
+VTP Concepts and Operation
+VTP Modes
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  11
+
+VTP Concepts and Operation
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  12
+
+VTP Concepts and Operation
+VTP Advertisements
+ VTP Advertisements · VTP uses various types of messages or advertisements to allow VTP enabled
+ switches to exchange VLAN information.
+
+  VTP Server  VTP Client
+
+VTP Concepts and Operation
+VTP Advertisements
+ 1. Summary Advertisement
+ VTP Servers send summary
+ advertisements every 300 seconds and
+ every time a VLAN database change
+ occurs. This advertisement carries
+ information like VTP version, domain
+ name, revision number, number of
+ subset advertisements to follow, time-
+ stamp, etc. If VLAN configuration
+ changes, one or more subset
+ advertisements follow the summary
+ advertisement.
+
+VTP Revision number
+
+ The VTP revision number is a 32 bit value found in a field of the header of a VTP
+ advertisement. Initially, its value is zero. The revision number is incremented by one
+ every time there is a change in the VLAN configuration on a VTP server. A VTP client will
+ ignore any VTP updates that have a revision number equal to or smaller than their
+ current revision number.
+
+VTP Concepts and Operation
+VTP Advertisements
+ Subset Advertisement
+ VTP Servers send subset advertisements
+ after a VLAN configuration change
+ occurs. These advertisements contain
+ the specific changes that have been
+ performed, like add or delete of a VLAN,
+ change of name of a VLAN, status of a
+ VLAN, etc.
+
+VTP Concepts and Operation
+VTP Advertisements
+ Advertisement Requests from Clients A
+ VTP Client may request any VLAN
+ information. This could be due to the
+ Client switch might be reset and has lost
+ VLAN information or it might hear a
+ higher revision number than its locally
+ stored. The Server switch responds to
+ these Advertisement Requests with a
+ summary advertisement followed by a
+ subset advertisement to bring the Client
+ up-to-date.
+
+VTP Concepts and Operation
+Default VTP configuration  ▪ The show vtp status command
+  displays the VTP status which includes
+  the following:
+  Verify Default VTP Status
+  • VTP Version capable and running
+  • VTP Domain Name
+  • VTP Pruning Mode
+  • VTP Traps Generation
+  • Device ID
+  • Configuration Last Modified
+  • VTP Operating Mode
+  • Maximum VLANs Supported Locally
+  • Number of Existing VLANs
+  • Configuration Revision
+  • MD5 Digest
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  18
+
+VTP Configuration
+VTP Configuration Overview
+  ▪ Steps to Configure VTP:
+  • Step 1 - Configure the VTP Server
+  • Step 2 - Configure the VTP Domain
+  Name and Password
+  • Step 3 - Configure the VTP Clients
+  • Step 4 - Configure VLANs on the
+  VTP Server.
+  • Step 5 - Verify the VTP clients have
+  received the new VLAN information.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  19
+
+VTP Configuration
+Step 1 – Configure the VTP Server
+  ▪ Use the vtp mode server
+  command to configure a switch as a
+  VTP server.
+  • Confirm all switches are configured
+  with default configuration before
+  issuing this command to avoid
+  problems with configuration revision
+  numbers.
+  ▪ Use the show vtp status to verify.
+  • Notice configuration revision number is
+  still set to 0 and number of existing
+  VLANS is 5.
+  • The 5 VLANs are the default VLAN 1
+  and VLANs 1002-1005.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  20
+
+VTP Configuration
+Step 2 – Configure the VTP Domain Name and Password
+ ▪ Use the vtp domain domain-name
+  command to configure the domain
+  name.
+  • VTP client must have same domain
+  name as the VTP server before it will
+  accept VTP advertisements.
+ ▪ Configure a password using the vtp
+  password password command.
+  • Use the show vtp password
+  command to verify.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  21
+
+VTP Configuration
+Step 3 – Configure the VTP Clients
+
+  ▪ Use the vtp mode client command to configure the VTP clients.
+
+  ▪ Use same domain name and password as VTP server.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  22
+
+VTP Configuration
+Step 4 – Configure VLANs on the VTP Server
+ ▪ Use the vlan vlan-number command to
+  create VLANs.
+ ▪ Use show vlan brief to verify the VLANs.
+
+ ▪ Use show vtp status to verify server status.
+  • Every time a VLAN is added the configuration
+  register is incremented
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  23
+
+VTP Configuration
+Step 5 – Verify that the VTP Clients Have Received the New VLAN Information
+
+ ▪ Use the show vlan brief command to
+  verify that the client received the new
+  VLAN information.
+ ▪ Verify client status using the show vtp
+  status command.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  24
+
+Extended VLANs
+VLAN Ranges on Catalyst Switches
+▪ Catalyst 2960 and 3560 Series
+  switches support over 4,000
+  VLANs.
+▪ Normal range VLANs are numbered
+  1 to 1,005.
+  • Stored in vlan.dat file
+▪ Extended range VLANs are
+  numbered 1,006 to 4,094.
+  • Not stored in vlan.dat file
+  • VTP does not learn
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  25
+
+Extended VLANs
+Creating a VLAN
+  ▪ Normal range VLANs are stored in
+  flash in vlan.dat
+  ▪ Use vlan vlan-id to create a VLAN
+  • Use name vlan-name to name the VLAN
+  • Naming each VLAN is considered a best
+  practice in switch configuration.
+  ▪ To configure multiple VLANs, a series
+  of VLAN IDs can be entered separated
+  by commas, or a range of VLAN IDs
+  separated by hyphens.
+  • vlan 100,102,105-107
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  26
+
+Extended VLANs
+Assigning Ports to VLANs
+ ▪ Access port can belong to only one
+  VLAN at a time.
+  • Only exception is when an IP phone is
+  connected to the port. Then there are
+  two VLANs associated with the port:
+  one for voice and one for data.
+ Note: Use the interface range
+ command to simultaneously configure
+ multiple interfaces.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  27
+
+Extended VLANs
+Verifying VLAN Information
+  ▪ Commands to verify VLANs:
+  • show vlan
+  • show interfaces
+  • show vlan name vlan-name
+  • show vlan brief
+  • show vlan summary
+  • show interfaces vlan vlan-id
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  28
+
+Extended VLANs
+Configuring Extended VLANs
+  ▪ Extended range VLANs are identified
+  by a VLAN ID between 1006 and
+  4094.
+  ▪ To configure an extended VLAN on a
+  2960 switch it must be set to VTP
+  transparent mode. (By default 2960
+  switches do not support Extended
+  range VLANs.)
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  29
+
+  DTP
+(Dynamic Trunk Protocol )
+
+Trunk and Access Links
+
+•  Trunk links are physical links between switches or between switches and routers. The data frames
+  transmitted on a trunk link must be tagged so that devices can identify the VLAN to which the data
+  frames belong. Therefore, a trunk link can carry data frames of multiple VLANs.
+•  Access links are the links connecting the end devices. These are the links usually carrying the Data
+  VLAN information. The link between the switches is called trunk link. It carries packets from all the
+  VLANs
+  An access link carries the traffic of a single VLAN, whereas a trunk link connection carries the traffic of multiple VLANs
+
+Dynamic Trunking Protocol
+Introduction to DTP
+
+ ▪ Trunk negotiation is managed by the Dynamic Trunking Protocol (DTP)
+  • DTP is a Cisco proprietary protocol
+  • automatically enabled on Catalyst 2960 and Catalyst 3560 Series switches.
+ ▪ To enable trunking from a Cisco switch to a device that does not support DTP, use the switchport
+  mode trunk and switchport nonegotiate
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  32
+
+Dynamic Trunking Protocol
+Introduction to DTP
+The DTP is used by Cisco switches to negotiate whether an interconnection between two switches should be
+put into access or trunk mode. It is meant both to ease the initial deployment of a switched network and to
+minimize configuration errors that result from mismatched port configuration on an interconnection
+between two switches.
+The DTP helps to automatically negotiate whether the port should be put into access or trunk mode and
+what trunking protocol (802.1Q or ISL) should be used. The individual DTP modes are:
+•dynamic auto - the port will negotiate the mode automatically, however, it prefers to be an access port
+•dynamic desirable - the port will negotiate the mode automatically, however, it prefers to be a trunk port
+
+Dynamic Trunking Protocol
+Negotiated Interface Modes
+▪  Different trunking modes:
+  •  Switchport mode access - interface
+  becomes a nontrunk interface.
+  •  Switchport mode dynamic auto - interface
+  becomes a trunk if the neighboring interface
+  is set to trunk or desirable mode.
+  •  Switchport mode dynamic desirable -
+  interface becomes a trunk if the neighboring
+  interface is set to trunk, desirable, or
+  dynamic auto mode.
+  •  Switchport mode trunk - interface
+  becomes a trunk even if the neighboring
+  interface is not a trunk interface.
+  •  Switchport nonegotiate - prevents the  ▪  Configure trunk links statically whenever
+  interface from generating DTP frames.  possible.
+  ▪  Use show dtp interface to verify DTP.
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  34
+
+DTP datagrams are also sent if the port is set
+statically to the trunk mode. However, if the port
+is set statically to the access mode, both sending
+and processing DTP datagrams on that port is
+deactivated.
+The individual combinations of port settings lead
+to following results:
+•dynamic auto + dynamic auto = access
+•dynamic auto + dynamic desirable = trunk
+•dynamic desirable + dynamic desirable = trunk
+•dynamic auto or dynamic desirable + trunk =
+trunk
+•dynamic auto or dynamic desirable + access =
+access
+As you can see, if both ports are dynamic auto,
+they will act as access ports. If either of them is
+dynamic desirable, both will agree on trunking. If
+one of them is dynamic and the other is static,
+the mode is dictated by the statically set port.

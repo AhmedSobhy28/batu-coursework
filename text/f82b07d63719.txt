@@ -1,0 +1,78 @@
+Information Technology Department
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course Title:  Lecturers: Prof. Mohamed E. NASSAR – Prof. Osama EL NAHASS
+Microprocessor
+  Dr. Ali Elabd
+Course Code: ITS505  Assistant: Eng. Belal Adel · Eng. Ghada Ahmed
+  –
+  Eng. Abdelfattah Morad · Eng. Mohamed Saeed
+Semester: Fall 2026  Eng. Malk · Eng. Reem
+  –
+
+  Tutorial 1: Introduction To Microprocessor And Computer
+A.  Conceptual questions:
+  1) What is the difference between the internal and external data bus?
+  2) Sketch the logical and physical memory for the 80286 processor.
+  3) How many memory locations can be accessed by 8086/8088? How many input
+  /output devices can be accessed by 8086/8088?
+  4) What is meant pipelined execution in general?
+  5) Draw the block diagram of a computer system showing address, data and
+  control Bus.
+
+B.  Review questions:
+  1) What is the difference between the data bus of 8086 and 8088? Sketch the
+  logical and physical memory for the 8086 and 8088.
+  2) State the address bus and data bus for thee following processor :
+  i. 8086  ii. 8088
+  3) What is the function of the control bus?
+  4) Illustrate, with drawing only, the basic internal architecture of the 8086/8088
+  microprocessors.
+
+C.  Answer the following questions:
+  Given an (16KB) RAM, starting from the address 0000h
+  1) How many address line does it require? Find its highest address?
+  2) The contents of memory location B00H are FFH and those at B01 are 00H.
+  What is the word stored at the address B00H?
+  3) How many double words 00567CFFH will be stored in memory starting at
+  address 0A00H?
+
+D. List the four general-purpose data registers. Explain their primary functions.
+
+E.  List the 8086/8088 internal registers used for memory segmentation.
+
+  Page 1 of 2
+
+  Information Technology Department
+ ‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+ F.  State whether the following statements are right or wrong and correct the
+  wrong one:
+  1) The physical memory organization of the 8086 allows the transfer of 2 bytes in
+  one operation while the 8088 can only transfer one byte in an operation.
+  2) The prefetch queue in a LIFO memory of 2byte wide queue and 3 locations deep
+  in the 8086 while it is one byte wide and 4 location deep in 8088.
+  3) In the flag register, if TF=0 then the 8086/8088 microprocessor operates in the
+  normal mode.
+  4) The address bus, data bus and the control bus can be bidirectional.
+  5) The BIU needs IP register to operate.
+  6) If the number of ones of an operation is odd, then P flag =0.
+
+G. Give and operation example which results in Over flow flag=1.
+
+H. Explain the function of flag (CF, PF, AF, ZF, SF, TF).
+
+I.  Explain, Show how FR is affected by add two numbers:
+  1) (A5H, 77H)
+  2) (38H, 2FH)
+
+J.  Show how the flag register is affected by
+  MOV AX,94C2H
+  MOV BX, 323EH
+  ADD AX, BX
+  MOV DX, AX
+  MOV CX, DX
+
+  ……BEST WISHES……
+
+  Page 2 of 2

@@ -1,0 +1,133 @@
+‫جامعة برج العرب التكنولوجية‬
+  BORG AL ARAB TECHNOLOGICAL UNIVERSIT Y
+
+  ‫كلية تكنولوجيا الصناعة والطاقة‬
+  Faculty of Industrial and Energy Technology
+
+  Information Technology Department  3rd Year
+
+  COURSE  SEMESTER
+  Data Communications  1st Term 2026/2027
+
+  LECTURER  T E A C H I N G A S S I S TA N T
+  Dr. Maha Fathi  Eng. Ahmed Sultan
+  ‫ مها فتحي‬.‫د‬
+
+  TUTORIAL 2
+
+  Introduction to Data Communications
+  SHEET (2)
+
+  Circle the correct answer choice for each question.
+
+Student name  Student ID  Group
+
+  Which topology uses a single cable to connect multiple devices?
+  A  Star  B  Bus
+
+  C  Ring  D  Mesh
+
+  In which topology do data packets pass in a circular path?
+  A  Star  B  Bus
+
+  C  Ring  D  Mesh
+
+  3  The topology commonly used in LAN buildings is:
+  A  Star  B  Bus
+
+  C  Ring  D  Hybrid
+
+  Mesh topology is a combination of:
+  A  Star and Ring  B  Star and Bus
+
+  C  Ring and Bus  D  Tree and Star
+
+  Analog data refers to information that is:
+  A  Continuous  B  Discrete  C  Random
+
+  Digital data refers to information that has:
+  A  Infinite values  B  Continuous states
+
+  C  Discrete states  D  No values
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Tutorial 2 · Sheet (2)  Page 1 of 3
+
+  ‫جامعة برج العرب التكنولوجية‬  3rd Year
+  INFORMATION TECHNOLOGY DEPARTMENT  Tutorial 2 · Sheet (2)
+
+QUESTIONS CONTINUED
+
+  To be transmitted, data must be transformed into:
+  A  Sound waves  B  Electromagnetic signals
+
+  C  Binary codes  D  Mechanical energy
+
+  Analog signals can have:
+  A  Only 2 values  B  Limited values
+
+  C  Infinite number of values  D  No value
+
+  Digital signals have:
+  A  Continuous range of values  B  Infinite values
+
+  C  Limited number of values  D  Random values
+
+  In data communications, we commonly use:
+  A  Non-periodic analog and periodic digital
+
+  B  Periodic analog and non-periodic digital
+
+  C  Random signals
+
+  D  Static waves
+
+  A simple periodic analog signal (sine wave) can be decomposed into:
+  A  Multiple sine waves  B  No simpler signals
+
+  C  Random components  D  Harmonics
+
+ 12  The relationship between frequency and period is that they are:
+  A  Independent  B  Equal
+
+  C  Inverses of each other  D  Proportional
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Introduction to Data Communications  Page 2 of 3
+
+  ‫جامعة برج العرب التكنولوجية‬  3rd Year
+  INFORMATION TECHNOLOGY DEPARTMENT  Tutorial 2 · Sheet (2)
+
+QUESTIONS CONTINUED
+
+  Frequency is defined as the rate of change with respect to:
+  A  Voltage  B  Time
+
+  C  Distance  D  Amplitude
+
+  If a signal does not change with time, its frequency is:
+  A  Infinite  B  Zero
+
+  C  High  D  Medium
+
+  Phase describes the position of a waveform relative to:
+  A  Frequency  B  Amplitude
+
+  C  Time 0  D  Bandwidth
+
+  One complete cycle of a wave equals:
+  A  90°  B  180°
+
+  C  270°  D  360°
+
+  The bandwidth of a composite signal is the difference between:
+  A  Lowest and average frequency  B  Highest and lowest frequencies
+
+  C  Highest and median frequency  D  None
+
+  A signal composed of 100, 300, 500, 700, and 900 Hz frequencies has a bandwidth of:
+  A  800 Hz  B  900 Hz
+
+  C  1000 Hz  D  700 Hz
+
+  GOOD LUCK
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Introduction to Data Communications  Page 3 of 3

@@ -1,0 +1,286 @@
+Introduction to Communications
+  and Networking
+  (Networks Administration
+
+Outline
+  Brief history
+   Communications, and the Internet
+  Data Communications Networks
+   Network components, network types
+  Network Models
+   OSI model, Internet model, Layers
+  Network Standards
+   Standards making, common standards
+  Future Trends
+   Pervasive networking, integration of voice, video, and data, new
+  information services
+
+  1-2
+
+Collapsing Information Delay
+  Electronic  sped up the rate of
+  communications  transmission of information,
+telegraph
+
+  1850  1900  1950  2004
+
+ Information took  Information  huge quantities of
+ days or weeks to  transmitted in  information
+ be transmitted  minutes or hours  transmitted in a
+  fraction of a second.
+
+  growth of telecommunications and  globalization
+  especially computer networks  phenomenon
+  (WWW)
+
+  1-3
+
+Three Faces of Networking
+  Fundamental concepts of networking
+   How data moves from one computer to another over a network
+   Theories of how network operate
+
+  Technologies in use today
+   How theories are implemented, specific products
+   How do they work, their use, applications
+
+  Management of networking technologies
+   Security
+   Network Design
+   Managing the network
+
+  1-4
+
+Network Types (based on Scale)
+ Local Area Networks (LANs) - room, building
+   a group of PCs that share a circuit.
+
+ Wide Area Networks (WANs) - (> few 10 kms)
+   Same as MAN except wider scale
+
+  1-5
+
+Components of a Local Area Network
+  To other networks
+  (e.g., Internet)
+ Servers  Router
+
+ File
+  HUB
+ Server
+
+ Web  Client
+ Server  Computers
+  Circuits
+
+ Print  Printer
+ Server
+
+  1-6
+
+Intranet vs. Extranet
+  Both are private networks, unlike the Internet,
+  which is publicly accessible.
+  Intranet
+   INside the organization
+   A LAN that uses the Internet technologies
+   Open only those inside the organization
+   Example:  insurance related information provided to employees
+  over an intranet
+  Extranet
+    EXTended access outside the organization
+   A LAN that uses the Internet technologies
+   Open only those invited users outside the organization
+   Accessible through the Internet
+   Example: Suppliers and customers accessing inventory
+  information in a company over an extranet
+  1-7
+
+ Intranet vs. Extranet
+   Intranet
+   A LAN that uses the Internet technologies
+   Open only those inside the organization
+   Example:  insurance related information provided to employees
+  over an intranet
+   Extranet
+   A LAN that uses the Internet technologies
+   Open only those invited users outside the organization
+   Accessible through the Internet
+   Example: Suppliers and customers accessing inventory
+  information in a company over an extranet
+
+Used for  internal communication and resource sharing  secure communication & resource sharing with
+  1-8  authorized external users
+
+Intranet vs. Extranet
+
+  Both are private networks, unlike the
+  Internet, which is publicly accessible.
+
+ Intranet or Extranet
+ •A hospital's internal employee portal → …………..…….
+ •A hospital portal where an authorized insurance company can
+ access specific patient/claims information → ………………….
+
+  1-9
+
+  Intranet vs. Extranet
+
+Exercise:
+Complelet using Internet, Intranet, or Extranet for each case:
+1. Employees of a company use a private website to access internal HR
+  documents.
+2. A customer uses Google to search for information.
+3. A company gives one of its suppliers access to a specific part of its
+  internal system.
+4. University employees access internal policies through a private portal.
+5. Anyone can access a public news website.
+6. A manufacturer allows its distributors to check product availability
+  through a secure portal.
+7. Employees share files and announcements through the company's
+  internal network.
+8. A student uses Wikipedia to research a topic.
+
+  1 - 10
+
+Implementation of Communications
+Functions
+  Applications  Applications  Single layer
+  implementation
+  OS  OS
+
+Applications  Applications
+  Multi layer
+  implementation
+  OS  OS  -Breaking down into
+  smaller components
+  -Easier to implement
+
+  1 - 11
+
+Multi-layer Network Models
+ The two most important such network models: OSI and
+  Internet
+ Open Systems Interconnection Model
+   Created by International Standards Organization (ISO) as a
+  framework for computer network standards in 1984
+   Based on 7 layers
+  Internet Model
+   Created by DARPA originally in early 70’s
+   Developed to solve to the problem of internetworking
+   Based on 5 layers
+   Based on Transmission Control Protocol/ Internet Protocol
+  (TCP/IP) suite
+
+  1 - 12
+
+  7-Layer Model of OSI
+Physical DataLink Network Transport Session Presentation Application
+  Please Do Not Touch Steve’s Pet Alligator
+
+    Application Layer
+   set of utilities used by application programs
+
+    Presentation Layer
+   formats data for presentation to the user
+   provides data interfaces, data compression and translation
+  between different data formats
+    Session Layer
+   initiates, maintains and terminates each logical session between
+  sender and receiver
+
+  1 - 13
+
+7-Layer Model of OSI
+  Transport Layer
+   deals with end-to-end issues such as segmenting the message
+  for network transport, and maintaining the logical connections
+  between sender and receiver
+  Network Layer
+   responsible for making routing decisions
+  Data Link Layer
+   deals with message delineation, error control and network
+  medium access control
+  Physical Layer
+   defines how individual bits are formatted to be transmitted
+  through the network
+
+  1 - 14
+
+Internet’s 5-Layer Model
+  Physical DataLink Network Transport Application
+  Please Do Not Touch Alligator
+  Application Layer
+   used by application program
+  Transport Layer
+   responsible for establishing end-to-end connections, translates
+  domain names into numeric addresses and segments messages
+ Network Layer - same as in OSI model
+ Data Link Layer - same as in OSI model
+ Physical Layer - same as in OSI model
+
+  1 - 15
+
+Comparison of Network Models
+
+  1 - 16
+
+Message Transmission Using Layers
+  sender  receiver
+
+  Applications  Applications
+
+A receiving layer
+wraps incoming
+message with an
+envelope  A receiving layer
+  removes the
+ • Adds layer
+  layer related
+  related
+  envelope and
+  addressing
+  forwards the
+  information
+  message up
+
+  1 - 17
+
+Protocols
+
+ Used by Network model layers
+ Sets of rules to define how to
+ communicate at each layer and how to
+ interface with adjacent layers
+  Layer N+1  Layer N+1
+
+  Layer N  Layer N
+
+  Layer N-1  Layer N-1
+
+  sender  receiver
+
+  1 - 18
+
+Message Transmission Example
+
+  1 - 19
+
+Some Data Comm. Standards
+  Layer  Common Standards
+  HTTP, HTML (Web)
+  5. Application layer  MPEG, H.323 (audio/video)
+  IMAP, POP (e-mail)
+  4. Transport layer  TCP (Internet)
+  SPX (Novell LANs)
+  3. Network layer  IP (Internet)
+  IPX (Novell LANs)
+  Ethernet (LAN)
+  2. Data link layer  Frame Relay (WAN)
+  PPP (dial-up via modem for
+  MAN)
+  RS-232c  cable (LAN)
+  1. Physical layer  Category 5 twisted pair (LAN)
+  V.92 (56 kbps modem)
+
+  1 - 20

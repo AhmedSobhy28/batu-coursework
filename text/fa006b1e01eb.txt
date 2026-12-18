@@ -1,0 +1,177 @@
+Windows Server · Networking Services
+
+DHCP Server in Windows Server
+Understanding, Configuring & Managing DHCP Services
+
+1. Introduction to DHCP
+DHCP (Dynamic Host Configuration Protocol) is a network protocol that automatically assigns IP
+configuration to devices on a network.
+
+  DHCP provides  Why we need it
+  IP Address  Less manual configuration
+  Subnet Mask  Avoids IP address conflicts
+  Default Gateway  Central IP management
+  DNS Server  Easier administration
+  DNS Domain Name  New devices configure themselves
+  Lease Duration
+
+2. How DHCP Works: DORA
+ 1. Discover  2. Offer  3. Request  4. Acknowledge
+ Client searches for a  DHCP Server offers an  Client requests the  Server confirms the IP
+ DHCP Server.  available IP Address.  offered IP Address.  assignment.
+
+Ports: DHCP Server uses UDP 67 · DHCP Client uses UDP 68
+
+3. DHCP Components
+Component  Meaning and example
+
+DHCP Server  Server that hands out IP addresses and network settings.
+
+Scope  Range of leasable addresses. Example: 192.168.1.50 to
+  192.168.1.200, mask 255.255.255.0.
+
+Exclusion Range  Addresses never leased automatically. Example:
+  192.168.1.50 to 192.168.1.60.
+
+Reservation  Fixed IP for one device, set by MAC. Example: printer 00-
+  15-5D-12-34-56 gets 192.168.1.100.
+
+Lease Duration  How long a device may use its address before it must
+  renew.
+
+4. Installing the DHCP Server Role
+  Requirements  Installation steps
+  Windows Server 2019 / 2022 / 2025  Server Manager, then Manage, then Add Roles
+  Administrator account  and Features
+  Static IP on the server  Role-based or feature-based installation
+  Network adapter  Select the target server
+  Active Directory domain (in domain environments)  Select DHCP Server and Add Features
+  Click Next, then Install
+  Complete the DHCP Post-Install Configuration
+
+Authorization: in an Active Directory domain, authorize the DHCP server in AD before it can serve clients.
+
+5. Creating a DHCP Scope
+Example: a company with 100 computers that need IP addresses automatically.
+
+  Network values  Scope steps
+  Network ID: 192.168.1.0  Open DHCP console, right-click IPv4, New Scope
+  Subnet Mask: 255.255.255.0  Enter scope name
+  DHCP Server: 192.168.1.10  Enter start and end IP, set subnet mask
+  Gateway: 192.168.1.1  Add exclusion range if needed
+  DNS Server: 192.168.1.10  Set lease duration
+  Range: 192.168.1.50 to .200  Configure DHCP options
+  Activate the scope
+
+6. Configuring DHCP Options
+Settings sent to clients together with the IP address.
+
+ Option  Function  Example
+
+ 003 Router  Default Gateway  192.168.1.1
+
+ 006 DNS Servers  DNS Server address  192.168.1.10
+
+ 015 DNS Domain Name  Domain name  ctu.local
+
+ 042 NTP Servers  Time server  -
+
+7. DHCP Reservation
+A reservation makes sure one device always receives the same IP address, matched by its MAC address.
+
+  Example: network printer  Steps
+  Device: Printer  Open DHCP console, expand IPv4, select the scope
+  MAC: 00-15-5D-12-34-56  Right-click Reservations, New Reservation
+  Reserved IP: 192.168.1.100  Enter name, IP address and MAC address
+  Select DHCP reservation type
+  Click Add
+
+8. DHCP Lease Management
+ Creation  Renewal  Expiration  Release
+ Client gets a lease  Client extends the lease  Lease ends if it is not  Client hands the
+ through DORA.  before it ends.  renewed.  address back.
+
+Command  What it does
+
+ipconfig /all  Show all network settings
+
+ipconfig /release  Release the current IP address
+
+ipconfig /renew  Request a new or renewed IP address
+
+ipconfig /flushdns  Clear the DNS cache (not a DHCP release)
+
+9. DHCP Failover
+Failover lets a second DHCP server share the job of leasing addresses, so the service keeps running if
+one server goes down.
+
+  Load Balance  Hot Standby
+  Both servers share DHCP requests.  One primary server serves clients. A standby server
+  takes over if the primary fails.
+
+10. DHCP Relay Agent
+Problem: clients on other subnets cannot reach a DHCP server that sits in a different network. A relay agent
+carries DHCP messages between subnets.
+
+  Example network  Where to run it
+  VLAN 10: 192.168.10.0/24  On a Layer 3 router or Layer 3 switch, depending on the
+  VLAN 20: 192.168.20.0/24  network design.
+  DHCP Server: 192.168.1.10
+
+11. DHCP Troubleshooting
+ Problem  Possible solution
+
+ Client gets 169.254.x.x  Check DHCP service and network connectivity
+
+ No IP address  Check scope activation and available addresses
+
+ Wrong gateway  Check Option 003
+
+ Wrong DNS  Check Option 006
+
+ Server not responding  Check service, firewall and connectivity
+
+ IP conflict  Check reservations, static IPs and DHCP configuration
+
+APIPA: when a Windows client cannot get an address from DHCP, it may self-assign 169.254.0.1 to 169.254.255.254.
+
+12. Useful PowerShell Commands
+Task  Command
+
+Install DHCP role  Install-WindowsFeature DHCP -IncludeManagementTools
+
+List DHCP servers  Get-DhcpServerInDC
+
+List scopes  Get-DhcpServerv4Scope
+
+List leases  Get-DhcpServerv4Lease -ScopeId 192.168.1.0
+
+Create scope  Add-DhcpServerv4Scope -Name "CTU Network" -StartRange
+  192.168.1.50 -EndRange 192.168.1.200 -SubnetMask 255.255.255.0 -
+  State Active
+
+Set DNS option  Set-DhcpServerv4OptionValue -ScopeId 192.168.1.0 -DnsServer
+  192.168.1.10
+
+13. Practical Lab: Build Your Own DHCP Server
+Objective: create a DHCP server and lease IP addresses to client machines on a local network.
+
+  Scenario  Tasks
+  1 Windows Server  Set a static IP on the server
+  2 Windows Client machines  Install the DHCP role, authorize if domain-joined
+  1 Virtual network  Create a scope: range, gateway, DNS
+  Activate the scope
+  Expected result: each client gets an IP automatically and
+  Connect the clients
+  appears in Address Leases.
+  Test with ipconfig /renew
+  Check the leases
+  Create a reservation for one client
+
+14. Summary: What Should You Remember?
+You should be able to  And also
+  Explain DHCP and why it matters  Configure DHCP options
+  Explain the DORA process  Manage DHCP leases
+  Define Scope, Exclusion, Reservation, Lease  Describe Failover and Relay Agent
+  Install the DHCP role  Troubleshoot DHCP problems
+  Create and configure scopes  Manage DHCP with PowerShell

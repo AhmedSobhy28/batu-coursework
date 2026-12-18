@@ -1,0 +1,90 @@
+Course: JAVA (2)  Lecturer: Dr. Mohammed AbdelFattah
+Semester: 1st term 2026/2027.  Assistants: Engs. / Osama El-Samadony, Mostafa El-Mansy, Mohammed Osama,
+  Mohammed Saeed, Hazem Hamdy, Mena-Allah, Mariem Fathy, Youssef Mohammed,
+  Mohammed Adel, AbdelRahman Ibrahim
+  Tutorial: Sheet 6
+
+🧩 Part A – True or False
+  1. Swing is a part of the javax.swing package in Java. ( ___ )
+
+  2. Every Swing component must be placed inside a container such as JFrame. ( ___ )
+
+  3. JFrame is a subclass of JComponent. ( ___ )
+
+  4. JOptionPane is used for creating menus in Java Swing. ( ___ )
+
+  5. The setVisible(true) method is used to display a GUI window on the screen. ( ___ )
+
+  6. JDBC stands for Java Database Connectivity. ( ___ )
+
+  7. ODBC is platform-independent while JDBC is platform-dependent. ( ___ )
+
+  8. A Connection object in JDBC is used to execute SQL queries directly. ( ___ )
+
+  9. To connect a Java GUI with a Microsoft Access database, an ODBC data source can be used. ( ___ )
+
+  10. The executeUpdate() method in JDBC is used for INSERT, UPDATE, and DELETE queries. ( ___ )
+
+  P a g e 1 of 3
+
+🧠 Part B – Multiple Choice Questions
+  1. Which class is the top-level container for Swing applications?
+  a) JPanel  b) JFrame  c) JButton  d) JLabel
+
+  2. Which package must be imported to use Swing components?
+  a) java.awt.*  b) java.swing.*  c) javax.swing.*  d) swing.java.*
+
+  3. Which method is used to close a JFrame window when the user clicks the close button?
+  a) setCloseOperation()  b) exitOnClose()
+  c) setDefaultCloseOperation()  d) dispose()
+
+  4. What does the JOptionPane.showMessageDialog() method do?
+  a) Displays a simple dialog box with a message b) Opens a new JFrame
+  c) Creates a text input area  d) Connects to a database
+
+  5. Which of the following is not a Swing component?
+  a) JButton  b) JLabel  c) JTextField  d) Frame
+
+  6. JDBC drivers are used for:
+  a) Sending data over the internet  b) Connecting Java applications to databases
+  c) Designing GUI windows  d) Managing threads
+
+  7. Which method is used to execute a SQL SELECT query in JDBC?
+  a) executeQuery()  b) executeSelect()  c) executeData()  d) runQuery()
+
+  8. What is the role of ResultSet in JDBC?
+  a) It holds the result of a SQL query.  b) It connects to the database.
+  c) It creates the SQL command.  d) It closes the connection.
+
+  9. Which statement about ODBC and JDBC is correct?
+  a) ODBC is Java-based; JDBC is not.  b) JDBC is Java-based; ODBC is not.
+  c) Both are database systems.  d) ODBC and JDBC are the same.
+
+  10. To connect Java with an Access database using JDBC-ODBC Bridge, you must:
+  a) Install MySQL Connector  b) Create an ODBC Data Source (DSN)
+  c) Use Oracle Driver  d) Use SQLite driver
+
+  P a g e 2 of 3
+
+💻 Part C – Programming Tasks
+  Write short programs or code snippets for the following:
+
+  1. Simple JFrame Window:
+  Create a JFrame with a title “Student Form” and set its size to 400×300 pixels.
+
+  2. JOptionPane Example:
+  Show a dialog box that displays the message “Record Saved Successfully”.
+
+  3. Insert Record to Access DB:
+  Write a JDBC code snippet to insert a student record (Name, ID) into an Access
+  database.
+
+  4. Retrieve Records:
+  Write a program to connect to an Access DB and print all student names from a table
+  named Students.
+
+  5. Update or Delete Record:
+
+  Write a program that updates a student’s grade in the database where the ID matches.
+
+  P a g e 3 of 3

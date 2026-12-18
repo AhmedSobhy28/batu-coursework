@@ -1,0 +1,72 @@
+CA Tutorial 1 & 2
+  st
+2026-2027 1 term
+
+1. What does computer  5. What is one objective of the
+architecture involve?  course mentioned in the
+A. Logic  document?
+B. Physical Components  A. Explain computer arithmetic
+C. Data storage  hardware blocks
+D. Control  B. Design video games
+2. What is one of the basic  C. Create mobile applications
+functions a computer can  D. Develop web pages
+perform?
+A. Data processing
+B. Data encryption
+C. Data visualization
+D. Data analysis
+3. What is the purpose of the control
+unit in a computer?
+A. To manage the computer's
+resources
+B. To store data
+C. To process data
+D. To communicate with peripherals
+4. What is the IBM System/370
+architecture known for?
+A. Being introduced in 1970
+B. Being the first computer
+C. Having no upgrade options
+D. Being a personal computer
+
+Questions:
+1. What are the four basic functions that a
+computer can perform?
+
+2. What is the significance of the IBM
+System/370 architecture introduced in 1970?
+
+3. Explain the difference between computer
+architecture and computer organization.
+
+1.1 What is the distinction between computer organization and computer architecture?
+Computer architecture: The features of a computer visible to the programmer, such as the
+instruction set and addressing methods.
+
+Computer organization: How the hardware components implement the architecture, including
+circuits, control signals, and connections.
+
+1.2 What is the distinction between computer structure and computer function?
+Computer structure: How the components of a computer are interconnected.
+
+Computer function: The operation performed by a component or by the computer as a whole.
+
+1.3 What are the four main functions of a computer?
+  Data processing: Performing operations on data.
+  Data storage: Storing data and instructions.
+  Data movement: Transferring data between the computer and external devices or between
+  systems.
+  Control: Coordinating computer operations.
+
+1.4 List and briefly define the main structural components of a computer.
+  Processor (CPU): Executes instructions and controls operations.
+  Main memory: Stores programs and data currently in use.
+  Input/Output (I/O): Transfers data between the computer and external devices.
+  System bus: Connects the processor, memory, and I/O components and carries information
+  between them.
+
+1.5 List and briefly define the main structural components of a processor.
+  Control Unit (CU): Directs and coordinates processor operations.
+  Arithmetic and Logic Unit (ALU): Performs arithmetic operations and logical comparisons.
+  Registers: Small, fast storage locations inside the processor that hold data, instructions, and
+  intermediate results.

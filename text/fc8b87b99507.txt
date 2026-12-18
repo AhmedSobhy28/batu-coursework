@@ -1,0 +1,253 @@
+Lecture (4)
+" Data Communication”
+
+  Lecture (4)
+  " Data Communication”
+
+  Data and Signals
+
+Presented by : Dr. Maha Fathy
+
+DECOMPOSITION OF A COMPOSITE PERIODIC SIGNAL IN THE TIME AND FREQUENCY DOMAIN
+
+  DECOMPOSITION OFA COMPOSITE PERIODIC SIGNAL INTHE TIMEAND
+  FREQUENCY DOMAIN
+
+  DATA COMMUNICATION  2
+
+  Band width of the composite signal
+ndwidth of a composite signal is the difference between the
+ and the lowest frequencies contained in that signal.
+
+  The bandwidth of a composite signal is the difference between the
+  highest and the lowest frequencies contained in that signal.
+
+  DATA COMMUNICATION  3
+
+ CHARACTERISTICS OF DIGITAL SIGNAL
+
+ Levels : Distinct values (high and low).
+ Bit Length or Bit Interval :Time taken to send one bit.
+ Bit Rate :Number of bits transmitted per second.
+
+ Example:
+ A bit rate of 1000 bps (bits per second).
+
+  DATA COMMUNICATION  4
+
+  BIT LENGTH OR BIT INTERVAL (TB)
+BIT LENGTH or Bit Interval (Tb)
+
+  BIT LENGTH or Bit Interval (Tb)
+   It is the time required to send one bit.
+   It is measured in seconds.
+  BIT RATE
+   It is the number of bits transmitted in one second.
+   It is expressed as bits per second (bps).
+   Relation between bit rate and bit interval can be as follows
+
+  Bit rate = 1 / Bit interval
+  DATA COMMUNICATION  5
+
+TWO DIGITAL SIGNALS: ONE WITH TWO SIGNAL LEVELS AND THE OTHER WITH FOUR SIGNAL LEVELS
+
+  TWO DIGITAL SIGNALS:ONEWITHTWO SIGNAL LEVELS ANDTHE OTHER WITH FOUR SIGNAL LEVELS
+
+  In general,if a signal
+  has L levels then,
+  each
+  level need Log2L bits
+
+  DATA COMMUNICATION  6
+
+LEVELS
+
+  LEVELS
+
+  ❑ In general 2n levels require n bits.
+  ❑ 8 levels require three binary
+  digits, or bits; 16 levels require
+  four bits; and 256 levels require
+  eight bits.
+
+  DATA COMMUNICATION  7
+
+  TYPES OF CHANNELS:
+
+ Each composite signal has a lowest possible(minimum)
+ frequency and a highest possible (maximum) frequency.
+ From the point of view of transmission,there are two types
+ of channels:
+  Low pass Channel
+
+  Band pass channel
+
+  DATA COMMUNICATION  8
+
+  TYPES OF CHANNELS:
+Low pass Channel
+
+  Low pass Channel
+   This channel has the lowest frequency as ‗0‘ and highest frequency as
+  some non-zero frequency ‗f1‘.
+   This channel can pass all the frequencies in the range 0 to f1.
+
+  Band pass channel
+   This channel has the lowest frequency as some non-zero frequency
+  ‗f1‘ and highest frequency as some non-zero frequency ‗f2‘.
+   This channel can pass all the frequencies in the range f1 to f2.
+  DATA COMMUNICATION  9
+
+TYPES OF THE CHANNELS:
+
+  TYPES OF THE CHANNELS:
+  Low pass Channel :
+
+  DATA COMMUNICATION  10
+
+ASS CHANNEL WITH WIDE BANDWIDTH
+
+  LOW-PASS CHANNELWITH WIDE BANDWIDTH
+   Definition: A low-pass channel allows signals with frequencies
+  below a certain cutoff frequency to pass while attenuating higher
+  frequencies. A wide bandwidth means the cutoff frequency is
+  relatively high.
+   Example:
+   Application: Audio processing or telecommunications where
+  high-quality audio or complex waveforms are transmitted.
+   Bandwidth: For instance, a low-pass filter with a cutoff
+  frequency of 20 kHz can transmit audio signals effectively,
+  covering the full range of human hearing (20 Hz to 20 kHz).
+  DATA COMMUNICATION  11
+
+LOW-PASS CHANNELWITH LOW BANDWIDTH
+ Definition:A low-pass channel with low bandwidth has a low
+ cutoff frequency, meaning it allows only lower frequencies to pass
+ while significantly attenuating higher frequencies.
+ Example:
+ Application:Simple control systems where only slow-changing
+  signals are relevant.
+ Bandwidth:A low-pass filter with a cutoff frequency of 1 kHz
+  will only allow signals below that frequency to pass,which is
+  suitable for monitoring slow temperature changes but not for
+  high-frequency signals like audio.
+  DATA COMMUNICATION  12
+
+ TRANSMISSION OF DIGITAL SIGNAL
+
+ Digital signal can be transmitted in the following two ways:
+ o BasebandTransmission
+
+  o Broad bandTransmission
+
+  DATA COMMUNICATION  13
+
+BASEBAND TRANSMISSION
+
+  BASEBANDTRANSMISSION
+   The signal is transmitted without making any change to it
+  (ie.Without modulation)
+
+   In baseband transmission, the bandwidth of the signal to be
+  transmitted has to be less than the bandwidth of the channel.
+
+  DATA COMMUNICATION  14
+
+Note
+
+If the available channel is a bandpass channel, we cannot
+  send the digital signal directly to the channel;
+  we need to convert the digital signal to an analog signal
+  (modulation) before transmission.
+
+  3.23
+
+BANDWIDTH IN DIGITAL
+
+  BANDWIDTH IN DIGITAL
+
+   What is Bandwidth?The maximum rate at which data can
+  be transferred over a network connection in a given time
+  period.
+   Unit of Measurement:Typically measured in bits per
+  second (bps),kilobits per second (kbps),megabits per
+  second (Mbps),or gigabits per second (Gbps).
+
+  DATA COMMUNICATION  16
+
+ BANDWIDTH VS.THROUGHPUT
+
+ Bandwidth:
+  The maximum possible data transfer rate.
+ Throughput:
+  The actual rate of data transfer achieved in practice.
+ Example:
+  A network may have a bandwidth of 100 Mbps but only achieve a
+  throughput of 80 Mbps due to overhead and network congestion.
+  DATA COMMUNICATION  17
+
+Example
+
+ A network with bandwidth of 10 Mbps can pass only an
+ average of 12,000 frames per minute with each frame
+ carrying an average of 10,000 bits. What is the throughput
+ of this network?
+
+  The throughput is almost one-fifth of the
+  bandwidth in this case.How!!! See next slide
+
+  DATA COMMUNICATION  18
+
+ ATTENUATION
+
+ Definition:
+  The loss of signal strength as it travels through a medium.
+ Factors Influencing Attenuation:
+  Distance,medium type (copper,fiber optics),frequency of the
+  signal.
+ Example:
+  A long-distance telephone call may have reduced audio quality
+  due to attenuation.
+  DATA COMMUNICATION  20
+
+ATTENUATION
+
+  ATTENUATION
+
+  DATA COMMUNICATION  21
+
+ATTENUATION EXPRESSION
+
+  DATA COMMUNICATION  22
+
+ATTENUATION EXAMPLE
+
+  ATTENUATION EXAMPLE
+  Suppose a signal travels through a transmission
+  medium and its power is reduced to one-half. This
+  means that P2 is (1/2)P1. In this case, the
+  attenuation (loss of power) can be calculated as
+
+  DATA COMMUNICATION  23
+
+A signal travels through an amplifier, and its power is increased 10 times. This means that P2 = 10P1 . In this case, the amplification (gain of power) can be calculated as
+
+  A signal travels through an amplifier, and its power
+  is increased 10 times. This means that P2 = 10P1 . In
+  this case, the amplification (gain of power) can be
+  calculated as
+
+  DATA COMMUNICATION  25
+
+DATA COMMUNICATION  26
+
+Question Of the Lecture!! Think!!
+
+  What is modulation? And its advantages in
+  communication system.
+
+  Thank you!
+
+  Thank you!
+
+10/19/2025  DATA COMMUNICATION  28

@@ -1,0 +1,102 @@
+Networks Administration • Study & Reference Guide
+
+  Lecture 4 Tutorial: Network & Transport Layers
+  Addressing, Name Resolution (DNS & Cache.DNS), And Address Resolution (ARP)
+
+1. Layered Context & Protocol Data Units (PDUs)
+In a TCP/IP network stack, applications communicate using human-readable names,
+whereas network interfaces move bits and frames across physical and logical links. The
+Transport Layer packages data into segments (managing end-to-end delivery and
+reliability), the Network Layer encapsulates segments into packets with logical IP
+addresses for path selection across networks, and the Data Link Layer frames packets with
+physical MAC addresses for local delivery.
+   Network Layer (Layer 3 — Packets): Assigns unique logical host addresses
+  (IPv4 or IPv6), separates network and host portions via subnet masks so routers
+  can group destinations by network, selects paths across hops, and performs
+  encapsulation on send / decapsulation on receive.
+   Data Link Layer (Layer 2 — Frames): Handles physical MAC addressing and
+  local framing across a broadcast domain or subnet.
+   Essential Host TCP/IP Parameters: A host needs its own IP address, subnet
+  mask (to test local vs. remote subnet), default gateway IP (to reach remote
+  subnets), DNS server IP(s) (to resolve names), and optional DHCP lease settings.
+  
+2. Name Resolution: Hosts File, DNS Hierarchy & Query Types
+Name resolution translates hostnames or domain names (such as www.indiana.edu) into
+IP addresses. DNS resolves hostnames/domain names—not full URLs that include
+schemes, paths, or query strings—using a hierarchical, distributed database of name
+servers.
+   Local Check First (Memory Cache & hosts File): When an application needs an
+  IP address for a hostname, the client first checks its volatile memory DNS cache
+  (and local hosts file). If a valid, unexpired entry exists, it uses that IP immediately
+  without sending a DNS query.
+   DNS Hierarchy Levels: Root domain (.) at the top -> Top-Level Domains (TLDs
+  such as .com, .edu, .org, .net, .gov, .mil, .arpa, and country codes like .eg) ->
+  Second-level domains and subdomains/hosts.
+   Recursive Query: The client asks a recursive resolver (such as a local or ISP DNS
+  server) to take full responsibility for finding the final answer or definitive error (such
+  as NXDOMAIN), querying upstream servers on the client's behalf if not cached.
+   Iterative Query: A queried DNS server returns the best answer it currently has—
+  either the requested record or a referral (name and IP of the next server closer to
+  the authoritative answer)—leaving the querying resolver to follow up.
+   Inverse (Reverse) Query / Lookup: Resolves an IP address back to a hostname
+  using PTR records in reverse lookup zones rather than scanning all forward
+  domains.
+
+  Networks Administration | Lecture 4 Tutorial
+
+ Record
+  Full Name  Role in DNS
+ Type
+
+ A  Address Mapping  Maps a hostname to an IPv4 address.
+ AAAA  IPv6 Address  Maps a hostname to an IPv6 address.
+
+ NS  Name Server  Identifies authoritative name servers delegated
+  for a zone.
+
+ PTR  Pointer  Maps an IP address back to a hostname in
+  reverse lookups.
+ MX  Mail Exchanger  Specifies the mail server responsible for
+  receiving email for a domain.
+
+ SRV  Service Location  Specifies locations/ports for communication
+  services and protocols.
+
+ SOA  Start of Authority  Appears at the start of a zone file with zone
+  administration metadata and serial number.
+
+3. cache.DNS (Root Hints), Memory Cache & TTL
+
+  Key Teaching Rule: Startup File vs. Volatile Memory Cache
+  cache.DNS is a static root-hints file providing initial names and IP addresses of root
+  name servers at startup so the DNS server knows where to begin looking up
+  external names.
+  Dynamically resolved query answers are stored in volatile RAM (memory cache)—
+  not written back into cache.DNS or another regular file during normal operation—
+  and expire when their Time to Live (TTL) reaches zero.
+
+  Four Columns of a Resource Record: Name (owner name, such as '.' for the
+  root zone or 'a.root-servers.net.'), TTL (lifetime in seconds, such as 3600000
+  seconds ≈ 41.67 days), Class ('IN' for Internet), and Type + RDATA (record type
+  like NS or A followed by the server name or IPv4 glue address).
+   Why Glue Records Matter: When a record lists a name server inside a delegated
+  domain, an accompanying A record supplies its IP address so the resolver can
+  contact it without a circular lookup.
+4. Address Resolution (ARP) & Packet Forwarding
+Once the destination IP address is known, the sending host must determine the
+destination MAC address for the local Ethernet frame. Because routers do not forward
+Layer 2 broadcasts across subnets, ARP operates strictly within the local broadcast
+domain.
+   Step 1 & Step 2 — ARP Cache & Subnet Check: The sender checks its local
+  ARP cache in memory, then applies its subnet mask to compare whether the
+  destination IP is on the same subnet or a remote network.
+
+  Networks Administration | Lecture 4 Tutorial
+
+  Case A — Same Subnet: The sender broadcasts an ARP Request to
+  FF:FF:FF:FF:FF:FF asking for the target host's MAC address; the target host replies
+  with its MAC address.
+  Case B — Remote Network: The sender uses ARP to resolve the MAC address of
+  its default gateway (router), puts the gateway MAC in the Ethernet frame header
+  while keeping the final destination IP in the IP packet header, and lets each hop
+  forward along the path.

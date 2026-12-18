@@ -1,0 +1,276 @@
+Lecture
+  Data Communication
+  Network Models
+  and Applications
+
+Presented by: Dr. Maha Fathy
+
+Transmission Control Protocol / Internet
+Protocol) TCP/IP( Protocol Suite
+
+  When TCP/IP is compared to OSI, we can say that the TCP/IP protocol suite is
+  made of five layers: physical, data link, network, transport, and application.
+
+The TCP/IP Application Layer combines these three OSI layers:
+
+  Session Layer  Presentation Layer  Application Layer
+
+Layers and Addresses in TCP/IP
+
+MAC Addressing
+
+  A MAC (Media Access Control) address identifies a network interface for
+  local frame delivery.
+
+  Purpose (Layer 2)  Format (48 bits)
+
+  Ethernet switches use MAC addresses  A common MAC address has 6 bytes,
+  to forward frames within a local network  written as 12 hexadecimal digits separated
+  (LAN).  by colons.
+
+  Example MAC address  00:1A:2B:3C:4D:5E
+
+DATA COMMUNICATION | COMBINED LECTURE  06
+
+Logical (IP) Addressing
+
+  IP addresses identify interfaces for communication across networks.
+
+  IPv4  IPv6
+
+  32 bits, normally written as four  128 bits, usually written as hexadecimal
+  decimal numbers separated by dots.  groups separated by colons.
+
+  Example IPv4 address  192.168.10.25
+
+DATA COMMUNICATION | COMBINED LECTURE  05
+
+Port Addressing: Which Application?
+
+ A TCP or UDP port number identifies a communication endpoint on a host.
+
+  IP address  Transport port  Application
+
+  Illustrative destination  203.0.113.20 : 443
+
+  Service example  Common destination port  Transport
+
+  HTTPS  443  TCP; HTTP/3 uses QUIC over UDP
+
+  DNS  53  Often UDP; sometimes TCP
+
+DATA COMMUNICATION | COMBINED LECTURE  07
+
+TCP Connection: Three-Way Handshake
+
+ A TCP connection is established before application data is exchanged.
+
+  Client  Server
+  1. SYN
+
+  2. SYN + ACK
+
+  3. ACK
+
+  After the handshake, TCP can exchange data, acknowledgments, and retransmissions.
+
+DATA COMMUNICATION | COMBINED LECTURE  10
+
+Routing and the Default Gateway
+
+ A host checks the destination IP prefix and decides the next hop.
+
+  Local destination  Remote destination
+
+  192.168.10.25 → 192.168.10.50  192.168.10.25 → 203.0.113.20
+  Use the local link after resolving the  Send the frame to the default gateway’s
+  destination MAC.  MAC.
+
+  Host  Default gateway  Internet routers  Remote host
+
+DATA COMMUNICATION | COMBINED LECTURE  11
+
+TCP/IP Encapsulation: Four Data Units
+
+ Each layer adds information needed to deliver and interpret the message.
+
+  Application  Transport  IP  Link-layer
+  message  segment  packet  frame
+
+  Application: DATA
+
+  Transport: TCP Hdr | DATA
+
+  Network: IP Hdr | TCP Hdr | DATA
+
+  Data Link: MAC Hdr | IP Hdr | TCP Hdr | DATA | FCS
+
+Frame Check Sequence (FCS) at the end helps detect errors in the received frame.
+DATA COMMUNICATION | COMBINED LECTURE  12
+
+  What Happens When You Open a Website?
+
+ A browser uses several protocols to retrieve a page from a remote server.
+
+  Enter  DNS  Secure  HTTP  HTTP
+  URL  resolution  connection  request  response
+
+DNS (Domain Name System):
+DNS is a system that translates human-readable domain names (such as www.google.com PI otni )
+addresses, allowing computers to locate and communicate with servers over the Internet.
+
+HTTP (Hypertext Transfer Protocol):
+HTTP is an Application Layer protocol used for communication between web browsers and web
+servers. It defines how clients send requests for web resources and how servers respond with the
+requested content.
+  DATA COMMUNICATION | COMBINED LECTURE  04
+
+HTTP and HTTPS
+
+ Hypertext Transfer Protocol (HTTP) uses a request–response model.
+
+  Browser → Server  Server → Browser
+
+  GET /index.html  OK
+  Host: www.example.com  HTML / image / data
+
+  HTTPS = HTTP protected with TLS; it helps secure data in transit.
+
+DATA COMMUNICATION | COMBINED LECTURE  14
+
+Email: From Sender to Recipient
+
+ Email uses different services for sending, relaying, and reading messages.
+
+  Sender  SMTP  Mail  Recipient  IMAP / Web
+  mail app  submission  servers  mailbox  mail
+
+  Protocol  Typical role
+
+  SMTP  Send/relay email between clients and servers
+
+  IMAP  Access and synchronize messages stored on a server
+
+DATA COMMUNICATION | COMBINED LECTURE  15
+
+Instant Messaging and Group Chat
+
+ Messaging applications combine delivery, presence and notification services.
+
+  Messaging
+  User A  User B
+  service
+
+  Useful features  Security consideration
+
+  Message delivery acknowledgments,  End-to-end encryption is application-
+  synchronization across devices, group  dependent; do not assume every chat
+  membership, and notifications.  service provides it.
+
+DATA COMMUNICATION | COMBINED LECTURE  17
+
+Voice over IP and Video Calls
+
+ Interactive communication carries voice and video as packets over a network.
+
+ Microphone /  Encode +  Network  Jitter  Play audio /
+  camera  packetize  transport  buffer  video
+
+  Metric  Why it matters to a call
+
+  Latency  is the time delay between sending information and receiving it.
+
+  is the variation in packet delay or arrival timing.
+  Jitter  For example, audio packets may arrive with delays of 20 ms, 35 ms, and
+  15 ms instead of arriving at regular intervals
+
+  occurs when one or more transmitted packets fail to reach their
+  Packet loss
+  destination.
+DATA COMMUNICATION | COMBINED LECTURE  18
+
+Data Communication in the Cloud
+
+ Cloud services allow clients to use remote software, storage, and processing.
+
+  Laptop /  Cloud service  Database /
+  Internet
+  phone  (API / app)  storage
+
+  Benefits  Challenges
+
+  Access from many locations; elastic  Network dependency; data privacy;
+  resources; collaboration.  availability and access control.
+
+DATA COMMUNICATION | COMBINED LECTURE  20
+
+ Wi-Fi and Cellular Networks
+
+ Both connect mobile devices, but their deployment and mobility models differ.
+
+  Feature  Wi-Fi  4G / 5G cellular
+
+  Coverage  Local area: home, campus  Operator coverage areas
+
+  Infrastructure  Access point / router  Base station + mobile core
+
+  Mobility  Local roaming  Wide-area mobility / handover
+
+  Typical use  Home and enterprise LANs  Mobile broadband and IoT
+
+Many smartphones use both networks and select a suitable connection.
+
+ DATA COMMUNICATION | COMBINED LECTURE  21
+
+Internet of Things (IoT)
+
+the Internet of Things (IoT) duolc ,skrowten noitacinummoc ,srosnes woh gniwohs ,
+secived lortnoc dna rotinom ot rehtegot krow smetsys lortnoc dna ,gnitupmoc
+yllacitamotua.
+.
+  Gateway /  Cloud or  Dashboard /
+  Sensor
+  network  edge processor  control
+
+  Requirement  Reason
+
+  Energy efficiency  Small battery-powered devices may run for years
+
+  Security  Unauthorized commands or data leakage create risk
+
+  Reliability  Missed sensor data may reduce system usefulness
+
+ DATA COMMUNICATION | COMBINED LECTURE  22
+
+Network Security Basics
+
+Security protects data and systems during transmission and access.
+
+  Confidentiality  Integrity  Availability
+
+  Prevent unauthorized  Detect unauthorized  Keep services reachable.
+  reading.  changes.  Examples: redundancy,
+  Examples: encryption,  Examples: authentication  monitoring.
+  TLS.  tags, checksums.
+
+  Additional controls: access management, firewalls, updates,
+  and backups.
+
+DATA COMMUNICATION | COMBINED LECTURE  23
+
+  5G and Research Toward 6G
+
+New wireless generations target expanded connectivity and diverse use cases.
+
+  5G capabilities  IMT-2030 / 6G research
+
+  Mobile broadband, support for massive  Research directions include integrated
+  device deployments, and low-latency use  sensing, AI-related capabilities,
+  cases.  sustainability and new immersive services.
+
+  6G / IMT-2030 is a developing standards and research area,
+  not a fixed finished system.
+
+  DATA COMMUNICATION | COMBINED LECTURE  24
+
+Thank you

@@ -1,0 +1,159 @@
+CCNA – Lecture 1
+  Multiple-Choice Questions
+  30 Questions | Select one answer for each question
+Name: ____________________________________  Date: ____________________
+Instructions: Choose the one correct answer (A, B, C, or D) for each question.
+1. Which statement best defines a computer network?
+  A. A system connecting computing devices to communicate and share resources
+  B. A single computer operating without peripherals
+  C. A program used only to create documents
+  D. A storage device used to back up files
+2. Which of the following is an example of a network node?
+  A. A computer or router connected to the network
+  B. Only a copper cable
+  C. Only a communication protocol
+  D. A wall outlet without a network interface
+3. Which component provides the pathway for data to travel?
+  A. Transmission media
+  B. Operating system
+  C. Application software
+  D. Power supply
+4. What is the primary role of network protocols?
+  A. To define rules for formatting, transmitting, and receiving data
+  B. To increase cable length physically
+  C. To replace all network devices
+  D. To assign a color to each cable
+5. Which medium transmits data using pulses of light?
+  A. Fiber-optic cable
+  B. Copper cable
+  C. Coaxial cable
+  D. Wireless radio only
+6. Which medium carries data using electrical impulses?
+  A. Metal wires in cables
+  B. Glass fibers
+  C. Plastic optical fibers
+  D. Infrared light only
+7. Which cable type is commonly terminated with RJ-45 connectors and used in Ethernet LANs?
+  A. Unshielded twisted pair (UTP)
+  B. Fiber-optic cable
+  C. Coaxial antenna cable
+  D. Power cable
+8. What is the purpose of twisting pairs of wires in UTP cable?
+  A. To help protect the signal from interference
+
+  B. To convert IP addresses into MAC addresses
+  C. To provide optical transmission
+  D. To increase the number of network layers
+9. Compared with UTP, what is a characteristic of STP cable?
+  A. It offers better noise protection but is more expensive and harder to install
+  B. It uses no shielding and is always cheaper
+  C. It transmits data only through light
+  D. It does not use RJ-45 connectors
+10. Which cable wiring arrangement is used for a straight-through Ethernet cable?
+  A. The same standard, T568A or T568B, at both ends
+  B. T568A at one end and T568B at the other
+  C. No standardized wiring at either end
+  D. One end has no connector
+11. Which cable is traditionally used to connect two switches directly?
+  A. Crossover cable
+  B. Straight-through cable
+  C. Fiber patch cable only
+  D. Console cable
+12. What does ARP help a host discover?
+  A. The MAC address associated with a known IPv4 address
+  B. The domain name associated with a MAC address
+  C. The subnet mask from a website name
+  D. The public IP address of a DNS server
+13. What does DNS resolve in the example discussed in the lecture?
+  A. A domain name to an IP address
+  B. An IP address to a MAC address
+  C. A MAC address to a switch port number
+  D. A subnet mask to a cable type
+14. Which type of address is an IPv4 address?
+  A. A logical address
+  B. A hardware address
+  C. A physical cable identifier
+  D. A protocol name
+15. How long is an IPv4 address?
+  A. 32 bits
+  B. 48 bits
+  C. 64 bits
+  D. 128 bits
+16. How long is an IPv6 address?
+  A. 128 bits
+  B. 32 bits
+  C. 48 bits
+  D. 16 bits
+
+17. What is a MAC address?
+  A. A hardware address associated with a network interface
+  B. A logical address assigned only by DNS
+  C. A name used to identify a website
+  D. A routing protocol
+18. How long is a standard MAC address?
+  A. 48 bits
+  B. 32 bits
+  C. 64 bits
+  D. 128 bits
+19. Which command can be used to display IP configuration on Windows, as noted in the lecture?
+  A. ipconfig
+  B. tracert
+  C. nslookup
+  D. netstat
+20. What is the purpose of pinging 127.0.0.1?
+  A. To test the local TCP/IP stack
+  B. To discover a remote website's MAC address
+  C. To assign an IP address through DHCP
+  D. To translate a private address to a public address
+21. In the example 192.168.1.0/24, what does 192.168.1.0 represent?
+  A. The network address
+  B. The broadcast address
+  C. A public DNS address
+  D. The default gateway in every network
+22. What is the broadcast address in the example 192.168.1.0/24?
+  A. 192.168.1.255
+  B. 192.168.1.0
+  C. 192.168.0.1
+  D. 192.168.1.1
+23. What is the main role of DHCP?
+  A. To automatically assign IP addresses and network settings to devices
+  B. To translate domain names into IP addresses
+  C. To encrypt Ethernet frames
+  D. To select the best routing path
+24. What does NAT do in the context described in the lecture?
+  A. Translates between private and public IP addresses
+  B. Converts domain names into MAC addresses
+  C. Assigns MAC addresses to network cards
+  D. Detects errors in physical cables
+25. What is APIPA used for?
+  A. To let a device assign itself a temporary IP address when a DHCP server is unreachable
+  B. To assign public IP addresses to all devices
+  C. To replace DNS on the Internet
+
+  D. To configure a router's routing table
+26. Which TCP/IP model layer determines the best path through a network?
+  A. Internet
+  B. Application
+  C. Transport
+  D. Network Access
+27. Which OSI layer is responsible for routing and logical addressing?
+  A. Network (Layer 3)
+  B. Data Link (Layer 2)
+  C. Physical (Layer 1)
+  D. Presentation (Layer 6)
+28. At which OSI layer are data frames handled for node-to-node transfer?
+  A. Data Link (Layer 2)
+  B. Transport (Layer 4)
+  C. Session (Layer 5)
+  D. Application (Layer 7)
+29. Which transport protocol is described as providing reliable communication?
+  A. TCP
+  B. UDP
+  C. ARP
+  D. ICMP
+30. Which OSI layer handles data formatting, compression, and encryption/decryption according to
+the lecture?
+  A. Presentation (Layer 6)
+  B. Session (Layer 5)
+  C. Network (Layer 3)
+  D. Physical (Layer 1)

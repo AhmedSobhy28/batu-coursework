@@ -1,0 +1,93 @@
+‫جامعة برج العرب التكنولوجية‬
+  BORG AL ARAB TECHNOLOGICAL UNIVERSIT Y
+
+  ‫كلية تكنولوجيا الصناعة والطاقة‬
+  Faculty of Industrial and Energy Technology
+
+  Information Technology Department  3rd Year
+
+  COURSE  SEMESTER
+  Data Communications  1st Term 2026/2027
+
+  LECTURER  T E A C H I N G A S S I S TA N T
+  Dr. Maha Fathi  Eng. Ahmed Sultan
+  ‫ مها فتحي‬.‫د‬
+
+  TUTORIAL 4
+
+  Data Communications
+  SHEET (4)
+
+  Answer the following questions. Write your answer on the line under each question.
+
+Student name  Student ID  Group
+
+  What is the relationship between frequency and period as described in the lecture?
+
+  How do you calculate the wavelength of a wave given its speed and frequency?
+
+  What is the definition of a low-pass channel and how does it differ from a band-pass channel?
+
+  What factors influence attenuation in signal transmission?
+
+  Explain the difference between bandwidth and throughput in a network context.
+
+  If a signal has a frequency of 5 Hz, what is its period?
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Tutorial 4 · Sheet (4)  Page 1 of 4
+
+  ‫جامعة برج العرب التكنولوجية‬  3rd Year
+  INFORMATION TECHNOLOGY DEPARTMENT  Tutorial 4 · Sheet (4)
+
+  7  How does a digital signal differ from an analog signal?
+
+  What is the significance of bit length or bit interval in digital communication?
+
+  How is the bit rate related to the number of signal levels in a digital signal?
+
+  What is the formula for calculating bandwidth of a composite signal?
+
+  What are the implications of signal attenuation in long-distance communication?
+
+  In what scenarios would a low-pass channel with wide bandwidth be used?
+
+  How can you determine the maximum frequency in a band-pass channel?
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Data Communications  Page 2 of 4
+
+  ‫جامعة برج العرب التكنولوجية‬  3rd Year
+  INFORMATION TECHNOLOGY DEPARTMENT  Tutorial 4 · Sheet (4)
+
+ 14  What does it mean for a signal to have infinite frequency?
+
+  How does the speed of sound in air affect the wavelength of a sound wave?
+
+  Describe the process of baseband transmission.
+
+  What is the impact of network congestion on throughput?
+
+  How can modulation be used in digital signal transmission?
+
+  What is the maximum data transfer rate of a network with a bandwidth of 50 Mbps?
+
+  How can you calculate the gain of power when a signal is amplified?
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Data Communications  Page 3 of 4
+
+  ‫جامعة برج العرب التكنولوجية‬  3rd Year
+  INFORMATION TECHNOLOGY DEPARTMENT  Tutorial 4 · Sheet (4)
+
+ 21  If a signal has a frequency of 60 Hz, what is its period?
+
+  A signal has a period of 100 ms. What is its frequency in kilohertz?
+
+  If a composite periodic signal contains sine waves with frequencies of 100 Hz, 300 Hz, 500 Hz, 700 Hz,
+  and 900 Hz, what is the bandwidth of the signal?
+
+  Define bit rate and bit interval and explain their relationship.
+
+  If a signal's power is reduced to one-half during transmission, how would you calculate the attenuation?
+
+  GOOD LUCK
+
+Dr. Maha Fathi · Eng. Ahmed Sultan  Data Communications  Page 4 of 4

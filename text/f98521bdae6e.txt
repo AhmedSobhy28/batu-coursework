@@ -1,0 +1,242 @@
+Network & Transport
+  Layers
+  Networks Administration
+
+Introduction – Network Layer
+
+  Responsible for addressing and routing of messages
+   Selects the best path from computer to computer until the message
+  reaches destination
+  Performs encapsulation on sending end
+   Adds network layer header to message segments
+
+  Performs decapsulation on receiving end
+   Removes the network layer header at receiving end and passes
+  them up to the transport layer
+
+TCP/IP’s 5-Layer Network Model
+
+Network Layer Functions
+ Addressing
+   Each equipment on the path between source
+  and destination must have an address
+   Internet Addresses
+   Translation between network layer addresses
+  and other addresses (address resolution)
+ Routing
+   Process of deciding what path a packet must
+  take to reach destination
+   Routing protocols
+
+ Address Type  Example  Example Address
+
+Application Layer URL  www.manhattan.edu
+
+Network Layer  IP address  149.61.10.22 (4 bytes)
+Data Link Layer  MAC address  00-0C-00-F5-03-5A
+  (6 bytes)
+
+• These addresses must be translated from one type to another
+  (for a message to travel from sender to receiver).
+• This translation process is called address resolution.
+  Try “ping”ing a URL; translation (corresponding IP address)
+  will be given by the answer.
+
+  Application Layer address (URL)
+   For servers only (clients don’t need it)
+   Assigned by network managers and placed in configuration files.
+   Some servers may have several application layer addresses
+  Network Layer Address (IP address)
+   Assigned by network managers, or by programs such as DHCP, and
+  placed in configuration files
+   Every network on the Internet is assigned a range of possible IP
+  addresses for use on its network
+  Data Link Layer Address (MAC address)
+   Unique hardware addresses placed on network interface cards by their
+  manufacturers ( based on a standardized scheme)
+  Servers have permanent addresses, clients usually do not
+
+  Data packets are passed to it from the transport layer (UDP or TCP),
+  and its primary task is to route the packets until they reach their
+  destination.
+  Every data packet must contain the source address (Source IP) as
+  well as the destination address (Destination IP).
+
+ 4 byte (32 bit) addresses
+   Strings of 32 binary bits
+
+ Dotted decimal notation
+   Used to make IP addresses easier to
+  understand for human readers
+   Breaks the address into four bytes and writes
+  the digital equivalent for each byte
+ Example: 128.192.56.1
+
+  10000000 11000000 0011100000000001
+
+  IP address is divided into two distinct components using a
+  subnet mask:
+   Network ID (Network Address):
+   This portion identifies the network segment or subnet on which a device
+  is located.
+   All devices operating on the same local network share an identical
+  Network ID.
+   Host ID (Host/Node Address):
+   This portion uniquely identifies an individual device—such as a
+  computer, server, or printer—within that specific network.
+   While the Network ID gets the packet to the right network, the Host ID
+  ensures it reaches the exact machine on that network.
+  For example, in a standard IPv4 address like 192.168.1.50
+  with a subnet mask of 255.255.255.0:
+   The Network ID is 192.168.1.0
+   The Host ID is 50
+
+Classfull Adressing
+
+Classfull Adressing
+  7 bits  24 bits
+Class A  0 Net ID  Host ID  2^31 = 2 Billion addresses
+  0 -127
+
+Classfull Adressing
+
+Subnets
+ Group of computers on the same LAN with IP numbers
+  with the same prefix
+ Assigned addresses that are 8 bits in length
+   For example:
+   Subnet 149.61.10.x
+   Computers in Business (x is between 0 & 255)
+   Subnet 149.61.15.x
+   Computers in CS department
+
+  Assigned addresses could be more or less than eight
+  bits in length
+   For example: If 7 bits used for a subnet
+   Subnet 1: 149.61.10.1-128
+   Subnet 2: 149.61.10.129-255
+
+Subnets: Example
+  School of Business
+  149.61.10.X
+ 149.61.10.50  149.61.10.51 149.61.10.52
+
+  149.61.10.6  149.61.254.5
+  149.61.254.x
+  GW  GW
+  149.61.254.4  149.61.15.8
+
+  149.61.15.50  149.61.15.51 149.61.15.52
+
+  School of Engineering
+  149.61.15.X
+
+Subnet Masks
+ Used to make it easier to separate the subnet part of the
+  address from the host part.
+ Example
+   Subnet: 149.61.10.x
+   Subnet mask: 255.255.255.000 or in binary
+  11111111.11111111.11111111.00000000
+  Example
+   Subnets: 149.61.10.1-128,
+   Subnet mask 255.255.255.128 or, in binary:
+
+  11111111.11111111.11111111.10000000
+
+Dynamic Vs Static Addressing
+
+
+Dynamic IP Address
+Instead of hardcoding network properties into end-user devices,
+dynamic addressing creates an automated client-server lease model.
+
+ Address Pooling
+  Centralized pool of unassigned IP addresses managed by network service.
+
+ Temporary Leases
+  IPs assigned with explicit expiration timers; returned to pool upon
+  disconnect.
+
+Dynamic IP Address Benefits
+
+• Simplified Administration
+  Eliminates manual host IP entry.
+
+  • Conflict Prevention
+  Prevents duplicate address assignments.
+
+  • Efficient Reuse
+  Recycles inactive address leases.
+
+Dynamic Host Configuration Protocol (DHCP)
+
+DHCP is the standard network protocol used to
+automate dynamic IP configuration across IP networks.
+
+  Operates on Client-Server Model
+
+  Uses UDP Ports 67 (Server) and 68 (Client)
+
+  Delivers complete TCP/IP stack configuration
+
+Dynamic Host Configuration Protocol (DHCP)
+
+DHCP is the standard network protocol used to
+automate dynamic IP configuration across IP networks.
+
+Programs for Dynamic Addressing
+ Dynamic Host Control Protocol (DHCP)
+ Different approaches, but same basic operations:
+   A program residing in a client establishes connection to bootp or
+  DHCP server
+   A client broadcasts a message requesting an IP address (when
+  it is turned on and connected)
+   Server (maintaining IP address pool) responds with a message
+  containing IP address (and its subnet mask)
+   IP addresses can also be assigned with a time limit (leased IP
+  addresses)
+   When expires, client must send a new request
+
+The DHCP Handshake: DORA Process
+
+DORA Message Exchange Sequence
+
+  Client Port: 68
+  Listens for DHCP Offers and Acknowledgments.
+  Server Port: 67
+  Listens for client Discovery and Request broadcasts.
+  Broadcast IP
+  Initial messages use 255.255.255.255 broadcast address.
+
+Provided Network Parameters
+
+  IP & Subnet Mask
+  Identifies host address and network boundary.
+
+  Default Gateway
+  Routes packets to external networks.
+
+  Lease Duration
+  Defines valid timeframe for assigned IP.
+
+  DNS Server IPs
+  Resolves domain names to IP addresses.
+
+Address Resolution
+ Server Name Resolution
+   Translating destination host’s domain name to
+  its corresponding IP address
+   e.g., www.yahoo.com  204.71.200.74)
+   Uses one or more Domain Name Service
+  (DNS) servers to resolve the address
+ Data Link Layer Address Resolution
+   Identifying the MAC address of the next node
+  (that packet must be forwarded t)
+   Uses Address Resolution Protocol (ARP)
+
+IP
+
+IP settings
+
+DHCP Settings

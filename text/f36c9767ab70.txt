@@ -1,0 +1,404 @@
+Control Lists
+and
+  Masks
+
+Access control lists (ACL) vs
+Firewall
+  An ACL is a set of rules that can be used
+  for many different purposes, such as
+  filtering traffic on an interface, filtering
+  routing updates, identifying interesting
+  traffic, or making routing decisions.
+  A firewall is a device that has one
+  purpose and one use: to examine traffic
+  and selectively pass or block it
+
+4.1 Purpose of ACLs
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  3
+
+Purpose of ACLs
+What is an ACL? Access control list
+  An ACL is a series of IOS commands that are used to filter packets based on information found in
+  the packet header. By default, a router does not have any ACLs configured. When an ACL is
+  applied to an interface, the router performs the additional task of evaluating all network packets
+  as they pass through the interface to determine if the packet can be forwarded.
+  • An ACL uses a sequential list of permit or deny statements, known as access control entries
+  (ACEs).
+  Note: ACEs are also commonly called ACL statements.
+  • When network traffic passes through an interface configured with an ACL, the router
+  compares the information within the packet against each ACE, in sequential order, to
+  determine if the packet matches one of the ACEs. This process is called packet filtering.
+
+Purpose of ACLs
+What is an ACL? (Cont.)
+  Several tasks performed by routers require the use of ACLs to identify traffic:
+  • Limit network traffic to increase network performance
+  • Provide traffic flow control
+  • Provide a basic level of security for network access
+  • Filter traffic based on traffic type
+  • Screen hosts to permit or deny access to network services
+  • Provide priority to certain classes of network traffic
+
+Purpose of ACLs
+Packet Filtering
+  •  Packet filtering controls access to a network by
+  analyzing the incoming and/or outgoing
+  packets and forwarding them or discarding
+  them based on given criteria.
+  •  Packet filtering can occur at Layer 3 or Layer 4.
+  •  Cisco routers support two types of ACLs:
+  Standard ACLs - ACLs only filter at Layer 3
+  using the source IPv4 address only.
+  Extended ACLs - ACLs filter at Layer 3 using
+  the source and / or destination IPv4
+  address. They can also filter at Layer 4
+  using TCP, UDP ports, and optional
+  protocol type information for finer
+  control.
+
+Purpose of ACLs
+ACL Operation
+  •  ACLs define the set of rules that give added control for packets that enter inbound interfaces,
+  packets that relay through the router, and packets that exit outbound interfaces of the router.
+  • ACLs can be configured to apply to inbound traffic and outbound traffic.
+  Note: ACLs do not act on packets that originate from the router itself.
+  • An inbound ACL filters packets before they are routed to the outbound interface. An inbound
+  ACL is efficient because it saves the overhead of routing lookups if the packet is discarded.
+  • An outbound ACL filters packets after being routed, regardless of the inbound interface.
+
+Purpose of ACLs
+ACL Operation (Cont.)
+  When an ACL is applied to an interface, it follows a specific operating procedure. Here are the
+  operational steps used when traffic has entered a router interface with an inbound standard IPv4
+  ACL configured:
+  1. The router extracts the source IPv4 address from the packet header.
+  2. The router starts at the top of the ACL and compares the source IPv4 address to
+  each ACE in a sequential order.
+  3. When a match is made, the router carries out the instruction, either permitting or
+  denying the packet, and the remaining ACEs in the ACL, if any, are not analyzed.
+  4. If the source IPv4 address does not match any ACEs in the ACL, the packet is
+  discarded because there is an implicit deny ACE automatically applied to all ACLs.
+  The last ACE statement of an ACL is always an implicit deny that blocks all traffic. It is hidden and
+  not displayed in the configuration.
+  Note: An ACL must have at least one permit statement otherwise all traffic will be
+  denied due to the implicit deny ACE statement.
+
+  Access Lists
+
+List of conditions that control access both to
+and from network segments
+Can cause the router to analyze every packet
+ crossing an interface in the specified
+ direction and take action accordingly.
+
+ Rules a packet follows when
+ it's being compared with an
+  ACL
+• Always compared with each line of the
+  ACL in sequential order (line 1, 2, 3...)
+• Compared only till a match is made
+• There is an implicit “deny” at the end of
+  each.ACL
+  .  .
+  - If a packet does not match up to any lines in the
+  ACL, it'll be discarded
+
+  Standard ACLs
+  the source lP address in an IP packet
+• Permits or denies an entire suit of protocols
+• You create a standard IP ACL by using the access
+  list numbers 1-99
+
+4.3 Guidelines for ACL Creation
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  12
+
+Guidelines for ACL Creation
+Limited Number of ACLs per Interface
+  There is a limit on the number of ACLs that can be applied on a router interface. For example, a
+  dual-stacked (i.e, IPv4 and IPv6) router interface can have up to four ACLs applied, as shown in
+  the figure.
+  Specifically, a router interface can have:
+  •  One outbound IPv4 ACL.
+  •  One inbound IPv4 ACL.
+  •  One inbound IPv6 ACL.
+  •  One outbound IPv6 ACL.
+
+  Note: ACLs do not have to be configured in both
+  directions. The number of ACLs and their direction
+  applied to the interface will depend on the security
+  policy of the organization.
+
+Guidelines for ACL Creation
+ACL Best Practices
+ Using ACLs requires attention to detail and great care. Mistakes can be costly in terms of downtime,
+ troubleshooting efforts, and poor network service. Basic planning is required before configuring an
+ ACL.
+  Guideline  Benefit
+  Base ACLs on the organizational security This will ensure you implement
+  policies.  organizational security guidelines.
+  This will help you avoid inadvertently
+  Write out what you want the ACL to do.
+  creating potential access problems.
+  Use a text editor to create, edit, and  This will help you create a library of
+  save all of your ACLs.  reusable ACLs.
+  Document the ACLs using  This will help you (and others)
+  the remark command.  understand the purpose of an ACE.
+  Test the ACLs on a development
+  network before implementing them on  This will help you avoid costly errors.
+  a production network.
+
+  Masks
+
+• Wildcards are used with the host or network
+  address to tell the router a range of available
+  address to filter
+  — To specify a host — 172.16.30.5 0.0.0.0
+  (ie four zeros represent each octet of the
+  address).
+  .  .  .
+  Whenever a zero is present, it means that octet in
+  address must match exactly.
+
+Wildcard Masks in ACLs
+Wildcard Mask Overview
+  A wildcard mask is similar to a subnet mask in that it uses the ANDing process to identify which
+  bits in an IPv4 address to match. Unlike a subnet mask, in which binary 1 is equal to a match and
+  binary 0 is not a match, in a wildcard mask, the reverse is true.
+  • An IPv4 ACE uses a 32-bit wildcard mask to determine which bits of the address to examine for
+  a match.
+  • Wildcard masks use the following rules to match binary 1s and 0s:
+  Wildcard mask bit 0 - Match the corresponding bit value in the address
+  Wildcard mask bit 1 - Ignore the corresponding bit value in the address
+
+Wildcard Masks in ACLs
+Wildcard Mask Types
+  Wildcard to Match a Host:
+  • Assume ACL 10 needs an ACE that only permits the host with IPv4 address 192.168.1.1. Recall
+  that “0” equals a match and “1” equals ignore. To match a specific host IPv4 address, a
+  wildcard mask consisting of all zeroes (i.e., 0.0.0.0) is required.
+  • When the ACE is processed, the wildcard mask will permit only the 192.168.1.1 address. The
+  resulting ACE in ACL 10 would be access-list 10 permit 192.168.1.1 0.0.0.0.
+
+  Decimal  Binary
+  IPv4 address  192.168.1.1 11000000.10101000.00000001.00000001
+  Wildcard Mask  0.0.0.0 00000000.00000000.00000000.00000000
+  Permitted IPv4
+  192.168.1.1 11000000.10101000.00000001.00000001
+  Address
+
+Wildcard Masks in ACLs
+Wildcard Mask Overview (Cont.)
+  Last Octet (in
+  Wildcard Mask  Meaning (0 - match, 1 - ignore)
+  Binary)
+  0.0.0.0  00000000  Match all octets.
+  •Match the first three octets
+  0.0.0.63  00111111  •Match the two left most bits of the last octet
+  •Ignore the last 6 bits
+  •Match the first three octets
+  0.0.0.15  00001111  •Match the four left most bits of the last octet
+  •Ignore the last 4 bits of the last octet
+  •Match the first three octets
+  0.0.0.248  11111100  •Ignore the six left most bits of the last octet
+  •Match the last two bits
+  •Match the first three octet
+  0.0.0.255  11111111
+  •Ignore the last octet
+
+  Masks
+
+• To specify that an octet can be any value,
+  the value of 255 is used
+  -172.16.30.0  0.0.0.255
+  • This tells the router to match up the first 3 octets
+  exactly, but the 4'h octet can be any value thus
+  permit to all Ips in this network to access.
+
+Wildcard Masks in ACLs
+Wildcard Mask Types (Cont.)
+  Wildcard Mask to Match an IPv4 Subnet
+  • ACL 10 needs an ACE that permits all hosts in the 192.168.1.0/24 network. The wildcard mask
+  0.0.0.255 stipulates that the very first three octets must match exactly but the fourth octet
+  does not.
+  • When processed, the wildcard mask 0.0.0.255 permits all hosts in the 192.168.1.0/24
+  network. The resulting ACE in ACL 10 would be access-list 10 permit 192.168.1.0 0.0.0.255.
+
+  Decimal  Binary
+  IPv4 address  192.168.1.1 11000000.10101000.00000001.00000001
+  Wildcard Mask  0.0.0.255 00000000.00000000.00000000.11111111
+  Permitted IPv4
+  192.168.1.0/24 11000000.10101000.00000001.00000000
+  Address
+
+Wildcard Masks in ACLs
+Wildcard Mask Types (Cont.)
+  Wildcard Mask to Match an IPv4 Address Range
+  •  ACL 10 needs an ACE that permits all hosts in the 192.168.16.0/24, 192.168.17.0/24, …, 192.168.31.0/24
+  networks.
+  •  When processed, the wildcard mask 0.0.15.255 permits all hosts in the 192.168.16.0/24 to 192.168.31.0/24
+  networks. The resulting ACE in ACL 10 would be access-list 10 permit 192.168.16.0 0.0.15.255.
+  Decimal  Binary
+  11000000.10101000.00010000.0000
+  IPv4 address  192.168.16.0
+  00000000.00000000.00001111.1111
+  Wildcard Mask  0.0.15.255
+  11000000.10101000.00010000.0000
+  192.168.16.0/24 0000
+  Permitted IPv4
+  to
+  Address
+  192.168.31.0/24 11000000.10101000.00011111.0000
+
+Wildcard Masks in ACLs
+Wildcard Mask Calculation
+  Calculating wildcard masks can be challenging. One shortcut method is to subtract the
+  subnet mask from 255.255.255.255. Some examples:
+  •  Assume you wanted an ACE in ACL 10 to permit access to all users in the 192.168.3.0/24
+  network. To calculate the wildcard mask, subtract the subnet mask (255.255.255.0) from
+  255.255.255.255. This produces the wildcard mask 0.0.0.255. The ACE would be access-list 10
+  permit 192.168.3.0 0.0.0.255.
+  •  Assume you wanted an ACE in ACL 10 to permit network access for the 15 users in the subnet
+  192.168.3.32/28. Subtract the subnet (i.e., 255.255.255.240) from 255.255.255.255. This
+  produces the wildcard mask 0.0.0.15. The ACE would be access-list 10 permit 192.168.3.32
+  0.0.0.15.
+  •  Assume you needed an ACE in ACL 10 to permit only networks 192.168.10.0 and 192.168.11.0.
+  These two networks could be summarized as 192.168.10.0/23 which is a subnet mask of
+  255.255.254.0. Subtract 255.255.254.0 subnet mask from 255.255.255.255. This produces the
+  wildcard mask 0.0.1.255. The ACE would be access-list 10 permit 192.168.10.0 0.0.1.255.
+
+Wildcard Masks in ACLs
+Wildcard Mask Keywords
+  The Cisco IOS provides two keywords to identify the most common uses of wildcard masking. The
+  two keywords are:
+  • host - This keyword substitutes for the 0.0.0.0 mask. This mask states that all IPv4 address
+  bits must match to filter just one host address.
+  • any - This keyword substitutes for the 255.255.255.255 mask. This mask says to ignore the
+  entire IPv4 address or to accept any addresses.
+
+4.3 Guidelines for ACL Creation
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  25
+
+Guidelines for ACL Creation
+Limited Number of ACLs per Interface
+  There is a limit on the number of ACLs that can be applied on a router interface. For example, a
+  dual-stacked (i.e, IPv4 and IPv6) router interface can have up to four ACLs applied, as shown in
+  the figure.
+  Specifically, a router interface can have:
+  •  One outbound IPv4 ACL.
+  •  One inbound IPv4 ACL.
+  •  One inbound IPv6 ACL.
+  •  One outbound IPv6 ACL.
+
+  Note: ACLs do not have to be configured in both
+  directions. The number of ACLs and their direction
+  applied to the interface will depend on the security
+  policy of the organization.
+
+Guidelines for ACL Creation
+ACL Best Practices
+ Using ACLs requires attention to detail and great care. Mistakes can be costly in terms of downtime,
+ troubleshooting efforts, and poor network service. Basic planning is required before configuring an
+ ACL. Guideline  Benefit
+  Base ACLs on the organizational security This will ensure you implement
+  policies.  organizational security guidelines.
+  This will help you avoid inadvertently
+  Write out what you want the ACL to do.
+  creating potential access problems.
+  Use a text editor to create, edit, and  This will help you create a library of
+  save all of your ACLs.  reusable ACLs.
+  Document the ACLs using  This will help you (and others)
+  the remark command.  understand the purpose of an ACE.
+  Test the ACLs on a development
+  network before implementing them on  This will help you avoid costly errors.
+  a production network.
+
+4.4 Types of IPv4 ACLs
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  28
+
+Types of IPv4 ACLs
+Standard and Extended ACLs
+  There are two types of IPv4 ACLs:
+  • Standard ACLs - These permit or deny packets based only on the source IPv4 address.
+  • Extended ACLs - These permit or deny packets based on the source IPv4 address and
+  destination IPv4 address, protocol type, source and destination TCP or UDP ports and more.
+  Numbered ACLs
+  • ACLs numbered 1-99, or 1300-1999 are standard ACLs, while ACLs numbered 100-199, or
+  2000-2699 are extended ACLs.
+
+Types of IPv4 ACLs
+Where to Place ACLs
+  •  Every ACL should be placed where it has
+  the greatest impact on efficiency.
+  •  Extended ACLs should be located as close
+  as possible to the source of the traffic to
+  be filtered.
+  •  Standard ACLs should be located as close
+  to the destination as possible.
+
+Types of IPv4 ACLs
+Standard ACL Placement Example
+  In the figure, the administrator wants
+  to prevent traffic originating in the
+  192.168.10.0/24 network from
+  reaching the 192.168.30.0/24 network.
+
+  Following the basic placement
+  guidelines, the administrator would
+  place a standard ACL on router R3.
+
+Types of IPv4 ACLs
+Standard ACL Placement Example (Cont.)
+  There are two possible interfaces on R3 to
+  apply the standard ACL:
+  •  R3 S0/1/1 interface (inbound) - The standard
+  ACL can be applied inbound on the R3 S0/1/1
+  interface to deny traffic from .10 network.
+  However, it would also filter .10 traffic to the
+  192.168.31.0/24 (.31 in this example) network.
+  Therefore, the standard ACL should not be
+  applied to this interface.
+  •  R3 G0/0 interface (outbound) - The standard
+  ACL can be applied outbound on the R3 G0/0/0
+  interface. This will not affect other networks that
+  are reachable by R3. Packets from .10 network
+  will still be able to reach the .31 network. This is
+  the best interface to place the standard ACL to
+  meet the traffic requirements.
+
+Types of IPv4 ACLs
+Extended ACL Placement Example
+  •  Extended ACLs should be located as close to
+  the source as possible.
+  •  However, the organization can only place ACLs
+  on devices that they control. Therefore, the
+  extended ACL placement must be determined
+  in the context of where organizational control
+  extends.
+  •  In the figure, for example, Company A wants
+  to deny Telnet and FTP traffic to Company B’s
+  192.168.30.0/24 network from their
+  192.168.11.0/24 network, while permitting all
+  other traffic.
+
+Types of IPv4 ACLs
+Extended ACL Placement Example (Cont.)
+  An extended ACL on R3 would accomplish the task, but the
+  administrator does not control R3. In addition, this solution
+  allows unwanted traffic to cross the entire network, only to
+  be blocked at the destination.
+  The solution is to place an extended ACL on R1 that
+  specifies both source and destination addresses.
+  There are two possible interfaces on R1 to apply the
+  extended ACL:
+  • R1 S0/1/0 interface (outbound) - The extended ACL can be applied
+  outbound on the S0/1/0 interface. This solution will process all
+  packets leaving R1 including packets from 192.168.10.0/24.
+  • R1 G0/0/1 interface (inbound) - The extended ACL can be applied
+  inbound on the G0/0/1 and only packets from the 192.168.11.0/24
+  network are subject to ACL processing on R1. Because the filter is
+  to be limited to only those packets leaving the 192.168.11.0/24
+  network, applying the extended ACL to G0/1 is the best solution.

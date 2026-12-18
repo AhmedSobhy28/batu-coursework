@@ -1,0 +1,148 @@
+Network & Transport
+  Layers
+  Networks Administration
+
+  Introduction – Network Layer
+  Responsible for addressing and routing of messages
+   Logical  Host Identification: Assigns each interface a network-layer
+  logical address (IPv4 or IPv6) unique.
+   Network + Host Separation: allowing routers to group destinations by
+  network rather than tracking every individual host.
+   Selects the best path from computer to computer until the message
+  reaches destination
+  Performs encapsulation on sending end
+   Adds network layer header to message segments
+
+  Performs decapsulation on receiving end
+   Removes the network layer header at receiving end and passes
+  them up to the transport layer
+
+Functions of the Network Layer - Addressing
+
+  2. Address Resolution
+
+Functions of the Network Layer - Addressing
+
+2. Address Resolution –(ARP)
+ is a process by which IP of destination is translated into a
+  MAC address.
+ To actually send a message, the network-layer software
+  must know the MAC address of the receiving computer:
+   Step 1 — Check the local ARP cache: Before broadcasting, the
+  sender checks its local ARP table (in memory) to see if the target IP
+  already has a cached MAC address.
+
+   Step 2 — Compare subnet masks: The sender uses its IP address
+  and subnet mask to check whether the destination IP is on the same
+  subnet or a remote network.
+    Case A — Same subnet: .
+    Case B — Remote network:  5
+
+Functions of the Network Layer - Addressing
+
+2. Address Resolution –(ARP)
+  Case A — Same subnet:
+   The sender broadcasts an ARP Request ("Who has <Destination
+  IP>? Tell <Sender IP>") to FF:FF:FF:FF:FF:FF.
+   The matching host replies with an ARP Reply containing its own
+  MAC address.
+
+  Case B — Remote network:
+   The sender broadcasts an ARP Request for its default gateway's IP
+  (not the final destination IP).
+   The router responds with the gateway's MAC address,
+   The sender puts that gateway MAC in the Ethernet frame header
+  while keeping the final destination IP in the IP packet header.
+   Each hop along the path repeats this process until the packet reaches
+  the destination subnet.  6
+
+Functions of the Network Layer - Addressing
+
+2. Address Resolution -
+  Problem:
+   Unknown MAC address of the next node (whose IP address known)
+  Solution:
+   Uses Address Resolution Protocol (ARP)
+  Operation
+   Broadcast an ARP message to all nodes on a LAN asking which
+  node has a certain IP address
+   Host with that IP address then responds by sending back its MAC
+  address
+   Store this MAC address in its address table
+   Send the message to the destination node
+
+  Example of a MAC address: 00-0C-00-F5-03-5A  7
+
+Review
+  Sending Messages using TCP/IP
+  
+  Required Network layer addressing information
+   Computer’s own IP address
+   Its subnet mask
+   To determine what addresses are part of its subnet
+
+   Local DNS server’s IP address
+   To translate URLs into IP addresses
+
+   IP address of the router (gateway) on its subnet
+   To route messages going outside of its subnet
+
+  Obtained from a configuration file or provided by a
+  DHCP server
+   Servers also need to know their own application layer addresses
+  (domain names)
+
+Review
+TCP/IP Configuration Information
+
+Review
+TCP/IP Network Example
+
+Review
+Case 1: Known Address, Same Subnet
+  Case:
+   A Client (128.192.98.130) requests a Web page from a server
+  (www1.anyorg.com)
+   Client knows the server’s IP and Ethernet addresses
+  Operations (performed by the client)
+   Prepare HTTP packet and send it to TCP
+   Place HTTP packet into a TCP packet and sent it to IP
+   Place TCP packet into an IP packet, add destination IP address,
+  128.192.98.53
+   Use its subnet mask to see that the destination is on the same
+  subnet as itself
+   Add server’s Ethernet address into its destination address field,
+  and send the frame to the Web server
+
+Review
+Case 2: Known Address, Different Subnet
+
+ Similar to Case 1
+ Differences
+   Use subnet mask to determine that the destination is NOT
+  on the same subnet
+   Send outgoing frames to the local subnet’s GW
+   Local gateway operations
+   Receive the frame and remove the Ethernet header
+   Determine the next node (via Router Table)
+   Make a new frame and send it to the destination GW
+   Destination gateway operations
+   Remove the header, determine the destination (by
+  destination IP address)
+   Place the IP packet in a new Ethernet frame and send it
+  to its final destination.
+
+Functions of the Network Layer - Addressing
+
+ Some utilities
+   nslookup command: Used to verify that DNS is working
+  properly; it is a command that supports name resolution
+  provided that A and PTR records exist.
+   ipconfig /flushdns command: Used to clear/refresh the
+  DNS cache and rebuild it anew on a client computer
+  when a client is experiencing incorrect name-resolution
+  behavior.
+   If a secondary DNS server does not receive updates
+  from the master (primary) server, use the nslookup
+  command to compare the serial number of the SOA
+  record on both servers.

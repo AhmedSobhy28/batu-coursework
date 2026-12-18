@@ -1,0 +1,213 @@
+VLAN –Sheet
+
+Part I: Multiple-Choice Questions (30 Marks)
+Choose the one best answer for each question.
+
+1. What does VLAN stand for?
+  A) Virtual Local Area Network
+  B) Variable Local Access Node
+  C) Virtual Link Area Network
+  D) Verified Local Area Network
+2. A traditional LAN, as described in the lecture, is generally considered one:
+  A) Collision-free domain
+  B) Broadcast domain
+  C) Routing domain
+  D) VTP domain
+3. Which destination MAC address represents an Ethernet broadcast?
+  A) 00-00-00-00-00-00
+  B) FF-FF-FF-FF-FF-FF
+  C) 01-00-5E-00-00-01
+  D) AA-AA-AA-AA-AA-AA
+4. What is the main purpose of dividing one LAN into multiple VLANs?
+  A) Increase broadcast traffic
+  B) Separate broadcast domains
+  C) Remove the need for switches
+  D) Make every port a trunk
+5. A large number of devices in one broadcast domain can negatively affect:
+  A) Network speed and performance
+  B) VLAN IDs only
+  C) Cable length only
+  D) The switch hostname
+6. Which solution in the lecture uses a router to connect physically separated LANs?
+  A) Create a VLAN
+  B) Divide devices into multiple LANs
+  C) Configure a native VLAN
+  D) Enable DTP
+7. What is a key disadvantage of using a separate physical switch for every department?
+  A) It prevents all communication
+  B) It increases cost
+  C) It removes VLAN IDs
+  D) It disables Ethernet
+8. A VLAN makes one physical switch behave like:
+  A) Several virtual switches
+  B) A router with no interfaces
+  C) A wireless access point
+  D) A repeater
+
+9. Each VLAN is identified by a unique:
+  A) MAC vendor code
+  B) VLAN ID
+  C) IP packet checksum
+  D) Trunk password
+10. Which is an appropriate first planning activity when creating VLANs?
+  A) Brainstorm VLAN groupings
+  B) Disable all switch ports
+  C) Assign every port to VLAN 1
+  D) Remove the network diagram
+11. After preparing VLAN IDs, what planning item is listed in the lecture?
+  A) Create a logical network diagram or map
+  B) Configure a routing protocol
+  C) Replace all cables
+  D) Enable port security
+12. A specific switch port assigned to a VLAN represents:
+  A) A separate LAN logically
+  B) A physical router
+  C) A WAN connection
+  D) A DNS server
+13. Which is listed as an advantage of VLANs?
+  A) Reduced network performance
+  B) Scalability
+  C) Increased broadcast traffic
+  D) Higher cabling cost
+14. Which device is required in the lecture to allow VLAN 20 to communicate with VLAN 30?
+  A) Hub
+  B) Router or gateway
+  C) Repeater
+  D) Patch panel
+15. What is VLAN trunking used for?
+  A) Carry frames from multiple VLANs over one link
+  B) Connect only one end device
+  C) Convert IP addresses to MAC addresses
+  D) Prevent all inter-switch communication
+16. A trunk port is commonly used to interconnect:
+  A) Two switches
+  B) A PC and keyboard
+  C) Two printers only
+  D) A monitor and computer
+17. Which port type connects end devices to a switch?
+  A) Trunk port
+  B) Access port
+  C) Console port only
+  D) Routed WAN port
+18. Which port type carries traffic from multiple VLANs?
+
+  A) Access port
+  B) Trunk port
+  C) USB port
+  D) AUX port
+19. What is VLAN tagging?
+  A) Adding VLAN-identifying information to an Ethernet frame
+  B) Encrypting the Ethernet payload
+  C) Changing the source MAC address
+  D) Assigning an IP address
+20. Which standard is identified in the lecture as the trunk frame tag?
+  A) 802.1Q
+  B) 802.11ac
+  C) 802.3af
+  D) 802.1X
+21. The 802.1Q tag contains which two main fields mentioned in the lecture?
+  A) TPID and TCI
+  B) IP and TCP
+  C) MAC and ARP
+  D) SSID and password
+22. Which field in the 802.1Q tag contains the VLAN ID?
+  A) TPID
+  B) TCI
+  C) FCS
+  D) Preamble
+23. Which of the following is listed as a type of VLAN?
+  A) Management VLAN
+  B) Routing VLAN
+  C) Collision VLAN
+  D) Subnet-mask VLAN
+24. Which VLAN do all switch ports belong to by default on most switches, according to the lecture?
+  A) VLAN 10
+  B) VLAN 100
+  C) VLAN 1
+  D) VLAN 4094
+25. Why does the lecture recommend changing the default VLAN?
+  A) For security reasons
+  B) To increase cable length
+  C) To remove trunking
+  D) To disable broadcasts
+26. What is the native VLAN on a trunk port?
+  A) The VLAN used for untagged traffic received on the trunk
+  B) The VLAN used only for voice
+  C) The VLAN that cannot be changed
+  D) The VLAN used only by routers
+27. What happens to untagged traffic received on a trunk port?
+  A) It is placed into the native VLAN
+
+  B) It is always discarded
+  C) It becomes a management frame
+  D) It is sent to every VLAN
+28. For two switches connected by a trunk, what native VLAN setting is recommended?
+  A) Different native VLANs
+  B) The same native VLAN
+  C) No VLAN on either switch
+  D) A random VLAN on each frame
+29. Which VLAN type is intended for IP telephone traffic?
+  A) Voice VLAN
+  B) Native VLAN
+  C) Default VLAN
+  D) Data VLAN
+30. Which VLAN type is intended for ordinary user data traffic?
+  A) Data VLAN
+  B) Native VLAN
+  C) Management VLAN
+  D) Default VLAN
+
+Part II: Essay Questions (3 Questions)
+1. Explain what a VLAN is and how dividing one LAN into multiple VLANs reduces broadcast traffic
+and separates broadcast domains.
+
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+2. Compare access ports and trunk ports. Explain the role of VLAN tagging and the 802.1Q tag fields
+TPID and TCI.
+
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+3. Explain the purpose of the native VLAN and default VLAN. Describe how untagged frames are
+handled on a trunk and why matching native VLAN settings on connected switches is important.
+
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+________________________________________________________________________________
+
+Answer Key
+
+Part I: MCQ Answers
+ 1  A  2  B  3  B
+ 4  B  5  A  6  B
+ 7  B  8  A  9  B
+ 10  A  11  A  12  A
+ 13  B  14  B  15  A
+ 16  A  17  B  18  B
+ 19  A  20  A  21  A
+ 22  B  23  A  24  C
+ 25  A  26  A  27  A
+ 28  B  29  A  30  A
+
+Part II: Suggested Essay Answers
+1. A VLAN (Virtual Local Area Network) logically divides one physical LAN/switch into multiple separate LAN
+segments. Each VLAN has a unique VLAN ID and its own broadcast domain. Broadcast frames are confined
+to the devices in the same VLAN, reducing unnecessary broadcast traffic and helping improve network
+performance. VLANs also support scalability, security, and network management.
+
+2. An access port connects an end device and carries traffic for a single VLAN. A trunk port connects
+switches or other network devices and carries traffic for multiple VLANs over one physical link. VLAN
+tagging adds identifying information to Ethernet frames so the receiving switch knows the VLAN. In 802.1Q,
+TPID identifies the tag protocol, while TCI contains control information including the VLAN ID.
+
+3. The native VLAN is the VLAN into which untagged traffic received on a trunk is placed. The default VLAN
+is the VLAN to which switch ports belong initially; the lecture states that this is commonly VLAN 1 and
+recommends changing it for security. Connected switches should use the same native VLAN so untagged
+frames are classified consistently at both ends of the trunk.

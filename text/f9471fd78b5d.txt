@@ -1,0 +1,394 @@
+Scaling VLANs – Exam Sheet
+
+Part I: Multiple-Choice Questions (30 Marks)
+
+Choose the one best answer for each question.
+
+1. What is the main purpose of VLANs in a switched network, as described in the
+chapter?
+
+A) Scalability, security, and network management
+
+B) Replacing IP addressing
+
+C) Eliminating routers
+
+D) Increasing broadcast domains
+
+2. In a local VLAN topology, edge ports are configured as members of a:
+
+A) VTP domain
+
+B) VLAN
+
+C) Routing protocol
+
+D) Native trunk only
+
+3. How does a switch behave when multiple local VLANs are configured?
+
+A) As several virtual switches
+
+B) As one large router
+
+C) As a DHCP server
+
+D) As a repeater
+
+4. How should traffic move between different VLANs?
+
+A) By bridging only
+
+B) By routing
+
+C) By flooding every port
+
+D) By changing the MAC address
+
+5. What is an inter-switch link carrying frames from one or more VLANs called?
+
+A) Access link
+
+B) Trunk link
+
+C) Console link
+
+D) Loopback link
+
+6. What identifies the VLAN to which a frame belongs when it crosses a trunk?
+
+A) A VLAN tag
+
+B) The IP TTL
+
+C) The source port speed
+
+D) The switch hostname
+
+7. What does VTP stand for?
+
+A) Virtual Trunk Port
+
+B) VLAN Trunking Protocol
+
+C) Variable Transfer Process
+
+D) VLAN Tagging Procedure
+
+8. What is the primary benefit of VTP in a switched network?
+
+A) It synchronizes VLAN information and reduces administration
+
+B) It assigns IP addresses to hosts
+
+C) It replaces spanning tree
+
+D) It encrypts trunk traffic
+
+9. How does a VTP server distribute VLAN information?
+
+A) Over trunk links using VTP advertisements
+
+B) Through access ports only
+
+C) Using DHCP broadcasts
+
+D) By sending ARP replies
+
+10. VTP is described in the chapter as a:
+
+A) Cisco proprietary protocol
+
+B) Vendor-neutral routing protocol
+
+C) Wireless security standard
+
+D) Layer 3 addressing protocol
+
+11. A VTP domain consists of:
+
+A) One or more interconnected switches
+
+B) Only one router
+
+C) All devices on the Internet
+
+D) A single access port
+
+12. Do switches in different VTP domains exchange VTP messages?
+
+A) Yes, always
+
+B) No
+
+C) Only over access ports
+
+D) Only when using VLAN 1
+
+13. Which VTP mode can create, delete, or rename VLANs for the domain?
+
+A) Client
+
+B) Server
+
+C) Transparent
+
+D) Access
+
+14. Which VTP mode cannot create, change, or delete VLANs on the switch?
+
+A) Server
+
+B) Client
+
+C) Transparent
+
+D) Trunk
+
+15. What does a VTP transparent switch do with VTP advertisements?
+
+A) It forwards them but does not participate in VTP synchronization
+
+B) It deletes all advertisements
+
+C) It converts them into DHCP messages
+
+D) It changes the domain name
+
+16. Where does a VTP server store VLAN information for the entire domain, according
+to the chapter?
+
+A) NVRAM
+
+B) CPU cache
+
+C) ROM only
+
+D) A remote DNS server
+
+17. Which command displays VTP status information such as domain name and
+revision number?
+
+A) show vlan brief
+
+B) show vtp status
+
+C) show interfaces trunk
+
+D) show ip route
+
+18. How often do VTP servers send summary advertisements under normal operation,
+according to the chapter?
+
+A) Every 30 seconds
+
+B) Every 300 seconds
+
+C) Every 10 minutes
+
+D) Only after reboot
+
+19. What information does a VTP summary advertisement include?
+
+A) VTP version, domain name, and revision number
+
+B) Host IP addresses and subnet masks
+
+C) Router routing tables
+
+D) Switch port duplex settings
+
+20. When are VTP subset advertisements sent?
+
+A) After a VLAN configuration change
+
+B) Only when a switch powers off
+
+C) Every time a PC sends a frame
+
+D) Only when a trunk is disabled
+
+21. What does the VTP revision number represent?
+
+A) A 32-bit value in the VTP advertisement header
+
+B) The number of switch ports
+
+C) The VLAN ID of the native VLAN
+
+D) The number of VTP domains
+
+22. What happens to the VTP revision number when VLAN configuration changes on a
+VTP server?
+
+A) It decreases by one
+
+B) It increments by one
+
+C) It resets to 4094
+
+D) It remains unchanged
+
+23. A VTP client ignores updates with a revision number that is:
+
+A) Higher than its current value
+
+B) Equal to or smaller than its current value
+
+C) Always zero
+
+D) A multiple of 10
+
+24. Which command configures a switch as a VTP server?
+
+A) vtp mode server
+
+B) vtp server enable
+
+C) switchport mode server
+
+D) vlan server
+
+25. Which command configures the VTP domain name?
+
+A) vtp name domain-name
+
+B) vtp domain domain-name
+
+C) domain vtp name
+
+D) switchport domain domain-name
+
+26. Before a VTP client accepts advertisements, what must match the server?
+
+A) Domain name
+
+B) Switch model number
+
+C) Interface speed
+
+D) Management IP address
+
+27. Which command creates a VLAN with a specified VLAN number?
+
+A) vlan vlan-number
+
+B) switchport access vlan-number
+
+C) vtp create vlan-number
+
+D) show vlan vlan-number
+
+28. What is the normal-range VLAN ID range in the chapter?
+
+A) 1–1005
+
+B) 1006–4094
+
+C) 1–4094
+
+D) 2–4096
+
+29. What is the extended-range VLAN ID range in the chapter?
+
+A) 1–1005
+
+B) 1006–4094
+
+C) 100–1005
+
+D) 4095–8192
+
+30. Which DTP mode prefers to become a trunk and negotiates automatically?
+
+A) dynamic auto
+
+B) dynamic desirable
+
+C) access
+
+D) nonegotiate
+
+Part II: Essay Questions (3 Questions)
+
+1. Describe the purpose of VTP and explain the roles of VTP server, VTP client, and VTP
+transparent modes.
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+2. Explain the three VTP advertisement types covered in the chapter and describe the
+role of the VTP revision number.
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+3. Compare normal-range and extended-range VLANs. Then explain the purpose of
+DTP and the behavior of dynamic auto and dynamic desirable modes.
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+________________________________________________________________________________
+
+Answer Key
+
+Part I: MCQ Answers
+
+ 1  A  2  B  3  A
+
+ 4  B  5  B  6  A
+
+ 7  B  8  A  9  A
+
+ 10  A  11  A  12  B
+
+ 13  B  14  B  15  A
+
+ 16  A  17  B  18  B
+
+ 19  A  20  A  21  A
+
+ 22  B  23  B  24  A
+
+ 25  B  26  A  27  A
+
+ 28  A  29  B  30  B
+
+Part II: Suggested Essay Answers
+
+1. VTP (VLAN Trunking Protocol) is a Cisco proprietary protocol that reduces VLAN
+administration by distributing and synchronizing VLAN information over trunk links. A VTP
+server manages the domain VLAN configuration and can create, delete, or rename VLANs.
+A VTP client receives and updates VLAN information but cannot change the domain VLAN
+configuration. A transparent switch maintains local VLAN configuration and forwards VTP
+advertisements without participating in synchronization.
+
+2. Summary advertisements are sent every 300 seconds and whenever the VLAN database
+changes; they carry information such as VTP version, domain name, revision number, and
+the number of subset advertisements to follow. Subset advertisements follow a
+configuration change and describe specific VLAN changes, such as adding, deleting, or
+renaming a VLAN. Clients can send advertisement requests if they lose VLAN information
+or hear of a higher revision. The revision number is a 32-bit value, starts at zero, and
+increments with each VLAN configuration change on a VTP server. A client ignores updates
+with a revision number equal to or lower than its current value.
+
+3. Normal-range VLANs use IDs 1–1005 and are stored in the vlan.dat file. Extended-range
+VLANs use IDs 1006–4094; the chapter notes that they are not stored in vlan.dat and are
+not learned by VTP. DTP (Dynamic Trunking Protocol) is Cisco proprietary and negotiates
+whether a link becomes an access or trunk link. Dynamic auto prefers access and
+becomes trunk when the neighbor is trunk or dynamic desirable. Dynamic desirable
+actively seeks trunking and forms a trunk with trunk, desirable, or auto on the neighbor.

@@ -1,0 +1,972 @@
+Microprocessor
+
+Introduction
+
+Outlines
+1. Introduction
+2. Important Definitions & Concepts
+3. A Historical Background.
+4. The Microprocessor-Based Computer System.
+5. Number Systems.
+6. Computer Data Formats.
+
+Outlines
+1. Introduction
+2. Important Definitions & Concepts
+3. A Historical Background.
+4. The Microprocessor-Based Computer System.
+5. Number Systems.
+6. Computer Data Formats.
+
+Outlines
+1. Introduction
+2. Important Definitions & Concepts
+3. A Historical Background.
+4. The Microprocessor-Based Computer System.
+5. Number Systems.
+6. Computer Data Formats.
+
+Important Definitions & Concepts
+•What is the Microprocessor (µP)?
+ – It is the integrated circuit (IC) that represents the heart of a computer system.
+ – Also called the CPU (Central Processing Unit).
+ – It is the controlling element in a computer system.
+ – Controls the memory and I/O devoces through connections called buses, using
+  instructions stored in the memory.
+
+ Important Definitions & Concepts
+•What is the Microprocessor (µP)? (Cont.)
+ – Performs three main tasks:
+  • Data transfer between itself and the memory or I/O
+  systems.
+  • Simple arithmetic and logic operations.
+  • Program flow via simple decisions.
+
+Important Definitions & Concepts
+•What is the Microprocessor (µP)? (Cont.)
+ –Three basic characteristics differentiate microprocessors:
+  • Instruction set: The set of instructions that the microprocessor can execute.
+  • Bandwidth: The number of bits processed in a single instruction.
+  • Clock speed: defines how many instructions per second the processor can execute.
+
+Important Definitions & Concepts
+•What are the buses?
+ – A common group of wires that interconnect components in a computer system.
+ – Transfer address, data, & control information between microprocessor, memory and
+  I/O.
+ – Three buses exist for this transfer of information: address, data, and control.
+
+Outlines
+1. Introduction
+2. Important Definitions & Concepts
+3. A Historical Background.
+4. The Microprocessor-Based Computer System.
+5. Number Systems.
+6. Computer Data Formats.
+
+A Historical Background
+•The Microprocessor Age:
+ – World’s first microprocessor is the Intel 4004. (1971
+  • A 4-bit microprocessor-programmable controller on a chip.
+  –A bit is a binary digit with a value of one or zero.
+  –4-bit wide memory location often called a nibble.
+  • The 4004 instruction set contained 45 instructions.
+  • Fabricated with P-channel MOSFET technology (state-of-
+  the-art at that time).
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ – World’s first microprocessor is the Intel 4004.
+  • Executed instructions at 50 KIPs (kilo-instructions per
+  second).
+  • Slow compared to 100,000 instructions per second by 30-
+  ton ENIAC computer in 1946.
+  • The difference was that 4004 weighed less than an ounce.
+  • Debuted in early game systems and small control systems.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ –The 8008 microprocessor (Intel 1971).
+  • Extended 8-bit version of 4004 microprocessor.
+  • Expanded memory of 16K bytes.
+  – A byte is generally an 8-bit-wide binary number and a K is 1024.
+  • Memory size often specified in K bytes.
+  • Contained additional instructions, 48 total.
+  • Provided opportunity for application in more advanced systems.
+  – Engineers developed demanding uses for 8008.
+  • Somewhat small memory size, slow speed, and instruction set limited 8008
+  usefulness.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ – The 8080 microprocessor (Intel 1973).
+  • 8080 addressed four times more memory.
+
+  –64K bytes vs. l6K bytes for 8008.
+  • Executed additional instructions; 10x faster.
+
+  –Addition takes 20 µs on an 8008-based system, required only
+  2.0 µs on an 8080-based system.
+  • TTL (transistor-transistor logic) compatible.
+
+  –The 8008 was not directly compatible.
+  • Interfacing made easier and less expensive.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ –The 8085 microprocessor (Intel 1977):
+  • Last 8-bit, general-purpose microprocessor .
+  • Slightly more advanced than 8080; executed software at an even higher speed.
+  • 769,230 instructions per second vs. 500,000 per second on the 8080.
+  • Main advantages of 8085 were its internal clock generator and system controller, and
+  higher clock frequency.
+  • Higher level of component integration reduced
+  the 8085’s cost and increased its usefulness.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ –The Modern microprocessor, 8086 (Intel 1978), 8088 (Intel 1979):
+  • Higher speed and larger memory size allowed 8086 & 8088 to replace smaller minicomputers in many
+  applications.
+  • Another feature was a 4- or 6-byte instruction cache or queue that pre-fetched instructions before they
+  were executed.
+  – Queue sped operation of many sequences of instruction.
+  • Basis for the much larger instruction caches found in modem microprocessors.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ –The Modern microprocessor, 8086 (Intel 1978), 8088 (Intel 1979):
+  • Increased memory size and additional instructions led to many efficient and sophisticated applications.
+  • Improvements to the instruction set included multiply and divide instructions.
+  – Missing on earlier microprocessors.
+  • Number of instructions increased.
+  – From 45 on the 4004, to 246 on the 8085.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ – The Pentium microprocessor (Intel 1993):
+  • Intel decided not to use a number (in the naming) because it appeared to be impossible to copyright a
+  number.
+  • Originally named the P5 or 80586.
+  • First versions were working at 60 MHz & 66 MHz, and a speed of 110 MIPs, while fastest version produced
+  233 MHZ Pentium (a three and one-half the first version).
+  • Cache size was increased to 16KB vs. 8KB in 80486.
+  • Memory system up to 4G bytes, data bus width 64 bits.
+
+ A Historical Background
+•The Microprocessor Age (Cont.):
+ –The Pentium Pro microprocessor (Intel 1996):
+  • A recent release of Intel, named P6.
+  • 3 integer units, floating‐point unit, clock frequency of 150 and 166 MHZ.
+  • 16K level‐one cache (L1), 256K level‐two cache (L2).
+  • Executes up to three instructions at a time, execute in parallel.
+  • Efficiently execute 32‐bit code.
+  • Can address 4G-byte or a 64G-byte memory system.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ –The Pentium II microprocessor (Intel 1997):
+  • Represents new direction for Intel.
+  • On a small circuit board, instead of being an integrated circuit.
+  • The microprocessor on the Pentium II module actually Pentium Pro with MMX
+  extensions.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ –The Pentium III microprocessor (Intel 1999):
+  • Faster core than Pentium II.
+  • 32-bit microprocessor,
+  • 64GB main memory.
+  • 800MHZ and above.
+  • On-chip 256KB L2 cache (at-speed).
+  • Memory transfers 100MHz to 133MHz.
+  • Dual Independent Bus (simultaneous L2 and system memory access).
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ – The Pentium 4 microprocessor (Intel 2000):
+  • Uses Intel P6 architecture.
+  • Up to 3.2 GHz and faster.
+  • Supporting chip sets that use RAMBUS or DDR memory instead of SDRAM technology.
+
+A Historical Background
+•The Microprocessor Age (Cont.):
+ – Biggest advancement is the inclusion of multiple cores i3, i5, i7:
+  • Each core executes a separate task in a program.
+  • Increases the speed of execution if program is written to take advantage of multiple cores which
+  is called “multithreaded applications”.
+  • Intel manufactures dual and quad core versions; number of cores will likely increase to eight or
+  even sixteen.
+
+A Historical Background
+Conceptual views of the 80486, Pentium
+Pro, Pentium II, Pentium III, Pentium 4,
+and Core2 microprocessors.
+
+Outlines
+1. Introduction
+2. Important Definitions & Concepts
+3. A Historical Background.
+4. The Microprocessor-Based Computer System.
+5. Number Systems.
+6. Computer Data Formats.
+
+The Microprocessor-Based Computer
+System
+•The block diagram of a computer system:
+
+Outlines
+1. Introduction
+2. Important Definitions & Concepts
+3. A Historical Background.
+4. The Microprocessor-Based Computer System.
+5. Number Systems.
+6. Computer Data Formats.
+
+Number Systems
+Humans use decimal arithmetic (base 10) while computers use the binary (base 2)
+system.
+Using of a microprocessor requires working knowledge of numbering systems.
+◦ Decimal.
+◦ Binary.
+◦ Hexadecimal.
+
+Number Systems
+•Digits:
+ –In base 10 (decimal) there are 10 digits:
+  • 0, 1, 2, 3, 4, 5, 6, 7, 8 & 9.
+ –In base 2 (binary) there are only two digits:
+  • 0 & 1.
+  • Commonly referred to as bits.
+  • The binary system is used in computers because the two digits represent the two voltage levels off & on.
+ –In base 16 (hexadecimal) there are 10 digits and 6 letters:
+  • 0, 1, 2, 3, 4, 5, 6, 7, 8 , 9, A, B, C, D, E & F.
+
+Outlines
+1. Introduction
+2. Important Definitions & Concepts
+3. A Historical Background.
+4. The Microprocessor-Based Computer System.
+5. Number Systems.
+6. Computer Data Formats.
+
+Computer Data Formats
+Because all information in the computer must be represented by 0s & 1s, binary
+patterns must be assigned to letters and other characters.
+Common data formats:
+ ◦ ASCII.
+ ◦ Unicode.
+ ◦ BCD.
+ ◦ Signed and unsigned integers.
+ ◦ Floating‐point numbers (real numbers).
+Other forms are available but are not commonly used.
+
+Computer Data Formats
+•ASCII data format:
+ – (American Standard Code for Information Interchange) data format, represents
+  alphanumeric characters in computer memory.
+ – Standard ASCII code is a 7-bit code.
+ – Assigns binary patterns for:
+  • Numbers 0 to 9.
+  • All English alphabet letters, upper- and lower-case.
+  • Also many control codes & punctuation marks.
+
+Computer Data Formats
+ •ASCII data format:
+
+Computer Data Formats
+•ASCII data format:
+ –(American Standard Code for Information Interchange) data
+  format, represents alphanumeric characters in computer
+  memory.
+ –Standard ASCII code is a 7-bit code.
+ –The 8th bit (MSB) in printing:
+  • If 0, for alphanumeric printing.
+  • If 1, for graphics printing.
+
+Computer Data Formats
+•ASCII data format:
+ – (American Standard Code for Information Interchange) data format,
+  represents alphanumeric characters in computer memory.
+ – Standard ASCII code is a 7-bit code.
+ – The 8th bit (MSB) in personal computer:
+ – If 1, store some foreign letters and punctuation, Greek & mathematical
+  characters, box-drawing & other special characters.
+ – Called Extended ASCII characters.
+
+Computer Data Formats
+•ASCII data format:
+
+Computer Data Formats
+•Unicode data format:
+ – Many Windows‐based applications use the Unicode system to store alphanumeric data.
+ – Stores each character as 16‐bit data.
+ – Codes 0000H–00FFH are the same as standard ASCII code.
+ – Remaining codes, 0100H–FFFFH, store all special characters from many character sets.
+ – Allows software for Windows to be used in many countries around the world.
+
+Computer Data Formats
+ •BCD data format:
+  –(Binary‐Coded Decimal): digit from 00002 to 10012, (0 to 9
+  decimal).
+  –Stored in two forms:
+  • Packed form: stored as two digits per byte.
+  – Used for BCD addition and subtraction in the instruction set of the microprocessor.
+  • Unpacked form: stored as one digit per byte.
+  – Returned from a keypad or keyboard (devices that perform a minimal amount of
+  simple arithmetic).
+
+Computer Data Formats
+•BCD data format:
+ – (Binary‐Coded Decimal): digit from 00002 to 10012, (0 to 9 decimal).
+ – Stored in two forms:
+
+Computer Data Formats
+•Word-Sized data format:
+ – A word (16-bits) is formed with two bytes of data.
+ – The least significant byte always stored in the lowest‐numbered memory location.
+  Most significant byte is stored in the highest.
+ – This method of storing a number is called the little endian format.
+
+Computer Data Formats
+•Word-Sized data format:
+ – Example: figure 1-15:
+
+  The only difference
+  between a signed
+  and an unsigned
+  word in the leftmost
+  bit position.
+
+  Value10
+Decimal System  1
+A numbering system is a way for
+representing certain value in different
+ways.
+Decimal system (base = 10): We have 10
+symbols to represent values
+(0,1,2,3,4,5,6,7,8,9).
+When finishing all the symbols in a digit,  12
+we make it zero and add one to the next  13
+digit.  14
+  16  43
+
+  Value10
+Decimal System  1
+Decimal system (base = 10):
+◦ Number of representable values in N
+  digits: 𝑀 = 10𝑁
+◦ Range of values: 0  𝑀 − 1  7
+◦ Examples:  8
+  No. of  No. of representable  Values range  10
+  digits (N)  values (10N)  (010N-1)  11
+  1  10  09  12
+  2  100  0  99  13
+  3  1000  0  999
+  4  10000  0  9999  16  44
+
+  Value2  Value10
+  0  0
+Binary System  1
+  11  3
+Binary system (base = 2): We have 2
+  100  4
+symbols to represent values (0,1).
+  101  5
+When finishing all the symbols in a digit  110  6
+(bit), we make it zero and add one to  111  7
+the next digit (bit).  1000  8
+  1001  9
+We need too many bits for representing
+  1010  10
+relatively small values:
+  1011  11
+  (1000)10 = (11 1110 1000)2  1100  12
+  1101  13
+  (1,000,000)10 =
+  1110  14
+  (1111 0100 0010 0100 0000)2  1111  15
+  10000  16  45
+
+  Value2  Value10  Value16
+  0  0  0
+Hexadecimal System  1
+  11  3  3
+Hexadecimal system (base = 16): We
+  100  4  4
+have 16 symbols to represent values
+  101  5  5
+(0,1,2,3,4,5,6,7,8,9,A,B,C,D,E,F).
+  110  6  6
+When finishing all the symbols in a digit,  111  7  7
+we make it zero and add one to the next  1000  8  8
+digit.  1001  9  9
+  1010  10  A
+Significantly less bits are required to
+  1011  11  B
+represent the same values:  1100  12  C
+  (1000)10 = (3E8)16  1101  13  D
+  1110  14  E
+  (1,000,000)10 = (F4240)16
+  1111  15  F
+  10000  16  10 46
+
+  Value2  Value10  Value16
+  0  0  0
+Hexadecimal System  1
+  11  3  3
+Hexadecimal system (base = 16):
+  100  4  4
+◦ Number of representable values in N
+  101  5  5
+  digits: 𝑀 =?
+  110  6  6
+◦ Range of values: 0  ?  111  7  7
+  1000  8  8
+  1001  9  9
+  1010  10  A
+  1011  11  B
+  1100  12  C
+  1101  13  D
+  1110  14  E
+  1111  15  F
+  10000  16  10 47
+
+  Value2  Value10  Value16
+  0  0  0
+Hexadecimal System  1
+  11  3  3
+Hexadecimal system (base = 16):
+  100  4  4
+◦ Number of representable values in N
+  101  5  5
+  digits: 𝑀 = 16𝑁
+  110  6  6
+◦ Range of values: 0  𝑀 − 1  111  7  7
+  1000  8  8
+  1001  9  9
+  1010  10  A
+  1011  11  B
+  1100  12  C
+  1101  13  D
+  1110  14  E
+  1111  15  F
+  10000  16  10 48
+
+  Value2  Value8  Value10  Value16
+  0  0  0  0
+Octal System  1
+  11  3  3  3
+Octal system (base = 8): We have 8
+  100  4  4  4
+symbols to represent values
+  101  5  5  5
+(0,1,2,3,4,5,6,7).
+  110  6  6  6
+When finishing all the symbols in a digit,  111  7  7  7
+we make it zero and add one to the next  1000  10  8  8
+digit.  1001  11  9  9
+  1010  12  10  A
+Number of representable values in N
+  1011  13  11  B
+digits: 𝑀 = 8𝑁  1100  14  12  C
+Range of values: 0  𝑀 − 1  1101  15  13  D
+  1110  16  14  E
+  1111  17  15  F
+  10000  20  16 49  10
+
+  Value2  Value5  Value8  Value10  Value16
+  0  ?  0  0  0
+Other Systems  1
+  ?
+  ?
+  11  ?  3  3  3
+What about the base 5 system
+  100  ?  4  4  4
+for example?
+  101  ?  5  5  5
+  110  ?  6  6  6
+  111  ?  7  7  7
+  1000  ?  10  8  8
+  1001  ?  11  9  9
+  1010  ?  12  10  A
+  1011  ?  13  11  B
+  1100  ?  14  12  C
+  1101  ?  15  13  D
+  1110  ?  16  14  E
+  1111  ?  17  15  F
+  10000  ?  20  16 50  10
+
+  Value2  Value5  Value8  Value10  Value16
+  0  0  0  0  0
+Other Systems  1
+  11  3  3  3  3
+What about the base 5 system
+  100  4  4  4  4
+for example?
+  101  10  5  5  5
+ ◦ We have 5 symbols to  110  11  6  6  6
+  represent values (0,1,2,3,4).  111  12  7  7  7
+ ◦ When finishing all the symbols  1000  13  10  8  8
+  in a digit, we make it zero and  1001  14  11  9  9
+  add one to the next digit.  1010  20  12  10  A
+ ◦ Number of representable  1011  21  13  11  B
+  values in N digits: 𝑀 = 5𝑁  1100  22  14  12  C
+  1101  23  15  13  D
+  1110  24  16  14  E
+  1111  30  17  15  F
+  10000  31  20  16 51  10
+
+  Value2  Value5  Value8  Value10  Value16
+  0  0  0  0  0
+Other Systems  1
+  11  3  3  3  3
+Any base-b system:
+  100  4  4  4  4
+◦ There is no single symbol to
+  101  10  5  5  5
+  represent the system base (𝑅) or
+  110  11  6  6  6
+  higher. System base is always
+  111  12  7  7  7
+  represented as 10 in all
+  numbering system.  1000  13  10  8  8
+  1001  14  11  9  9
+◦ There will be 𝑅 symbols to
+  1010  20  12  10  A
+  represent all values.
+  1011  21  13  11  B
+◦ Number of representable values  1100  22  14  12  C
+  in N digits: 𝑀 = 𝑅𝑁 .
+  1101  23  15  13  D
+◦ Range: 0 → 𝑀 − 1  1110  24  16  14  E
+  1111  30  17  15  F
+  10000  31  20  16 52  10
+
+Value of Representation
+To find the value of any representation in any numbering system
+we multiply each digit by its corresponding weight.
+Decimal system: Example value of (278)10:
+  Digits  2  7  8
+
+  Weights  102  101  100
+
+  Weights  100  10  1
+
+  Weighted digits  2×100  7×10  8×1
+  Value  278  53
+
+Value of Representation
+To find the value of any representation in any numbering system
+we multiply each digit by its corresponding weight.
+Decimal system: Example value of (7129.45)10:
+  Digits  7  1  2  9  .  4  5
+
+  Weights  103  102  101  100  10-1  10-2
+
+  Weights  1000  100  10  1  0.1  0.01
+
+  Weighted 2×1000  7×100  2×10  9×1  4×0.1  5×0.01
+  Value  7129.45
+
+Converting to Decimal
+To find the value of any representation in any numbering system
+we multiply each digit by its corresponding weight.
+Binary system: Example value of (1101)2:
+  Digits  1  1  0  1
+
+  Weights  23  22  21  20
+
+  Weights  8  4  2  1
+
+  Weighted digits  1×8  1×4  0×2  1×1
+  Value  (13)10  55
+
+Converting to Decimal
+To find the value of any representation in any numbering system
+we multiply each digit by its corresponding weight.
+Octal system: Example value of (263)8:
+  Digits  2  6  3
+
+  Weights  82  81  80
+
+  Weights  64  8  1
+
+  Weighted digits  2×64  6×8  3×1
+  Value  (179)10  56
+
+Converting to Decimal
+To find the value of any representation in any numbering system
+we multiply each digit by its corresponding weight.
+Hexadecimal system: Example value of (2A)16:
+  Digits  2  A
+  A  10
+  Weights  161  160  B  11
+  C  12
+  Weights  16  1  D  13
+  E  14
+  Weighted digits  2×16  A×1=?  F  15
+
+  Value  (179)10  57
+
+Converting to Decimal
+Generally, converting a number from any base R into decimal:
+◦ Example: Given NR=(dNdN-1…d1d0.d-1d-2…d-P)R convert it to base
+  10.
+
+◦ N10 dN  dN-1 = d R0 +d1d R1d0+ d R
+  …
+  0  1  2
+  d-12 + …d-2+ d Rn-1d+-P
+  …
+  n-1
+  dnRnRN  RN-1  R 1  R 0  R -1  R -2  R-P
+  + d-1R-1 + d-2R-2 + … + d-PR-P
+  𝑁
+  𝑁10 =  𝑑𝑘 × 𝑅𝑘
+  𝑘=−𝑃
+
+Value of Representation
+This is how to convert a number from any numbering system into
+decimal.
+
+How to convert a decimal number into its representation in other
+systems?
+
+Converting from Decimal  1
+Converting a decimal integer to binary (base  2 13
+2):  6
+◦ Example: Given (13)10
+◦ By iterative division by 2 till reaching 0.
+◦ The representation is the reminder.
+  13  1
+  =6
+  2  2
+
+Converting from Decimal  0  1
+Converting a decimal integer to binary (base  2 13
+2):  2 6
+◦ Example: Given (13)10  3
+◦ By iterative division by 2 till reaching 0.
+◦ The representation is the reminder.
+  6  0
+  =3
+  2  2
+
+Converting from Decimal  1  0  1
+Converting a decimal integer to binary (base  2 13
+2):  2 6
+◦ Example: Given (13)10  2 3
+◦ By iterative division by 2 till reaching 0.  1
+◦ The representation is the reminder.
+  3  1
+  =1
+  2  2
+
+Converting from Decimal  1  1  0  1
+Converting a decimal integer to binary (base  2 13
+2):  2 6
+◦ Example: Given (13)10  2 3
+◦ By iterative division by 2 till reaching 0.  2 1
+◦ The representation is the reminder.  0
+  1  1
+  =0
+  2  2
+
+Converting from Decimal  1  1  0  1
+Converting a decimal integer to binary (base  2 13
+2):  2 6
+◦ Example: Given (13)10  2 3  (13)10
+◦ By iterative division by 2 till reaching 0.  2 1  = (1101)2
+◦ The representation is the reminder.  0
+
+Converting from Decimal  1  1  0  1
+Converting a decimal integer to binary (base  2 13
+2):  2 6
+◦ Example: Given (13)10  2 3  (13)10
+◦ By iterative division by 2 till reaching 0.  2 1  = (1101)2
+◦ The representation is the reminder.  0
+Converting a decimal fraction to binary (base
+2):
+  0.375 × 2 = 0.75
+◦ Example: Given (0.375)10
+  0.75 × 2 = 1.5
+  0.5  × 2 = 1.0
+  0.0
+  (0.)2
+
+Converting from Decimal  1  1  0  1
+Converting a decimal integer to binary (base  2 13
+2):  2 6
+◦ Example: Given (13)10  2 3  (13)10
+◦ By iterative division by 2 till reaching 0.  2 1  = (1101)2
+◦ The representation is the reminder.  0
+Converting a decimal fraction to binary (base
+2):
+  0.375 × 2 = 0.75
+◦ Example: Given (0.375)10
+  0.75 × 2 = 1.5
+◦ By iterative multiplication by 2 till reaching 0.  0.5  × 2 = 1.0
+  Representation is the integer part.  0.0
+  (0.0)2
+
+Converting from Decimal  1  1  0  1
+Converting a decimal integer to binary (base  2 13
+2):  2 6
+◦ Example: Given (13)10  2 3  (13)10
+◦ By iterative division by 2 till reaching 0.  2 1  = (1101)2
+◦ The representation is the reminder.  0
+Converting a decimal fraction to binary (base
+2):
+  0.375 × 2 = 0.75
+◦ Example: Given (0.375)10
+  0.75 × 2 = 1.5
+◦ By iterative multiplication by 2 till reaching 0.  0.5  × 2 = 1.0
+  Representation is the integer part.  0.0
+  (0.01)2
+
+Converting from Decimal  1  1  0  1
+Converting a decimal integer to binary (base  2 13
+2):  2 6
+◦ Example: Given (13)10  2 3  (13)10
+◦ By iterative division by 2 till reaching 0.  2 1  = (1101)2
+◦ The representation is the reminder.  0
+Converting a decimal fraction to binary (base
+2):
+  0.375 × 2 = 0.75
+◦ Example: Given (0.375)10
+  0.75 × 2 = 1.5
+◦ By iterative multiplication by 2 till reaching 0.  0.5  × 2 = 1.0
+  Representation is the integer part.  0.0
+  (0.011)2
+
+Converting from Decimal  1  1  0  1
+Converting a decimal integer to binary (base  2 13
+2):  2 6
+◦ Example: Given (13)10  2 3  (13)10
+◦ By iterative division by 2 till reaching 0.  2 1  = (1101)2
+◦ The representation is the reminder.  0
+Converting a decimal fraction to binary (base
+2):
+  0.375 × 2 = 0.75
+◦ Example: Given (0.375)10
+  0.75 × 2 = 1.5
+◦ By iterative multiplication by 2 till reaching 0.  0.5  × 2 = 1.0
+  Representation is the integer part.  0.0
+  (0.375)10 = (0.011)2
+
+Converting from Decimal
+Converting a decimal integer to octal (base
+8): HOW ??
+◦ Example: Given (2282)10
+
+Converting from Decimal  2
+Converting a decimal integer to octal (base 8):  8 2282
+HOW ??  285
+◦ Example: Given (2282)10
+◦ By iterative division by 8 till reaching 0.
+◦ The representation is the reminder.
+  2282  1  2
+  = 285 = 285
+  8  4  8
+
+Converting from Decimal  5  2
+Converting a decimal integer to octal (base 8):  8 2282
+HOW ??  8 285
+◦ Example: Given (2282)10  35
+◦ By iterative division by 8 till reaching 0.
+◦ The representation is the reminder.
+  285  5
+  = 35
+  8  8
+
+Converting from Decimal  3  5  2
+Converting a decimal integer to octal (base 8):  8 2282
+HOW ??  8 285
+◦ Example: Given (2282)10  8 35
+◦ By iterative division by 8 till reaching 0.  4
+◦ The representation is the reminder.
+  35  3
+  =4
+  8  8
+
+Converting from Decimal  4  3  5  2
+Converting a decimal integer to octal (base 8):  8 2282
+HOW ??  8 285
+◦ Example: Given (2282)10  8 35
+◦ By iterative division by 8 till reaching 0.  8 4
+◦ The representation is the reminder.  0
+  4  4
+  =0
+  8  8
+
+Converting from Decimal  4  3  5  2
+Converting a decimal integer to octal (base 8):  8 2282
+HOW ??  8 285
+◦ Example: Given (2282)10  8 35  (2282)10
+◦ By iterative division by 8 till reaching 0.  8 4  = (4352)8
+◦ The representation is the reminder.  0
+Converting a decimal fraction to octal (base
+8): HOW ??
+◦ Example: Given (0.75)10
+
+Converting from Decimal  4  3  5  2
+Converting a decimal integer to octal (base 8):  8 2282
+HOW ??  8 285
+◦ Example: Given (2282)10  8 35  (2282)10
+◦ By iterative division by 8 till reaching 0.  8 4  = (4352)8
+◦ The representation is the reminder.  0
+Converting a decimal fraction to octal (base 8):
+HOW ??
+◦ Example: Given (0.75)10  0.75  × 8 = 6.0
+◦ By iterative multiplication by 8 till reaching 0.  0.0
+  Representation is the integer part.
+  (0.75)10 = (0.6)8
+
+Converting from Decimal  …  R2  R1  R0
+Generally, converting a decimal integer into  R X10
+base-b system:  R Q0
+◦ By iterative division by b till reaching 0.  ⋮  ⋮
+◦ Given X10
+  𝑋10  𝑅0  0
+  = 𝑄0
+  𝑏  𝑏
+
+  𝑄0  𝑅1
+  = 𝑄1
+  𝑏  𝑏
+  ...
+◦ XR = (…R2R1R0)b
+
+Converting from Decimal  …  R2  R1  R0
+Generally, converting a decimal fraction into  R X10
+base-b system:  R Q0
+◦ By iterative multiplication by b till reaching 0.  ⋮  ⋮
+◦ Given X10
+◦ XR = (0.i1i2i3…)b  0
+
+  X10  × b = i1.f1
+  0.f1  × b = i2.f2
+  …
+  0.0
+
+Converting from Decimal
+Shortcut method for decimal to binary conversion:
+◦ Put ones into the bits corresponding to composing weights.
+◦ Example: Convert the numbers 9, 21, 12.25 into binary.
+
+  Weights  25  24  23  22  21  20  2-1  2-2
+  Weights  32  16  8  4  2  1  0.5 0.25
+
+  9=  0  0  1  0  0  1 . 0  0
+  21 =  0  1  0  1  0  1 . 0  0
+  12.25 =  0  0  1  1  0  0 . 0  1  79
+
+Converting from Decimal
+Shortcut method for decimal to binary conversion:
+◦ Put ones into the bits corresponding to composing weights.
+◦ Example: Convert the numbers 9, 21, 12.25 into binary.
+  (9)10 = (1001)2
+  (21)10 = (10101)2
+  (12.25)10 = (1100.01)2
+
+  9=  0  0  1  0  0  1 . 0  0
+  21 =  0  1  0  1  0  1 . 0  0
+  12.25 =  0  0  1  1  0  0 . 0  1  80
+
+Converting from Decimal
+Shortcut method for decimal to binary conversion:
+◦ Put ones into the bits corresponding to composing weights.
+◦ Example: Convert the numbers 9, 21, 12.25 into binary.
+  (9)10 = (1001)2
+  (21)10 = (10101)2
+  (12.25)10 = (1100.01)2
+
+◦ This can be done for any numbering system but consider
+  multiplication of each weight.
+
+Binary, Octal & Hexadecimal
+Shortcut method: From binary to any
+other power-of-2 system (4,8,16):
+◦ Given a number in binary and it is  Binary  Octal
+  required to convert it into octal (base 8).  000  0
+◦ Starting from the point, divide it into  (10110.01)2  001  1
+  groups of log2 8 = 3 bits. Add zeros to the    010  2
+  left in integer and right in fraction if  010 110 . 010 011  3
+  needed.    100  4
+◦ Convert each group as binary into octal  (26.2)8  101  5
+  digit.  110  6
+  111  7
+
+Binary, Octal & Hexadecimal  Binary
+  Hexa
+  0001  1
+Shortcut method: From binary to any  0010  2
+other power-of-2 system (4,8,16):  0011  3
+◦ Given a number in binary and it is required  0100  4
+  to convert it into hexadecimal (base 16).  0101  5
+  HOW?  (1011110)2  0110  6
+  0111  7
+◦ Starting from the point, divide it into  
+  groups of log2 16 = 4 bits. Add zeros to the 0101 1110  1000  8
+  left in integer and right in fraction if  1001  9
+    1010  A
+  needed.
+  (5E)16  1011  B
+◦ Convert each group as binary into
+  1100  C
+  hexadecimal digit.
+  1101  D
+  1110  E
+  111183  F
+
+Binary, Octal & Hexadecimal
+Shortcut method: From any power-of-2
+system (4,8,16) to binary:
+◦ Given a number in octal (base 8) and it is  Binary  Octal
+  required to convert it into binary. HOW?  000  0
+◦ Starting from the point, convert each  (23.2)8  001  1
+  digit into group of log2 16 = 4 bits. Add    010  2
+  zeros to the left in integer and right in  010 011 . 010 011  3
+  fraction if needed.    100  4
+  101  5
+  (10011.01)2
+  110  6
+  111  7
+
+Binary, Octal & Hexadecimal  Binary
+  Hexa
+  0001  1
+Shortcut method: From any power-of-2  0010  2
+system (4,8,16) to binary:  0011  3
+◦ Given a number in hexadecimal (base 16)  0100  4
+  and it is required to convert it into binary.  0101  5
+  HOW?  (A5)16  0110  6
+  0111  7
+◦ Starting from the point, convert each  
+  digit into group of log2 8 = 3 bits. Add  1000  8
+  1010 0101  1001  9
+  zeros to the left in integer and right in  
+  fraction if needed.  1010  A
+  (10100101)2  1011  B
+  1100  C
+  1101  D
+  1110  E
+  111185  F
+
+Binary, Octal & Hexadecimal
+How to convert between octal and hexadecimal?
+◦ First convert to binary then to the required system.
+
+  (26.2)8  (16.4)16
+    
+  (010 110 . 010)2  (0001 0110 . 0100)2
+    
+  (0001 0110 . 0100)2  (010 110 . 010)2
+    
+◦ Or convert to(16.4)
+  decimal
+  then to the required system.
+  (26.2)8
+
+Thanks

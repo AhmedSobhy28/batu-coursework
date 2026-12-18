@@ -1,0 +1,353 @@
+Choose the correct answer:
+
+Q1. What was the main effect of electronic communications on information transmission?
+
+A. It increased the cost of communication.
+B. It reduced the speed of communication.
+C. It increased the speed of information transmission.
+D. It stopped globalization.
+
+Q2. Which technology contributed significantly to globalization?
+
+A. Telegraph only
+B. World Wide Web (WWW)
+C. Printer
+D. HUB
+
+Q3. Which of the following represents the three faces of networking?
+
+A. LAN, WAN, MAN
+B. Security, Routing, Switching
+C. Fundamental concepts, Technologies, Management
+D. Hardware, Software, Internet
+
+Q4. What does LAN stand for?
+
+A. Large Area Network
+B. Local Area Network
+C. Long Access Network
+D. Logical Area Network
+
+Q5. A network that connects computers within a room or building is called:
+
+A. WAN
+B. Internet
+C. LAN
+D. Extranet
+
+Q6. Which network type operates over a wider geographical area, typically more than a few
+tens of kilometers?
+
+A. LAN
+B. WAN
+C. Intranet
+D. Ethernet
+
+Q7. Which device connects a local network to other networks, such as the Internet?
+
+A. Printer
+B. HUB
+C. Router
+D. File Server
+
+Q8. Which server is responsible for providing shared files to network users?
+
+A. File Server
+B. Web Server
+C. Print Server
+D. Router
+
+Q9. Which of the following is a private network accessible only to people inside an
+organization?
+
+A. Internet
+B. Extranet
+C. Intranet
+D. WAN
+
+Q10. A company allows its suppliers to access specific inventory information through a
+secure portal. This is an example of:
+
+A. Internet
+B. Intranet
+C. Extranet
+D. LAN only
+
+Q11. Which statement about an Extranet is correct?
+
+A. It is accessible to everyone without restrictions.
+B. It provides access to authorized external users.
+C. It is used only inside an organization.
+D. It does not use Internet technologies.
+
+Q12. What is the main advantage of a multi-layer network model?
+
+A. It increases hardware requirements.
+B. It makes implementation easier by dividing functions into smaller components.
+C. It eliminates network protocols.
+D. It removes the need for operating systems.
+
+Q13. Who created the OSI model?
+
+A. DARPA
+B. IEEE
+C. ISO
+D. Microsoft
+
+Q14. In which year was the OSI model created as a framework for computer network
+standards?
+
+A. 1970
+B. 1980
+C. 1984
+D. 2004
+
+Q15. How many layers does the OSI model contain?
+
+A. 4
+B. 5
+C. 6
+D. 7
+
+Q16. Which organization originally created the Internet Model?
+
+A. ISO
+B. DARPA
+C. IEEE
+D. Cisco
+
+Q17. Which OSI layer is responsible for making routing decisions?
+
+A. Physical
+B. Data Link
+C. Network
+D. Transport
+
+Q18. Which layer is responsible for formatting data for presentation to the user?
+
+A. Session
+B. Presentation
+C. Application
+D. Transport
+
+Q19. Which layer defines how individual bits are formatted for transmission through the
+network?
+
+A. Network
+B. Data Link
+C. Physical
+D. Application
+
+Q20. Which of the following is a Network Layer protocol?
+
+A. HTTP
+B. TCP
+C. IP
+D. Ethernet
+
+Part 2: True or False
+
+10 Questions
+
+Write (True) or (False):
+
+Q21. The Internet is a private network accessible only to employees of an organization.
+
+Q22. An Intranet uses Internet technologies.
+
+Q23. An Extranet allows authorized external users to access specific organizational
+resources.
+
+Q24. LANs are generally used to connect computers across countries.
+
+Q25. The OSI model consists of five layers.
+
+Q26. The Internet Model is based on the TCP/IP protocol suite.
+
+Q27. The Session Layer is responsible for initiating, maintaining, and terminating logical
+sessions.
+
+Q28. The Transport Layer handles end-to-end communication issues.
+
+Q29. The Data Link Layer is responsible for making routing decisions.
+
+Q30. Protocols are sets of rules that define how devices communicate at each layer.
+
+Part 3: Complete the Following
+
+5 Questions
+
+Q31. LAN stands for __________.
+
+Q32. WAN stands for __________.
+
+Q33. The OSI model was created by __________ in __________.
+
+Q34. The Internet Model consists of __________ layers.
+
+Q35. The mnemonic used to remember the seven OSI layers from Physical to Application is
+__________.
+
+Part 4: Short Answer Questions
+
+5 Questions
+
+Q36. Explain the difference between Intranet and Extranet.
+
+Q37. Mention the three faces of networking.
+
+Q38. What are the main advantages of using multi-layer network models?
+
+Q39. Explain the main responsibilities of the Transport Layer.
+
+Q40. What is a network protocol?
+
+Part 5: Scenario-Based Questions
+
+5 Questions
+
+Q41. A university provides its employees with a private website containing internal policies
+and administrative documents. Students and external users cannot access it.
+
+Which type of network is being used?
+
+Q42. A company allows an external supplier to access a specific section of its internal
+system to check product availability.
+
+Which type of network is this? Explain why.
+
+Q43. A computer sends data to another computer through several routers. Which OSI layer
+is responsible for making routing decisions?
+
+Q44. During data transmission, a network layer adds its own addressing information to the
+message. At the receiving side, the corresponding layer removes that information.
+
+What network concept does this describe?
+
+Q45. A network administrator wants to identify the standard associated with each function:
+
+  •  Web communication
+
+  •  Reliable end-to-end transport
+
+  •  Logical addressing
+
+  •  LAN communication
+
+Mention one suitable standard for each function.
+
+Part 6: Answer Key
+
+MCQ Answers
+
+Question Answer Question Answer
+
+1  C  11  B
+
+2  B  12  B
+
+3  C  13  C
+
+4  B  14  C
+
+5  C  15  D
+
+6  B  16  B
+
+7  C  17  C
+
+8  A  18  B
+
+9  C  19  C
+
+10  C  20  C
+
+True or False Answers
+
+Question Answer Correction (if False)
+
+21  False  The Internet is publicly accessible.
+
+22  True  —
+
+23  True  —
+
+24  False  LAN connects devices in a limited area.
+
+25  False  OSI consists of 7 layers.
+
+26  True  —
+
+27  True  —
+
+28  True  —
+
+29  False  Network Layer makes routing decisions.
+
+30  True  —
+
+Complete Answers
+
+Question Answer
+
+31  Local Area Network
+
+32  Wide Area Network
+
+33  ISO – 1984
+
+34  Five (5)
+
+35  Please Do Not Touch Steve's Pet Alligator
+
+Short Answer – Suggested Answers
+
+Q36. Difference between Intranet and Extranet:
+
+  •  Intranet: A private network accessible only to people inside an organization.
+
+  •  Extranet: A private network that provides authorized external users with access to
+  specific resources.
+
+Q37. Three faces of networking:
+
+  1. Fundamental concepts of networking.
+
+  2. Technologies in use today.
+
+  3. Management of networking technologies.
+
+Q38. Advantages of multi-layer network models:
+
+  •  Breaking complex functions into smaller components.
+
+  •  Easier implementation.
+
+  •  Better organization of network functions.
+
+Q39. Transport Layer responsibilities:
+
+  •  End-to-end communication.
+
+  •  Message segmentation.
+
+  •  Maintaining logical connections between sender and receiver.
+
+Q40. What is a network protocol?
+
+A set of rules that defines how devices communicate at each layer and how layers interface
+with adjacent layers.
+
+Scenario-Based Answers
+
+Question Answer
+
+41  Intranet
+
+42  Extranet – because an authorized external supplier has access.
+
+43  Network Layer
+
+44  Encapsulation and Decapsulation
+
+45  HTTP, TCP, IP, Ethernet

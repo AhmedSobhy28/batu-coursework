@@ -1,0 +1,11 @@
+Example: find prefix length, the IP and subnet
+mask in binary system
+• Given: class C
+• IP address: 192.168.170.0
+• Prefix length is number of ones in subnet mask = 29
+
+Example: find prefix length, the IP and subnet
+mask in binary system
+• Given: class C
+• IP address: 192.168.170.0
+• Prefix length is number of ones in subnet mask = 25

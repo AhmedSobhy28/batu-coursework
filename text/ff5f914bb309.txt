@@ -1,0 +1,39 @@
+Networks Administration  Lecture 1
+
+  Topic: Introduction to Communications and Networking
+
+  Assignment
+
+Instructions: Answer in your own words. Use examples from the scenarios. Base model-layer
+names and standards on Lecture 1.
+
+  Question 1 — Network type and components
+  A small college department has 25 computers in one building, a shared printer, a file
+  server, and a router connecting it to other networks.
+
+  a. Identify the network type used within the building and explain why. (2)
+
+  b. Name two network components in the scenario and describe each role. (2)
+
+  c. What is the likely role of the router? (1)
+
+  Question 2 —Identify the suitable network for each use and justify each answer.
+  A company wants
+  (i)  employees to access internal policies, and
+
+  (ii)  selected suppliers to check inventory information.
+
+  Question 3 — Answer
+  a. State the number of layers in the OSI model and the Internet model described in
+  the lecture.
+
+  b. Explain one purpose of using a layered model.
+
+  c. Name the OSI layers responsible for routing decisions and end-to-end transport
+  issues.
+
+  Question 4 — Protocols and standards
+  For each item, state the layer shown in the lecture and its broad use:
+  HTTP, …………………………………………………………………………………………………………
+  TCP, …………………………………………………………………………………………………………
+  IP. …………………………………………………………………………………………………………

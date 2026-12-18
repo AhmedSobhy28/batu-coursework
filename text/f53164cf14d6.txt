@@ -1,0 +1,39 @@
+Information
+  Technology
+
+Computer Architecture
+
+Table of contents
+
+Intro….
+
+Intro….
+
+Microprocessor Speed
+
+Branch Prediction
+
+Data flow analysis
+
+Speculative execution
+
+In Brief…..
+
+Performance Balance
+
+Performance Balance
+
+Solution
+
+Handling of I/O devices
+
+Improvements in chip
+Organization and Architecture
+
+Increasing Clock speed-
+Logic Density
+
+Other Strategies to increase
+performance
+
+  Thank You

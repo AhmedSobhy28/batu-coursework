@@ -1,0 +1,99 @@
+Microprocessor
+  Tutorial 3
+
+  Base register: Gives us the starting location.
+  Displacement: Tells us how far to move from
+  that starting location.
+  Effective Address: The final memory offset
+  where we find the data.
+
+BX: Base Register  SI: Source Index
+BP: Base Pointer  DI: Destination Index
+
+  Displaces register AX with
+  the data stored at the
+  memory location 1234H
+
+ Copies value
+1234H into AX.
+
+  Pointer and index registers fall under the category of special purpose registers. These
+  are 16-bit registers primarily used for memory addressing and data manipulation.
+
+AX = 1234H
+AH = 12H
+AL = 34H
+
+Q1: Which instructions cannot be coded in 8086/8088 assembly language?
+
+  a. MOV AX, 27  b. MOV AL, 978  c. MOV DS, 9BF2H
+
+  d. MOV DS, BX  e. MOV AX, DL
+
+ a. MOV AX, 27  Valid  27 is an immediate value that fits in AX (16 bits).
+
+ b. MOV AL, 978  Invalid  AL is 8 bits and cannot hold 978 (which exceeds 255).
+
+ c. MOV DS, 9BF2H  Invalid  MOV does not allow an immediate value directly into a segment register.
+
+ d. MOV DS, BX  Valid  Both DS and BX are 16-bit registers. The 8086 supports transferring a 16-bit
+  general-purpose register into a segment register.
+
+ e. MOV AX, DL  Invalid  AX is 16 bits, while DL is 8 bits. The operand sizes must match.
+
+Q2: Suppose that DS = 0200H and BX = 0200H. Determine the data memory address
+accessed by each of the following instructions:
+
+  MOV AL, [2000H]
+  Segment = DS = 0200H
+  Offset = 2000H
+  PA = 0200H*10H + 2000H
+  PA = 2000H + 2000H = 4000H
+
+  Physical Address = Segment* 10H + Offset
+
+  MOV AL, [BX]
+  Segment = DS = 0200H
+  Offset = BX = 0200H
+  PA = 0200H * 10H + 0200H
+  PA = 2000H + 0200H = 2200H
+
+Q3: If AX = 3245H, BX = 5632H, CX = 672BH, CS = 2000H, SI = 62F4H, find the result of
+each line of the following program: (the memory map is shown below)
+
+  1) MOV DS, AX
+  2) MOV SI, 100H
+  3) MOV BX, 04H
+  4) ADD AX, [SI]
+
+Q4: What is wrong in the following instructions?
+
+  a) MOV BL, CX  b) MOV CS, SS  c) MOV [BX], [DI]
+
+  d) MOV [BX], 10H
+
+Q5: Identify the addressing modes, the source, and the destination operands in the
+following instructions:
+
+  a) MOV AL, 'A'  b) MOV AL, [200H]  c) MOV DI, [SI]
+
+  d) MOV CX, [BP]+98H  e) MOV BX, [SI+20H][BP]
+
+  Instruction  Addressing mode  Source operand  Destination operand
+
+  a  Immediate  Character 'A'  AL
+
+  b  Direct  Memory [DS:0200H]  AL
+
+  c  Register Indirect  Memory [DS:SI]  DI
+
+  d  Based Relative  Memory [SS:BP+98H]  CX
+
+  Based Indexed  Memory
+  e  BX
+  Relative  [SS:BP+SI+20H]
+
+BX and BP = Base registers.
+SI and DI = Index registers.
+Base + Index + Displacement = Effective Address.
+Segment × 10H + Effective Address = Physical Address.

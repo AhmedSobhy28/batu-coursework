@@ -1,0 +1,248 @@
+Lecture (5)
+" Data Communication”
+
+  Lecture (5)
+  " Data Communication”
+
+  Transmission
+
+Presented by : Dr. Maha Fathy
+
+ BANDWIDTH AND BITRATE
+
+❑ Bandwidth:
+  The maximum possible data transfer rate.
+❑ Bit Rate :
+  Number of bits transmitted per second.
+
+DATA COMMUNICATION  2
+
+ FACTORS AFFECTING BANDWIDTH AND BITRATE
+
+ Network Congestion:
+   High traffic can reduce effective bandwidth and bitrate.
+ Latency:
+   Delays in transmission can affect the perceived bitrate.
+ Protocol Overhead:
+   Additional data used for communication can reduce effective bitrate.
+ Medium Quality:
+   The quality of the transmission medium (cables,wireless) impacts
+  both bandwidth and bitrate.
+DATA COMMUNICATION  3
+
+ DEFINITION OF TRANSMISSION IMPAIRMENT
+
+ What isTransmission Impairment?
+ Degradation of a signal as it travels through a transmission
+  medium.
+ Impact: Can lead to loss of data integrity and quality
+  of communication.
+
+DATA COMMUNICATION  4
+
+ CAUSES OF TRANSMISSION IMPAIRMENT
+
+ Types of Impairments:
+   Attenuation:Reduction in signal strength over distance.
+   Noise: Unwanted electrical signals that distort the original signal.
+   Distortion:Alteration of the waveform of the signal.
+ Example:
+   A voice call may become affected due to these impairments.
+
+DATA COMMUNICATION  5
+
+ ATTENUATION
+
+ Definition:
+   The loss of signal strength as it travels through a medium.
+ Factors Influencing Attenuation:
+   Distance,medium type (copper,fiber optics),frequency of the
+  signal.
+ Example:
+   A long-distance telephone call may have reduced audio quality
+  due to attenuation.
+DATA COMMUNICATION  6
+
+ATTENUATION
+
+  ATTENUATION
+
+  DATA COMMUNICATION  7
+
+DATA COMMUNICATION  8
+
+ATTENUATION EXAMPLE
+
+  ATTENUATION EXAMPLE
+
+  Suppose a signal travels through a transmission
+  medium and its power is reduced to one-half. This
+  means that P2 is (1/2)P1. In this case, the
+  attenuation (loss of power) can be calculated as
+
+  DATA COMMUNICATION  9
+
+ATTENUATION EXAMPLE
+
+  ATTENUATION EXAMPLE
+
+  DATA COMMUNICATION  10
+
+  a signal travels from point 1 to point 4.In this case,the decibel value
+  can be calculated
+
+DATA COMMUNICATION  11
+
+Sometimes the decibel is used to measure signal power in milliwatts. In this case, it is referred to as dBm and is calculated as dBm = 10 log10 Pm , where Pm is the power in milliwatts.
+
+  Sometimes the decibel is used to measure signal
+  power in milliwatts. In this case, it is referred to as
+  dBm and is calculated as dBm = 10 log10 Pm , where
+  Pm is the power in milliwatts.
+
+DATA COMMUNICATION  12
+
+Example: Calculate the power of a signal with dBm = −30?
+
+ NOISE
+
+ Types of Noise:
+   Thermal Noise: Caused by the random motion of electrons in a
+  conductor.
+   Interference: Signals from other electronic devices or
+  environmental factors.
+   Crosstalk: Unwanted transfer of signals between communication
+  channels.
+ Example:
+   Radio static due to atmospheric noise interfering with the
+  transmission.
+DATA COMMUNICATION  14
+
+DATA COMMUNICATION  15
+
+SIGNAL-TO-NOISE RATIO (SNR) AND SNR IN DECIBELS
+
+  SIGNAL-TO-NOISE RATIO (SNR)AND SNR IN DECIBELS
+
+  DATA COMMUNICATION  16
+
+The power of a signal is 10 mW
+and the power of the noise is 1
+μW; what are the values of SNR
+and SNRdB ?
+Solution:
+The values of SNR and SNRdB
+can be calculated as follows:
+
+DATA COMMUNICATION  17
+
+  ThevaluesofSNRandSNRdBfora noiseless channel are
+
+  The values of SNR and SNRdB  for
+  a noiseless channel are
+
+  We can never achieve this ratio in real life;it is an ideal.
+
+DATA COMMUNICATION  18
+
+ DISTORTION
+
+ Definition:
+   Changes in the shape of the signal waveform during transmission.
+ Causes of Distortion:
+   Variations in the transmission medium,different signal
+  frequencies.
+ Example:
+   A music signal may sound altered if higher frequencies are
+  distorted.
+DATA COMMUNICATION  19
+
+DISTORTION
+
+  DISTORTION
+
+  DATA COMMUNICATION  20
+
+ EFFECTS OFTRANSMISSION IMPAIRMENT
+
+ Impact on Communication:
+   Reduced clarity and quality of signals.
+   Increased error rates in data transmission.
+ Example:
+   Data packets may be lost or corrupted,leading to retransmission
+  in network communications.
+
+DATA COMMUNICATION  21
+
+ REDUCING TRANSMISSION IMPAIRMENT
+
+ Techniques:
+   Amplification:Boosting signal strength
+   Shielding: Protecting cables to reduce noise and interference.
+
+   Example:
+   Using fiber optic cables to minimize attenuation and improve data
+  quality.
+
+DATA COMMUNICATION  22
+
+  DATA RATE LIMITS
+
+ A very important consideration in data communications is
+  how fast we can send data, in bits per second, over a
+  channel. Data rate depends on three factors:
+  1.The bandwidth available
+  2.The level of the signals we use
+  3.The quality of the channel (the level of noise)
+
+DATA COMMUNICATION  23
+
+ NOISELESS CHANNEL
+
+ Definition:
+   A channel without any noise or interference,where the signal is
+  transmitted perfectly.
+ Nyquist Bit Rate:
+
+DATA COMMUNICATION  24
+
+Consider a noiseless channel with a bandwidth of 3000 Hz
+transmitting a signal with two signal levels.The maximum bit
+rate can be calculated as
+
+DATA COMMUNICATION  25
+
+Consider the same noiseless channel transmitting a signal
+with four signal levels (for each level, we send 2 bits).The
+maximum bit rate can be calculated as
+
+DATA COMMUNICATION  26
+
+DATA COMMUNICATION  27
+
+ NOISY CHANNEL
+
+ Definition:
+   A channel where noise can interfere with the signal,causing
+  potential data loss or distortion.
+
+DATA COMMUNICATION  28
+
+ PRACTICAL APPLICATION OF LIMITS
+
+ Nyquist Limit:
+   Used in designing systems where noise is negligible (e.g.,fiber
+  optics).
+ Shannon Limit:
+   Helps in determining the maximum capacity for systems like
+  cellular networks,Wi-Fi,and satellite communications.
+
+DATA COMMUNICATION  29
+
+DATA COMMUNICATION  30
+
+  Thank you!
+
+  Thank you!
+
+DATA COMMUNICATION  31

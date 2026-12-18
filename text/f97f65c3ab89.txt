@@ -1,0 +1,446 @@
+DHCP & NAT
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  1
+
+DHCPv4 Concepts
+DHCPv4 Server and Client
+•  Dynamic Host Configuration Protocol v4 (DHCPv4) assigns IPv4 addresses and other
+  network configuration information dynamically. Because desktop clients typically make up the
+  bulk of network nodes, DHCPv4 is an extremely useful and timesaving tool for network
+  administrators.
+•  A dedicated DHCPv4 server is scalable and relatively easy to manage. However, in a small
+  branch or SOHO location (Small Office / Home Office network) , a Cisco router can be
+  configured to provide DHCPv4 services without the need for a dedicated server. Cisco IOS
+  software supports an optional, full-featured DHCPv4 server.
+•  The DHCPv4 server dynamically assigns, or leases, an IPv4 address from a pool of
+  addresses for a limited period of time chosen by the server, or until the client no longer
+  needs the address.
+•  Clients lease the information from the server for an administratively defined period.
+  Administrators configure DHCPv4 servers to set the leases to time out at different intervals.
+  The lease is typically anywhere from 24 hours to a week or more. When the lease
+  expires, the client must ask for another address, although the client is typically reassigned
+  the same address.
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  2
+
+DHCPv4 Concepts
+DHCPv4 Operation
+  DHCPv4 works in a client/server mode. When a client communicates with a DHCPv4
+  server, the server assigns or leases an IPv4 address to that client.
+  • The client connects to the network with that leased IPv4 address until the lease
+  expires. The client must contact the DHCP server periodically to extend the lease.
+  • This lease mechanism ensures that clients that move or power off do not keep
+  addresses that they no longer need.
+  • When a lease expires, the DHCP server returns the address to the pool where it can
+  be reallocated as necessary.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  3
+
+  DHCP service used to
+  give the private IPs to
+Public IP used to  the connected device
+connect the internet  with router.
+The router gives the
+  NAT: network address
+devices private IP to  translation used to convert
+contact via public IP to  from private IP to public IP
+internet  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential
+
+  and vice versa.
+
+  DHCP
+Dynamic host Configuration protocol
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  5
+
+IP distribution
+
+We should distribute the Ips for all connected devices related to network
+  address to get the host able to connect to the network
+IP Types
+•  Static IP
+•  Dynamic IP
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  6
+
+  192.168.1.0 → network address
+To distribute the IPs for the devices
+  192.168.1.255 → broadcast address
+  to send for all devices
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  7
+
+Static IP
+Used to insert
+manually unique
+IP for each host
+  to avoid IP
+  conflict
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  8
+
+Static IP (windows 10)
+
+1. Open Control Panel.
+2. Click on Network and Internet.
+3. Click on Network and Sharing Center.
+4. Click the Change adapter settings option on the left navigation pane.
+5. Right-click the network adapter and select the Properties option.
+6. Select the Internet Protocol Version 4 (TCP/IPv4) option.
+7. Click the Properties button.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  9
+
+Dynamic IP (cmd… ipconfig /all)
+Each device has dynamic IP form DHCP server
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  10
+
+How DHCP give IP for host
+
+Assign IP address as a lease for lease time
+After the end of lease time the host should request to update (renew)
+  the dynamic IP
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  11
+
+DHCPv4 Concepts
+Steps to Obtain a Lease
+
+ When the client boots (or
+ otherwise wants to join a
+ network), it begins a four-step
+ process to obtain a lease:
+ 1. DHCP Discover
+  (DHCPDISCOVER)
+ 2. DHCP Offer (DHCPOFFER)
+ 3. DHCP Request
+  (DHCPREQUEST)
+ 4. DHCP Acknowledgment
+  (DHCPACK)
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  12
+
+1. DHCP Discover (DHCPDISCOVER) is a packet broadcast send
+  from client to all devices in network
+source IP: 0.0.0.0
+Destination IP: 255.255.255.255
+2. DHCP offer is a packet contain the suggest
+1. Dynamic IP
+2. Subnet mask
+3. Lease time
+3. DHCP Request approve the suggested dynamic IP
+4. DHCP acknowledgment containing IP settings
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  13
+
+DHCPv4 Concepts
+Steps to Renew a Lease
+ Prior to lease expiration, the client begins a two-
+ step process to renew the lease with the DHCPv4
+ server, as shown in the figure:
+
+ 1. DHCP Request (DHCPREQUEST)
+ Before the lease expires, the client sends a
+ DHCPREQUEST message directly to the
+ DHCPv4 server that originally offered the IPv4
+ address. If a DHCPACK is not received within a
+ specified amount of time, the client broadcasts
+ another DHCPREQUEST so that one of the other
+ DHCPv4 servers can extend the lease.  Note: These messages (primarily the DHCPOFFER and
+  DHCPACK) can be sent as unicast or broadcast according
+ 2. DHCP Acknowledgment (DHCPACK)  to IETF RFC 2131.
+ On receiving the DHCPREQUEST message, the
+ server verifies the lease information by returning a
+ DHCPACK.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  14
+
+  NAT
+Network Address Translation
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  15
+
+NAT Characteristics
+What is NAT
+  •  The primary use of NAT is to conserve
+  public IPv4 addresses.
+  •  NAT allows networks to use private
+  IPv4 addresses internally and
+  translates them to a public address
+  when needed.
+  •  A NAT router typically operates at the
+  border of a stub network.
+  •  When a device inside the stub network
+  wants to communicate with a device
+  outside of its network, the packet is
+  forwarded to the border router which
+  performs the NAT process, translating
+  the internal private address of the device
+  to a public, outside, routable address.
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  16
+
+NAT Characteristics
+How NAT Works
+ PC1 wants to communicate with an outside web server with
+ public address 209.165.201.1.
+ 1. PC1 sends a packet addressed to the web server.
+ 2. R2 receives the packet and reads the source IPv4 address
+  to determine if it needs translation.
+ 3. R2 adds mapping of the local to global address to the NAT
+  table.
+ 4. R2 sends the packet with the translated source address
+  toward the destination.
+ 5. The web server responds with a packet addressed to the
+  inside global address of PC1 (209.165.200.226).
+ 6. R2 receives the packet with destination address
+  209.165.200.226. R2 checks the NAT table and finds an
+  entry for this mapping. R2 uses this information and
+  translates the inside global address (209.165.200.226) to
+  the inside local address (192.168.10.10), and the packet is
+  forwarded toward PC1.
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  17
+
+6.2 Types of NAT
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  18
+
+Types of NAT
+Static NAT
+  Static NAT uses a one-to-one mapping of
+  local and global addresses configured by
+  the network administrator that remain
+  constant.
+  • Static NAT is useful for web servers or
+  devices that must have a consistent
+  address that is accessible from the
+  internet, such as a company web server.
+  • It is also useful for devices that must be
+  accessible by authorized personnel when
+  offsite, but not by the general public on
+  the internet.
+  Note: Static NAT requires that enough public
+  addresses are available to satisfy the total
+  number of simultaneous user sessions.
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  19
+
+Types of NAT
+Dynamic NAT
+  Dynamic NAT uses a pool of public
+  addresses and assigns them on a first-
+  come, first-served basis.
+  • When an inside device requests access
+  to an outside network, dynamic NAT
+  assigns an available public IPv4 address
+  from the pool.
+  • The other addresses in the pool are still
+  available for use.
+  Note: Dynamic NAT requires that enough
+  public addresses are available to satisfy the
+  total number of simultaneous user sessions.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  20
+
+Types of NAT
+Port Address Translation (PAT- NAT overloading)
+  Port Address Translation (PAT), also known
+  as NAT overload, maps multiple private
+  IPv4 addresses to a single public IPv4
+  address or a few addresses.
+  • With PAT, when the NAT router receives
+  a packet from the client, it uses the
+  source port number to uniquely identify
+  the specific NAT translation.
+  • PAT ensures that devices use a different
+  TCP port number for each session with
+  a server on the internet.
+  • Many to one mapping
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  21
+
+Types of NAT
+NAT and PAT Comparison
+  Summary of the differences between NAT  NAT  PAT
+  and PAT.  One-to-one mapping  One Inside Global address
+  between Inside Local and  can be mapped to many
+  NAT - Only modifies the IPv4 addresses  Inside Global addresses.  Inside Local addresses.
+  Uses IPv4 addresses and
+  Uses only IPv4 addresses  TCP or UDP source port
+  in translation process.  numbers in translation
+  process.
+  A unique Inside Global  A single unique Inside
+  PAT - PAT modifies both the IPv4 address and the  address is required for  Global address can be
+  each inside host  shared by many inside
+  port number.  accessing the outside  hosts accessing the
+  network.  outside network.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  22
+
+7.2 Configure a Cisco IOS
+DHCPv4 Server
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  23
+
+Configure a Cisco IOS DHCPv4 Server
+Cisco IOS DHCPv4 Server
+  Now you have a basic understanding of how DHCPv4 works and how it can make your
+  job a bit easier. A Cisco router running Cisco IOS software can be configured to act as a
+  DHCPv4 server. The Cisco IOS DHCPv4 server assigns and manages IPv4 addresses
+  from specified address pools within the router to DHCPv4 clients.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  24
+
+Configure a Cisco IOS DHCPv4 Server
+Steps to Configure a Cisco IOS DHCPv4 Server
+  Use the following steps to configure a Cisco IOS DHCPv4 server:
+  • Step 1. Exclude IPv4 addresses. A single address or a range of addresses can be
+  excluded by specifying the low-address and high-address of the range. Excluded
+  addresses should be those addresses that are assigned to routers, servers, printers,
+  and other devices that have been, or will be, manually configured. You can also enter
+  the command multiple times. The command is ip dhcp excluded-address low-
+  address [high-address]
+  • Step 2. Define a DHCPv4 pool name. The ip dhcp pool pool-name command creates
+  a pool with the specified name and puts the router in DHCPv4 configuration mode,
+  which is identified by the prompt Router(dhcp-config)#.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  25
+
+Configure a Cisco IOS DHCPv4 Server
+Steps to Configure a Cisco IOS DHCPv4 Server (Cont.)
+  • Step 3. Configure the DHCPv4 pool. The address pool and default gateway router must be
+  configured. Use the network statement to define the range of available addresses. Use
+  the default-router command to define the default gateway router. These commands and
+  other optional commands are shown in the table.
+
+  Task  IOS Command
+
+  Define the address pool.  network network-number [mask | / prefix-length]
+
+  Define the default router or gateway.  default-router address [ address2….address8]
+
+  Define a DNS server.  dns-server address [ address2…address8]
+
+  Define the domain name.  domain-name domain
+
+  Define the duration of the DHCP lease.  lease {days [hours [ minutes]] | infinite}
+
+  Define the NetBIOS WINS server.  netbios-name-server address [ address2…address8]
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  26
+
+Configure a Cisco IOS DHCPv4 Server
+Configuration Example
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  27
+
+Step 1 – Exclude addresses we do not want to distribute (such as
+  router and server addresses):
+
+Router(config)# ip dhcp excluded-address 192.168.10.1 192.168.10.9
+Router(config)# ip dhcp excluded-address 192.168.10.254
+Step 2 – Create the DHCP Pool:
+
+Router(config)# ip dhcp pool LAN
+
+Step 3 – Define the network and Subnet Mask:
+
+Router(dhcp-config)# network 192.168.10.0 255.255.255.0
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  28
+
+Step 4 – Define the Default Gateway:
+
+Router(dhcp-config)# default-router 192.168.10.1
+
+Step 5 – Define the DNS Server:
+
+Router(dhcp-config)# dns-server 192.168.11.5
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  29
+
+Configure a Cisco IOS DHCPv4 Server
+DHCPv4 Verification
+  Use the commands in the table to verify that the Cisco IOS DHCPv4 server is operational .
+
+  Command  Description
+
+  show running-config | section dhcp  Displays the DHCPv4 commands configured on the router.
+
+  Displays a list of all IPv4 address to MAC address bindings provided by the
+  show ip dhcp binding
+  DHCPv4 service.
+
+  Displays count information regarding the number of DHCPv4 messages
+  show ip dhcp server statistics
+  that have been sent and received
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  30
+
+Configure a Cisco IOS DHCPv4 Server
+Verify DHCPv4 is Operational
+  Verify the DHCPv4 Configuration: As shown in the example, the show running-config
+  | section dhcp command output displays the DHCPv4 commands configured on R1.
+  The | section parameter displays only the commands associated with DHCPv4
+  configuration.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  31
+
+Configure a Cisco IOS DHCPv4 Server
+Verify DHCPv4 is Operational (Cont.)
+  Verify DHCPv4 Bindings: As shown in the example, the operation of DHCPv4 can be
+  verified using the show ip dhcp binding command. This command displays a list of all
+  IPv4 address to MAC address bindings that have been provided by the DHCPv4 service.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  32
+
+Configure a Cisco IOS DHCPv4 Server
+Verify DHCPv4 is Operational (Cont.)
+
+ Verify DHCPv4 Statistics: The output
+ of the show ip dhcp server
+ statistics is used to verify that
+ messages are being received or sent by
+ the router. This command displays count
+ information regarding the number of
+ DHCPv4 messages that have been sent
+ and received.
+
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  33
+
+Configure a Cisco IOS DHCPv4 Server
+Verify DHCPv4 is Operational (Cont.)
+Verify DHCPv4 Client Received IPv4
+Addressing: The ipconfig
+/all command, when issued on PC1,
+displays the TCP/IP parameters, as
+shown in the example. Because PC1
+was connected to the network
+segment 192.168.10.0/24, it
+automatically received a DNS suffix,
+IPv4 address, subnet mask, default
+gateway, and DNS server address
+from that pool. No DHCP-specific
+router interface configuration is
+required. If a PC is connected to a
+network segment that has a DHCPv4
+pool available, the PC can obtain an
+IPv4 address from the appropriate
+pool automatically.
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  34
+
+Configure a Cisco IOS DHCPv4 Server
+Disable the Cisco IOS DHCPv4 Server
+  The DHCPv4 service is enabled by
+  default. To disable the service, use
+  the no service dhcp global
+  configuration mode command. Use
+  the service dhcp global
+  configuration mode command to re-
+  enable the DHCPv4 server process,
+  as shown in the example. Enabling
+  the service has no effect if the
+  parameters are not configured.
+  Note: Clearing the DHCP bindings
+  or stopping and restarting the DHCP
+  service may result in duplicate IP
+  addresses being temporarily
+  assigned on the network.
+  © 2016 Cisco and/or its affiliates. All rights reserved. Cisco Confidential  35

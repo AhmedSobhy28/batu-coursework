@@ -1,0 +1,32 @@
+Information Technology Department
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course: Computer Architecture  Lecturers: Dr. ………..
+Semester: 1st term 2025/2026.  Assistant: Eng ………., Eng……….,
+
+  Tutorial 5: Computer Architecture
+
+Q1. Answer the following questions:
+1. What are the advantages of transistors over vacuum tubes as mentioned
+in the document?
+
+2. What is the significance of the year 1971 in the history of processors?
+
+3. Describe the relationship among Wafer, Chip, and Gate as illustrated in
+the document.
+
+4. What is Moore's Law, and how does it relate to the evolution of
+microprocessors?
+
+Q2. Classify IC complexity
+
+  Page 1 of 2
+
+  Information Technology Department
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Q3. Draw IBM 7094 configuration
+
+Q4. Draw PDP-8 bus structure
+
+  Page 2 of 2

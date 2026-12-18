@@ -1,0 +1,83 @@
+Information Technology Department
+
+  ‫كلية تكنولوجيا الصناعة والطاقة‬
+  3rd Year
+Faculty of Industrial and Energy Technology
+
+  Student Information
+  Name: …………………………………………………………………………………………
+  Faculty Code: ………………………………………  Mark: ………… / 10
+
+  Assignment 3
+  Write Java Programs
+  Write complete Java programs to solve the following problems.
+
+  Question 1 – Static and Instance Methods
+
+  Create a class named Calculator containing:
+
+  •  A static method add() that accepts two integers and returns their sum.
+  •  An instance method multiply() that accepts two integers and returns their product.
+  •  In the main() method, call both methods and display their results.
+
+  Answer:
+
+  Question 2 – Constructor Overloading
+
+  Create a class named Book containing:
+
+  •  Two instance variables: title and price.
+  •  A no-argument constructor that initializes the title to "Unknown" and price to 0.
+  •  A parameterized constructor that accepts the title and price.
+  •  A method named display() to print book information.
+  •  Create two objects using the two different constructors.
+
+  Answer:
+
+  P a g e 1 of 2
+  JAVA PROGRAMMING
+
+  Information Technology Department
+
+  ‫كلية تكنولوجيا الصناعة والطاقة‬
+  3rd Year
+Faculty of Industrial and Energy Technology
+
+  Question 3 – this Keyword
+
+  Create a class named Rectangle containing:
+
+  •  Two instance variables: length and width.
+  •  A parameterized constructor that initializes both variables using the this keyword.
+  •  An instance method calculateArea() that returns the rectangle's area.
+  •  Display the calculated area.
+
+  Answer:
+
+  Question 4 – Access Modifiers and Encapsulation
+
+  Create a class named BankAccount containing:
+
+  •  A private variable balance.
+  •  A public getter method getBalance().
+  •  A public setter method setBalance().
+  •  The setter must prevent negative balance values.
+  •  Create an object and demonstrate setting and retrieving the balance.
+
+  Answer:
+
+  Question 5 – Combining Static, Constructors, and Encapsulation
+
+  Create a class named Student containing:
+
+  •  Private variables name and id.
+  •  A static variable studentCount to count the created students.
+  •  A parameterized constructor to initialize the student's information.
+  •  Getter methods to retrieve the student's name and ID.
+  •  A static method displayCount() to display the total number of students.
+  •  Create three student objects and display their information and total count.
+
+  Answer:
+
+  P a g e 2 of 2
+  JAVA PROGRAMMING

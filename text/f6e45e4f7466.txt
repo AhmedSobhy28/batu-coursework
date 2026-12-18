@@ -1,0 +1,28 @@
+JAVA PROGRAMMING - Assignment 1
+  By: Dr. Mohammed AbdelFattah
+
+  Student Information
+  Name: …………………………………………………………………………………………
+  Faculty Code: ………………………………………  Mark: ………… / 10
+
+  Assignment 1
+Programming Tasks
+  1. Program 1 – Date and Time:
+
+  Write a program using LocalDate, LocalTime, and LocalDateTime to print the
+
+  current date, time, and both together in a formatted way.
+
+  2. Program 2 – Enum Example:
+
+  Define an enum called Day with days of the week and use a switch statement to
+
+  display a message for each day.
+
+  3. Program 3 – ArrayList and List Interface:
+
+  Create a List<String> of employee names using ArrayList, add several
+
+  names, remove one, and display all names using a for-each loop.
+
+  P a g e 1 of 1

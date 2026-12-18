@@ -1,0 +1,96 @@
+CA Tutorial 3 & 4
+
+The IAS Computer, built at the Institute for Advanced Study under
+John von Neumann’s direction, was one of the first stored-program
+electronic computers and a foundational model for modern
+computing.
+
+Von Neumann architecture is a computer design where
+instructions and data are stored in the same memory space. This
+means the CPU fetches both instructions and data from the same
+memory, using the same pathways.
+
+Draw the IAS main structure
+
+  Program
+  instructions
+
+ Data used by
+ the program
+
+  Opcode is the
+command that tells
+the CPU what to do.
+
+  MAR and MBR work together when communicating with memory. The CPU
+  uses MAR to identify the location and MBR to transfer the actual word.
+
+Mention the six registers and their functions
+
+MBR
+
+or MDR
+
+Question 1:
+What was the fundamental design approach of the IAS computer?
+A. Stored program concept
+B. Vacuum tube technology
+C. Binary logic
+D. Integrated circuits
+
+Explanation:
+The main design principle of the IAS computer was the Stored Program Concept
+
+Question 2:
+Who is attributed with the Stored Program Concept?
+A. Alan Turing
+B. John von Neumann
+C. Charles Babbage
+D. Bill Gates
+
+Explanation:
+John von Neumann is associated with the stored-program concept.
+
+Question 3:
+What is the function of the Instruction Register (IR) in the IAS machine?
+
+A. To hold the address of the next instruction
+B. To temporarily hold the opcode instruction being executed
+C. To store the result of ALU operations
+D. To specify the address in memory
+
+Question 4:
+What does the Memory Address Register (MAR) specify?
+A. The address in memory of the word to be written from or read into the MBR
+B. The opcode instruction being executed
+C. The next instruction pair to be fetched from memory
+D. The operands and results of ALU operations
+
+Question 5:
+What is the purpose of the Accumulator (AC)?
+A. To hold the address of the next instruction
+B. To store a word to be sent to the I/O unit
+C. To temporarily hold operands and results of ALU operations
+D. To specify the address in memory
+
+CA Tutorial 4
+
+A word is a group of bits
+that the computer
+processes or stores
+together.
+In the IAS computer,
+one memory word
+contains 40 bits.
+
+ For example:
+ ADD 200
+
+ ADD = Opcode
+ (the operation).
+ 200 = Address
+ (where the data
+ is stored).
+
+  Fetch Cycle
+  PC → MAR → Memory → MBR → IR/IBR

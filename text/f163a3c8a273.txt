@@ -1,0 +1,360 @@
+Information
+  Technology
+
+Computer Architecture
+
+Review of Lecture 3
+
+  02  IAS machine
+
+  01  ENIAC
+
+  03  Registers
+
+Chapter 2
+
+  Continue Computer
+  Evolution
+
+Table of contents
+
+ 01  The second computer generation
+  concept and structure
+  02  The third computer generation
+  concept and structure.
+
+  03 Moore low
+  04 IBM System 360
+  05 Semiconductor
+  Microprocessor
+  Memory &
+
+Computer Architecture
+
+After this lecture, we will be able to;
+ • Know the commercial computers
+
+ • Transistors
+
+ • Integrated Circuits
+
+ • Moore low
+
+ • Microprocessor
+
+ History of Computers
+
+Second Generation: Transistors
+ • Was invented at Bell Labs in 1947
+ • It was not until the late 1950s that fully transistorized computers were
+  commercially available.
+ • Advantages:
+  – Smaller.
+  – Cheaper.
+  – Dissipates less heat than a vacuum tube.
+  – Is a solid-state device made from silicon.
+
+ History of Computers
+
+Second Generation: Transistors
+ • Introduced:
+ • More complex arithmetic and logic units and control units
+ • The use of high-level programming languages while the first generation used low-level
+  languages.
+ • Provision of system software which provided the ability to:
+  – Load programs
+  – Move data to peripherals
+  – Libraries perform common computations, such as iostream library in C++, Scanner library in Java
+
+IBM 7094 Configuration
+  IBM 7094 computer  Peripheral devices
+
+  Mag tape
+  units
+  CPU
+  Card
+  punch
+  Data
+  channel  Line
+  printer
+
+  Card
+  reader
+
+  Drum
+  Multi-  Data
+  plexor  channel
+  Disk
+
+  Data
+  Disk
+  channel
+
+  Hyper-
+  tapes
+
+  Memory  Data  Teleprocessing
+  channel  equipment
+
+  Figure 1.9 An IBM 7094 Configuration  Dr. Radwa Rady
+
+IBM 7094 Configuration
+
+IBM 7094 Configuration
+
+ History of Computers
+
+Third Generation: Integrated Circuits
+ • 1958 – the invention of the integrated circuit
+ • Discrete component
+  – Single, self-contained transistor
+  – Manufactured separately, packaged in their own containers, and soldered or wired
+  together onto Masonite-like circuit boards
+  – Manufacturing process was expensive and cumbersome
+ • The two most important members of the third generation were the IBM
+  System/360 and the DEC PDP-8
+
+ History of Computers
+
+Third Generation: Integrated Circuits
+
+  Logical operation: AND, OR, NOT, XOR, XNOR, NAND, NOR
+
+  Boolean  Binary
+  Input  logic  Output  Input  storage  Output
+  function  cell
+
+  Read
+
+  Activate  Write
+  signal
+
+  (a) Gate  (b) Memory cell
+
+  Figure 1.10 Fundamental Computer Elements  Dr. Radwa Rady
+
++  • A computer consists of gates, memory
+  Integrated Circuits  cells, and interconnections among
+  these elements
+  • Data storage – provided by memory
+  cells  • The gates and memory cells are
+  constructed of simple digital electronic
+  • Data processing – provided by gates  components
+  (011 OR 100 = 111)
+  • Exploits the fact that such components
+  • Data movement – the paths among  as transistors, resistors, and
+  components are used to move data  conductors can be fabricated from a
+  from memory to memory and from  semiconductor such as silicon
+  memory through gates to memory
+  • Many transistors can be produced at
+  • Control – the paths among components  the same time on a single wafer of
+  can carry control signals  silicon
+
+  • Transistors can be connected with a
+  processor metallization to form circuits
+
+  Wafer
+
+  Chip
+
+  Gate
+
+  Packaged
+  chip
+
+Figure 1.11 Relationship Among Wafer, Chip, and Gate
+
+ History of Computers
+
+IC Complexity Classification
+
+ History of Computers
+
+IC Complexity Classification
+
+ History of Computers
+Moore low
+
+ History of Computers
+
+IBM System/360
+ • Announced in 1964
+ • Product line was incompatible with older IBM machines
+ • Was the success of the decade and cemented IBM as the overwhelmingly dominant
+  computer vendor
+ • The architecture remains to this day the architecture of IBM’s mainframe computers
+ • Was the industry’s first planned family of computers
+  – Models were compatible in the sense that a program written for one model should be capable
+  of being executed by another model in the series
+
+Family Characteristics
+
+  Similar or  Similar or
+  identical  identical  Increasing speed
+  instruction set  operating system
+
+  Increasing
+  Increasing
+  number of I/O  Increasing cost
+  memory size
+  ports
+
+DEC PDP-8
+
+  Console  Main  I/O  I/O
+  CPU
+  controller  memory  module  module
+
+  Omnibus
+
+  Figure 1.13 PDP-8 Bus Structure
+
+Table 1.2
+Computer Generations
+
+  Approximate  Typical Speed
+  Generation  Dates  Technology  (operations per second)
+  1  1946–1957  Vacuum tube  40,000
+  2  1957–1964  Transistor  200,000
+  3  1965–1971  Small and medium scale  1,000,000
+  integration
+  4  1972–1977  Large scale integration  10,000,000
+  5  1978–1991  Very large scale integration  100,000,000
+  6  1991-  Ultra large scale integration  >1,000,000,000
+
++ Later Generations  LSI
+  Large
+  Scale
+  Integration
+
+  VLSI
+  Very Large-
+  Scale
+  Integration
+
+  ULSI
+  Semiconductor Memory  Ultra Large
+  Scale
+  Microprocessors  Integration
+
+Semiconductor Memory
+  In 1970 Fairchild produced the first relatively capacious semiconductor memory
+
+  Chip was about the size of a  Could hold 256 bits of
+  Non-destructive  Much faster than core
+  single core  memory
+
+  In 1974 the price per bit of semiconductor memory dropped below the price per bit of core
+  memory
+  There has been a continuing and rapid decline in memory
+  Developments in memory and processor technologies
+  cost accompanied by a corresponding increase in physical
+  changed the nature of computers in less than a decade
+  memory density
+
+  Since 1970 semiconductor memory has been through 13 generations
+
+  Each generation has provided four times the storage density of the previous generation, accompanied by declining cost
+  per bit and declining access time
+
+Microprocessors
+
+• The density of elements on processor chips continued to rise
+  – More and more elements were placed on each chip so that fewer and fewer chips were needed
+  to construct a single computer processor
+
+• 1971 Intel developed 4004
+  – First chip to contain all of the components of a CPU on a single chip
+  – Birth of the microprocessor
+
+• 1972 Intel developed 8008
+  – First 8-bit microprocessor
+
+• 1974 Intel developed the 8080
+  – First general-purpose microprocessor
+  – Faster, has a richer instruction set, and has a large addressing capability
+
+Evolution of Intel Microprocessors
+  3.2 GHz = 3.2 billion , 3.2 MHz=3.2 million, 3.2 KHz= 3200
+  Cycle per second
+  4004  8008  8080  8086  8088
+  Introduced  1971  1972  1974  1978  1979
+  5 MHz, 8 MHz, 10
+  Clock speeds  108 kHz  108 kHz  2 MHz  5 MHz, 8 MHz
+  MHz
+  Bus width  4 bits  8 bits  8 bits  16 bits  8 bits
+  Number of
+  2,300  3,500  6,000  29,000  29,000
+  transistors
+  Feature size
+  10  8  6  3  6
+  (µm)
+  Addressable  640 Bytes  16 KB  64 KB  1 MB  1 MB
+  memory
+  (a) 1970s Processors
+
+Evolution of Intel Microprocessors
+
+  80286  386TM DX  386TM SX  486TM DX
+  CPU
+  Introduced  1982  1985  1988  1989
+  Clock speeds  6 MHz - 12.5  16 MHz - 33  16 MHz - 33  25 MHz - 50
+  MHz  MHz  MHz  MHz
+  Bus width  16 bits  32 bits  16 bits  32 bits
+  Number of transistors
+  134,000  275,000  275,000  1.2 million
+
+  Feature size (µm)  1.5  1  1  0.8 - 1
+  Addressable
+  16 MB  4 GB  16 MB  4 GB
+  memory
+  Virtual
+  1 GB  64 TB  64 TB  64 TB
+  memory
+  Cache  —  —  —  8 kB
+
+  (b) 1980s Processors
+
+Evolution of Intel Microprocessors
+
+  486TM SX  Pentium  Pentium Pro  Pentium II
+  Introduced  1991  1993  1995  1997
+  Clock speeds  16 MHz - 33  60 MHz - 166  150 MHz - 200  200 MHz - 300
+  MHz  MHz,  MHz  MHz
+  Bus width  32 bits  32 bits  64 bits  64 bits
+  Number of  1.185 million  3.1 million  5.5 million  7.5 million
+  transistors
+  Feature size (µm)  1  0.8  0.6  0.35
+  Addressable
+  4 GB  4 GB  64 GB  64 GB
+  memory
+  Virtual memory  64 TB  64 TB  64 TB  64 TB
+  512 kB L1 and 1
+  Cache  8 kB  8 kB  512 kB L2
+  MB L2
+
+  (c) 1990s Processors
+
+Evolution of Intel Microprocessors
+
+  Core 2 Duo  Core i7 EE
+  Pentium III  Pentium 4
+  Introduced  1999  2000  2006  2013
+  Clock speeds  450 - 660 MHz  1.3 - 1.8 GHz  1.06 - 1.2 GHz  4 GHz
+  Bus
+  wid  64 bits  64 bits  64 bits  64 bits
+  th
+  Number of  9.5 million  42 million  167 million  1.86 billion
+  transistors
+  Feature size (nm)  250  180  65  22
+  Addressable
+  64 GB  64 GB  64 GB  64 GB
+  memory
+  Virtual memory  64 TB  64 TB  64 TB  64 TB
+  Cache  512 kB L2  256 kB L2  2 MB L2  1.5 MB L2/15
+  MB L3
+  Number of cores  1  1  2  6
+
+  (d) Recent Processors
+
+  Thank You

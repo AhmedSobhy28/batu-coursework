@@ -1,0 +1,43 @@
+Information Technology Department
+
+  ‫كلية تكنولوجيا الصناعة والطاقة‬
+  3rd Year
+Faculty of Industrial and Energy Technology
+
+Course: JAVA (2)  Lecturer: Dr. Mohammed AbdelFattah
+Semester: 1st term 2026/2027.  Assistants: Engs. / Osama El-Samadony, Mostafa El-Mansy, Mohammed Osama,
+  Mohammed Saeed, Hazem Hamdy, Mena-Allah, Mariem Fathy, Youssef
+  Mohammed, Mohammed Adel, AbdelRahman Ibrahim
+  Tutorial: Sheet 6 - Projects
+
+  Design and develop one of the following programs:
+  Please design and develop a system from the following options, or choose a system of your
+  preference. It is essential that your application includes both a graphical user interface (GUI)
+  for desktop use and a corresponding database.
+  #  Project Title (English)  )‫عنوان المشروع (عربي‬
+  1  University Student Results Management Program (Control  )‫نظام إدارة نتائج طالب الجامعة (إدارة الكنترول‬
+  Management)
+  2  Faculties Affairs Management Program  ‫نظام إدارة شئون الكليات بالجامعة‬
+  3  Departments Affairs Management Program  ‫نظام إدارة شئون األقسام بالجامعة‬
+  4  University Student Affairs Management Program  ‫نظام إدارة شئون الطالب بالجامعة‬
+  5  University Employee Affairs Management Program  ‫نظام إدارة شئون الموظفين بالجامعة‬
+  6  University Security Management and Monitoring Program  ‫نظام إدارة ومتابعة األمن بالجامعة‬
+
+  7  Clinic Management system  ‫نظام إدارة العيادات‬
+  8  Supermarket Management system  ‫نظام إدارة السوبر ماركت‬
+  9  Hotel Management system  ‫نظام إدارة الفنادق‬
+  10  Real Estate Application  ‫تطبيق العقارات‬
+  11  Products Manager  ‫مدير المنتجات‬
+  12  Hospital Management system  ‫نظام إدارة المستشفيات‬
+  13  Inventory Management system  ‫نظام إدارة المخزون‬
+  14  Pharmacy Management system  ‫نظام إدارة الصيدليات‬
+  15  Shipping Management system  ‫نظام إدارة ومتابعة الشحن‬
+  16  Cafe Management system  ‫نظام إدارة المقاهي‬
+  17  Employee Attendance Management system  ‫نظام إدارة حضور وانصراف الموظفين‬
+  18  Quiz Application  ‫تطبيق االختبارات‬
+  19  Library Management system  ‫نظام إدارة المكتبات‬
+  20  Account Management System  ‫نظام إدارة الحسابات‬
+  21  Rental Office Management System (Cars as an example)  )‫نظام إدارة مكتب تأجير )تأجير سيارات علي سبيل المثال‬
+
+  P a g e 1 of 1
+  JAVA PROGRAMMING

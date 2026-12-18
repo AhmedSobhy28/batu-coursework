@@ -1,0 +1,36 @@
+Information Technology Department
+
+  ‫كلية تكنولوجيا الصناعة والطاقة‬
+  3rd Year
+Faculty of Industrial and Energy Technology
+
+Course: JAVA (2)  Lecturer: Dr. Mohammed AbdelFattah
+Semester: 1st term 2026/2027.  Assistants: Engs./ Osama El-Samadony, Mostafa El-Mansy, Mohammed Osama,
+  Mohammed Saeed, Hazem Hamdy, Mena-Allah, Mariem Fathy, Mohammed Adel
+
+  Assignment 6
+
+  Student Information
+  Name: ………………………………………………………………………………………………
+
+  Faculty ID: ………………………………………  Mark: ………… / 10
+
+  Write the following programs:
+
+  Q1. Develop a class and apply the usage of  this  keyword with:
+  ✓ Variables.
+  ✓ Methods.
+  ✓ Constructors.
+
+  Q2. Develop a class and apply the usage of  super  keyword with:
+  ✓ Variables.
+  ✓ Methods.
+  ✓ Constructors.
+
+  Q3. Develop a class and apply the usage of  final  keyword with:
+  ✓ Variables.
+  ✓ Methods.
+  ✓ Classes.
+
+  P a g e 1 of 1
+  JAVA PROGRAMMING

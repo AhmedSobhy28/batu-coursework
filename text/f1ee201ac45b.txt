@@ -1,0 +1,41 @@
+Course Title:  Lecturers: Prof. Mohamed E. NASSAR – Prof. Osama EL NAHASS
+Microprocessor  Dr. Ali Elabd
+Course Code: ITS505  Assistant:
+Semester: Fall 2026/2027
+
+  Tutorial 3: Addressing Modes
+
+  (1) Which of the following instructions cannot be coded in the 8086/88 assembly language:
+  a. MOV AX, 27  b. MOV AL, 978  c. MOV DS, 9BF2H
+  d. MOV DS, BX  e. MOV AX, DL
+
+  (2) Suppose that DS = 0200H and BX = 0200H. Determine the data memory address accessed by each
+  of the following instructions:
+  a) MOV AL, [2000H]  b) MOV AL, [BX]
+
+  (3) If AX = 3245H, BX = 5632H, CX = 672BH, CS = 2000H, SI = 62F4H, find the result of each line of
+  the following program: (the memory map is shown below)
+
+  1) MOV DS, AX  Memory location  Data
+  2) MOV SI, 100H  32557H  2DH
+  3) MOV BX, 04H
+  32556H  24H
+  4) ADD AX, [SI]
+  32555H  3CH
+  32554H  8BH
+  32553H  79H
+  32552H  6FH
+  32551H  6AH
+  32550H  34H
+
+  (4) What is wrong in the following instructions?
+  a) MOV BL, CX  b) MOV CS, SS  c) MOV [BX], [DI]
+  d) MOV [BX], 10H
+
+  (5) Identify the addressing modes, the source, and the destination operands in the following instructions:
+  a) MOV AL, 'A'  b) MOV AL, [200H]  c) MOV DI, [SI]
+  d) MOV CX, [BP]+98H  e) MOV BX, [SI+20H][BP]
+
+  ……BEST WISHES……
+
+  Page 1 of 1

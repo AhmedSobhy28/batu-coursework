@@ -1,0 +1,57 @@
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course: Computer Architecture  Lecturers: Dr. ………..
+Semester: 1st term 2025/2026.  Assistant: Eng ………., Eng……….,
+
+  Tutorial 6: Computer Architecture
+
+Q1. Answer the following questions:
+
+1. What are the four stages of instruction in a process as described in the
+document?
+
+2. How does pipelining improve the performance of modern processors?
+
+3. What is the latency of a pipeline, and how is it calculated?
+
+4. What is the purpose of cache memory in a computer system?
+
+5. What is the speedup in the context of instruction pipelining?
+
+6. What is the primary function of cache memory in relation to main
+memory?
+
+  Page 1 of 3
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Q2. Describe the three types of buses and their respective functionalities.
+
+Q3. Performance measures of instruction pipelining:
+  Numerical Examples:
+
+  a) Compute the total time required to execute (4) instructions with
+  and without a pipeline (suppose the pipeline has 4 segments).
+  The time of each segment is 25 ns.
+
+  Page 2 of 3
+
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  b) Compute the total time required to execute (5) instructions with
+  and without a pipeline (suppose the pipe has 5 segments). the
+  time of each segment is (20 ns), then compute the speed up.
+
+  Gantt’s chart:
+
+  c) There are (4) instructions, use Gantt’s chart to show how they
+  are executed in the pipeline. Suppose that the pipe has (4)
+  segments (FI: fetch instruction, DI: decode instruction, FO:
+  fetch operands, EX: execution).
+
+  d) There are (5) instructions. use Gantt’s chart to show how they
+  are executed in the pipeline. Suppose that the pipe has (5)
+  segments (FI: fetch instruction, DI: decode instruction, FO:
+  fetch operands, EX: execution, SR: save result).
+
+  Page 3 of 3

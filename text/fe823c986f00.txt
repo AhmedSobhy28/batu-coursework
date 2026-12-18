@@ -1,0 +1,110 @@
+Course Title:  Lecturers: Prof. Mohamed E. NASSAR – Prof. Osama EL NAHASS
+Microprocessor  Dr. Ali Elabd
+Course Code: ITS505  Assistant:
+Semester: Fall 2026/2027
+
+  Tutorial 3: Addressing Modes
+
+  (1) Which of the following instructions cannot be coded in the 8086/88 assembly language:
+  a. MOV AX, 27  b. MOV AL, 978  c. MOV DS, 9BF2H
+  d. MOV DS, BX  e. MOV AX, DL
+
+  a) MOV AX, 27 ……………………………… Legal
+  b) MOV AL, 978 ……………………………… Illegal
+  AL max = 255
+  c) MOV DS, 9BF2H ………………………… Illegal
+  Because of direct immediate data to a seg. register
+  d) MOV DS, BX ……………………………… Legal
+  16-bit register to seg. register is allowed
+  e) MOV AX, DL ……………………………… Illegal (not the same size)
+
+  (2) Suppose that DS = 0200H and BX = 0200H. Determine the data memory address accessed by each
+  of the following instructions:
+  a) MOV AL, [2000H]  b) MOV AL, [BX]
+  a) MOV AL, [2000H]
+  This will access the address
+  PA = DS * 10H + 2000H
+  = 02000H + 2000H
+  = 04000H
+  b) MOV AL, [BX]
+  PA = DS * 10H + BX
+  = 02000H + 0200H
+  = 02200H
+
+  Page 1 of 3
+
+(3) If AX = 3245H, BX = 5632H, CX = 672BH, CS = 2000H, SI = 62F4H, find the result of each line of
+  the following program: (the memory map is shown below)
+  1) MOV DS, AX  Memory location  Data
+  2) MOV SI, 100H  32557H  2DH
+  3) MOV BX, 04H
+  32556H  24H
+  4) ADD AX, [SI]
+  32555H  3CH
+  32554H  8BH
+  32553H  79H
+  32552H  6FH
+  32551H  6AH
+  32550H  34H
+
+  AX = 3245H, BX = 5632H, CX = 672BH, CS = 2000H, SI = 62F4H
+  1) MOV DS, AX
+  ❖ DS = 3245H
+  2) MOV SI, 0100H
+  ❖ SI = 0100H
+  3) MOV BX, 04H
+  ❖ BX = 0004H
+  4) ADD AX, [SI]
+  ❖ PA = DS * 10H + SI
+  = 32450H + 0100H
+  = 32550H
+  ❖ AX = 6A34H + 3245H
+  = 9C79H
+
+(4) What is wrong in the following instructions?
+  a) MOV BL, CX  b) MOV CS, SS  c) MOV [BX], [DI]
+  d) MOV [BX], 10H
+
+  a) MOV BL, CX
+  Out of size, they are not the same size
+  b) MOV CS, SS
+  No movement from seg. register to another seg. register.
+  c) MOV [BX], [DI]
+  We can't move from memory location to another memory location.
+  d) MOV [BX], 10H
+  Assembler will be confused !! (byte or word?)
+  To store only 10H in DS : BX
+  Or 0010H in DS : BX and DS : BX + 1
+  Use BYTE PTR or WORD PTR to state the size.
+
+  Page 2 of 3
+
+(5) Identify the addressing modes, the source, and the destination operands in the following instructions:
+  a) MOV AL, 'A'  b) MOV AL, [200H]  c) MOV DI, [SI]
+  d) MOV CX, [BP]+98H  e) MOV BX, [SI+20H][BP]
+
+  a) MOV AL, 'A'
+  Immediate addressing mode
+  Source: immediate data
+  Destination: AL
+  b) MOV AL, [200H]
+  Direct addressing mode
+  Source: DS:0200H
+  Destination: AL
+  c) MOV DI, [SI]
+  Register indirect addressing mode
+  Source: DS:SI, DS:SI+1
+  Destination: DI
+  d) MOV CX, [BP]+98H
+  Register relative addressing mode
+  Source: SS:BP+98H, SS:BP+98H+1
+  Destination: CX
+  e) MOV BX, [SI+20H][BP]
+  Base relative plus index addressing mode
+  Source: SS:BP+SI+20H
+  SS:BP+SI+20H+1
+  Destination: BX
+
+  ……BEST WISHES……
+
+  Page 3 of 3

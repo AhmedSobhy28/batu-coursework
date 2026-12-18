@@ -1,0 +1,41 @@
+Faculty Of industrial and energy technology
+  Information technology Department  3rd Year
+  ITS 505  Course: (ITS 505)  1st Semester
+  Introduction to Microprocessor  2025-2026
+  Instructor  Dr. Mohamed Nassar  Time: open
+Answer All the Following Questions from (1 to 10):
+  1. The data bus and the bus control can be bidirectional.
+  a) True  b) False
+
+  2. The BIU needs IP register to operate
+  a) True  b) False
+
+  3. The EU contains ALU to operate
+  a) True  b) False
+
+  4. The BIU acts as window between EU and memory for data.
+  a) True  b) False
+
+  5. The pre-fetch queue is a LIFO memory.
+  a) True  b) False
+
+  6. If the microprocessor has 10 address lines, then the number of memory locations
+  it can address is
+  a) 512  b) 1024
+  c) 2048  d) none
+
+  7. The example of output device is
+  a) CRT display  b) 7-segment display
+  c) Printer  d) All of the mentioned
+
+  8. The input and output operations are respectively like the operations,
+  a) read, read  b) write, write
+  c) read, write  d) write, read
+
+  9. The operation, IOWC performs
+  a) write operation on input data  b) write operation on output data
+  c) read operation on input data  d) read operation on output data
+
+  10. The operation, IORC performs
+  a) write operation on input data  b) write operation on output data
+  c) read operation on input data  d) read operation on output data

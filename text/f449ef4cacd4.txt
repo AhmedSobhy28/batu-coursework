@@ -1,0 +1,325 @@
+Lecture 6
+
+  PROGRAMMING (2)
+
+  BY: D R . M O H AMMED A B D ELFAT TA H
+
+2025  DR. MOHAMMED ABDELFATTAH  1
+
+Lecture Objectives
+  ❑ Review
+
+  ❑ Connect GUI with Database (ODBC & JDBC)
+
+  ❑ Difference Between ODBC and JDBC
+
+  ❑ Connect GUI With MS Access
+
+  ❑ Example:
+  ➢ Design GUI
+  ➢ Create Student DB
+  ➢ Insert Student Record
+  ➢ Update Student Record
+  ➢ Delete Student Record
+  ➢ Retrieve Student Record
+
+2025  DR. MOHAMMED ABDELFATTAH  2
+
+ODBC vs JDBC
+JDBC (Java Database Connectivity) and ODBC (Open Database Connectivity). These both
+are API standards used for connecting applications to databases.
+
+➢  ODBC can be used by various programming languages as it is a general API standard.
+
+➢ JDBC is Java-specific and it provides a Java-based interface for database access.
+
+➢ ODBC drivers are not Java-centric which means it is designed to work with different
+  languages through a common interface. JDBC drivers are Javacentric.
+
+2025  DR. MOHAMMED ABDELFATTAH  3
+
+ODBC vs JDBC
+  ODBC  JDBC
+1. ODBC Stands for Open Database Connectivity.  1. JDBC Stands for Java database connectivity.
+
+2. Introduced by Microsoft in 1992.  2. Introduced by SUN Micro Systems in 1997.
+
+3. We can use ODBC for any language like C, C++, Java etc.  3. We can use JDBC only for Java languages.
+
+4. We can choose ODBC only Windows platform.  4. We can use JDBC on any platform.
+
+5. Mostly ODBC Driver is developed in native languages like C,
+  5. JDBC Stands for Java database connectivity.
+and C++.
+
+6. For Java applications it is not recommended to use ODBC  6. For Java applications it is highly recommended to
+because performance will be down due to internal conversion  use JDBC because there are no performance &
+and applications will become platform-dependent.  platform dependent problems.
+
+7. ODBC is procedural.  7. JDBC is object-oriented.
+
+2025  DR. MOHAMMED ABDELFATTAH  4
+
+What is Database (DB)
+
+2025  DR. MOHAMMED ABDELFATTAH  5
+
+DBMS
+
+2025  DR. MOHAMMED ABDELFATTAH  6
+
+DBMS
+
+2025  DR. MOHAMMED ABDELFATTAH  7
+
+DBMS
+
+2025  DR. MOHAMMED ABDELFATTAH  8
+
+Popular DB
+
+2025  DR. MOHAMMED ABDELFATTAH  9
+
+DB Types
+
+2025  DR. MOHAMMED ABDELFATTAH  10
+
+Relational DB
+
+2025  DR. MOHAMMED ABDELFATTAH  11
+
+DB Connection
+
+2025  DR. MOHAMMED ABDELFATTAH  12
+
+  Example:
+  Connecting JAVA GUI With Access DB
+  &
+Perform Various DB Operations (Insert, Update, Delete, and Select)
+
+2025  DR. MOHAMMED ABDELFATTAH  13
+
+Create MS Access DB (Students Table)
+
+2025  DR. MOHAMMED ABDELFATTAH  14
+
+Ucanaccess JAR
+An open source pure Java JDBC Driver implementation which allows Java developers and JDBC client programs (e.g.,
+Open Office, Libre Office, Squirrel SQL) to read/write Microsoft Access databases.
+
+✓  Artifact ucanaccess
+✓ Group net.sf.ucanaccess
+✓ Version 5.0.1
+✓ Last update 02. January 2021
+✓ Organization UCanAccess
+✓ URL http://ucanaccess.sourceforge.net/site.html
+✓ License Apache 2.0
+✓ Dependencies amount 2
+✓ Dependencies hsqldb, jackcess,
+✓ Tags: office programs client access developers microsoft open pure which source allows databases implementation
+  libre write read driver java jdbc squirrel
+
+2025  DR. MOHAMMED ABDELFATTAH  15
+
+Download ucanaccess
+Link: https://jar-download.com/artifacts/net.sf.ucanaccess/ucanaccess/5.0.1/source-code
+
+2025  DR. MOHAMMED ABDELFATTAH  16
+
+Adjusting ucanaccess
+
+2025  DR. MOHAMMED ABDELFATTAH  17
+
+Adjusting ucanaccess
+
+2025  DR. MOHAMMED ABDELFATTAH  18
+
+Adjusting ucanaccess
+
+2025  DR. MOHAMMED ABDELFATTAH  19
+
+Adjusting ucanaccess
+
+2025  DR. MOHAMMED ABDELFATTAH  20
+
+Adjusting ucanaccess
+
+2025  DR. MOHAMMED ABDELFATTAH  21
+
+Adjusting ucanaccess
+
+2025  DR. MOHAMMED ABDELFATTAH  22
+
+Adding ucanaccess Dependencies
+
+2025  DR. MOHAMMED ABDELFATTAH  23
+
+Adding ucanaccess Dependencies
+
+2025  DR. MOHAMMED ABDELFATTAH  24
+
+Adding ucanaccess Dependencies
+
+2025  DR. MOHAMMED ABDELFATTAH  25
+
+GUI Design
+
+2025  DR. MOHAMMED ABDELFATTAH  26
+
+Insert Student Record
+try{
+
+Class.forName("net.ucanaccess.jdbc.UcanaccessDriver");
+String strDB_Path= "C:\\Users\\Administrator\\Documents\\NetBeansProjects\\myproject1\\myAccessDB.accdb";
+String strURL= "jdbc:ucanaccess://"+strDB_Path;
+Connection con = DriverManager.getConnection(strURL);
+
+String sql = "INSERT INTO tblStudents (ID, StudentName, Notes) Values " +
+  "("+ Integer.valueOf(txtID.getText())+"," +
+  "'"+txtName.getText()+"'," +
+  "'"+txtNotes.getText()+"')";
+
+Statement SQL_Statement = con.createStatement();
+SQL_Statement.execute(sql);
+JOptionPane.showMessageDialog(null, "Item is inserted successfully", "Confirm Insertion",
+JOptionPane.INFORMATION_MESSAGE);
+
+}
+catch (Exception e) {
+  JOptionPane.showMessageDialog(null, e.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
+  e.printStackTrace();
+}
+
+2025  DR. MOHAMMED ABDELFATTAH  27
+
+Insert Student Record: Use Function
+public void fun_AddStudent(int nID, String strName, String strNotes) {
+try{
+  Class.forName("net.ucanaccess.jdbc.UcanaccessDriver");
+  String strDB_Path= "C:\\Users\\Administrator\\Documents\\NetBeansProjects\\myproject1\\myAccessDB.accdb";
+  String strURL= "jdbc:ucanaccess://"+strDB_Path;
+  Connection con = DriverManager.getConnection(strURL);
+
+  String sql = "INSERT INTO tblStudents (ID, StudentName, Notes) Values " +
+  "("+ nID+"," +
+  "'"+strName+"'," +
+  "'"+strNotes+"')";
+
+  Statement SQL_Statement = con.createStatement();
+  SQL_Statement.execute(sql);
+  JOptionPane.showMessageDialog(null, "Item is inserted successfully", "Confirm Insertion",
+  JOptionPane.INFORMATION_MESSAGE);
+}
+catch (Exception e) {
+  JOptionPane.showMessageDialog(null, e.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
+  e.printStackTrace();
+}
+}
+
+2025  DR. MOHAMMED ABDELFATTAH  28
+
+Insert Student Record: Use Parameters
+public void fun_AddStudent_UseParms(int nID, String strName, String strNotes) {
+  try{
+  Class.forName("net.ucanaccess.jdbc.UcanaccessDriver");
+  String strDB_Path= "C:\\Users\\Administrator\\Documents\\NetBeansProjects\\myproject1\\myAccessDB.accdb";
+  String strURL= "jdbc:ucanaccess://"+strDB_Path;
+  Connection con = DriverManager.getConnection(strURL);
+
+  String strSQL = "INSERT INTO tblStudents (ID, StudentName, Notes) Values (?, ?, ?)";
+
+  PreparedStatement preparedStatement = con.prepareStatement(strSQL);
+  preparedStatement.setInt(1, nID);
+  preparedStatement.setString(2, strName);
+  preparedStatement.setString(3, strNotes);
+
+  int nRowAffected = preparedStatement.executeUpdate();
+  if (nRowAffected > 0) {
+  JOptionPane.showMessageDialog(null, "Item is inserted successfully", "Confirm Insertion",
+  JOptionPane.INFORMATION_MESSAGE);
+  }
+  }
+  catch (Exception e) {
+  JOptionPane.showMessageDialog(null, e.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
+  e.printStackTrace();
+  }
+}
+2025  DR. MOHAMMED ABDELFATTAH  29
+
+Update Student Record
+public void fun_UpdateStudent(int nID, String strName, String strNotes) {
+  try{
+  Class.forName("net.ucanaccess.jdbc.UcanaccessDriver");
+  String strDB_Path= "C:\\Users\\Administrator\\Documents\\NetBeansProjects\\myproject1\\myAccessDB.accdb";
+  String strURL= "jdbc:ucanaccess://"+strDB_Path;
+  Connection con = DriverManager.getConnection(strURL);
+
+  String sql = "UPDATE tblStudents SET StudentName='"+strName+"', Notes='"+strNotes+"' where ID=" +  nID;
+
+  Statement SQL_Statement = con.createStatement();
+  SQL_Statement.executeUpdate(sql);
+  JOptionPane.showMessageDialog(null, "Item is inserted successfully", "Udate Confirmation",
+  JOptionPane.INFORMATION_MESSAGE);
+  }
+  catch (Exception e) {
+  JOptionPane.showMessageDialog(null, e.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
+  e.printStackTrace();
+  }
+}
+
+  2025  DR. MOHAMMED ABDELFATTAH  30
+
+Delete Student Record
+public void fun_DeleteStudent(int nID) {
+  try{
+  Class.forName("net.ucanaccess.jdbc.UcanaccessDriver");
+  String strDB_Path= "C:\\Users\\Administrator\\Documents\\NetBeansProjects\\myproject1\\myAccessDB.accdb";
+  String strURL= "jdbc:ucanaccess://"+strDB_Path;
+  Connection con = DriverManager.getConnection(strURL);
+
+  String sql = "DELETE FROM tblStudents WHERE id="+ nID ;
+
+  Statement SQL_Statement = con.createStatement();
+  SQL_Statement.executeUpdate(sql);
+  JOptionPane.showMessageDialog(null, "Item is deleted successfully", "Delete Confirmation",
+  JOptionPane.INFORMATION_MESSAGE);
+  }
+  catch (Exception e) {
+  JOptionPane.showMessageDialog(null, e.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
+  e.printStackTrace();
+  }
+}
+
+2025  DR. MOHAMMED ABDELFATTAH  31
+
+Retrieve Specific Student Record
+public void fun_SelectStudentByID(int nID) {
+  try{
+  Class.forName("net.ucanaccess.jdbc.UcanaccessDriver");
+  String strDB_Path= "C:\\Users\\Administrator\\Documents\\NetBeansProjects\\myproject1\\myAccessDB.accdb";
+  String strURL= "jdbc:ucanaccess://"+strDB_Path;
+  Connection con = DriverManager.getConnection(strURL);
+
+  String str_SQL = "Select * from tblStudents where ID=" +  nID;
+
+  Statement SQL_Statement = con.createStatement();
+  ResultSet result = SQL_Statement.executeQuery(str_SQL);
+
+  while (result.next()) {
+  int id = result.getInt("ID");
+  String strName = result.getString("StudentName");
+  String strNotes = result.getString("Notes");
+
+  txtShow.setText(id + ", " + strName + ", " + strNotes );
+  }
+  }
+  catch (Exception e) {
+  JOptionPane.showMessageDialog(null, e.getMessage(),"Error", JOptionPane.ERROR_MESSAGE);
+  e.printStackTrace();
+  }
+}
+2025  DR. MOHAMMED ABDELFATTAH  32
+
+  Thanks
+
+2025  DR. MOHAMMED ABDELFATTAH  33

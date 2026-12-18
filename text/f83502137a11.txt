@@ -1,0 +1,112 @@
+Course: JAVA (2)  Lecturer: Dr. Mohammed AbdelFattah
+Semester: 1st term 2026/2027.  Assistants: Engs./ Osama El-Samadony, Mostafa El-Mansy, Mohammed Osama,
+  Mohammed Saeed, Hazem Hamdy, Mena-Allah, Mariem Fathy, Mohammed Adel
+
+  Tutorial: Sheet 10
+
+🧩 Part A – True or False
+  Write T for True and F for False in the space provided.
+
+  1. An abstract class can contain both abstract and non-abstract methods. ( ___ )
+
+  2. An interface can contain method implementations without using the default keyword. ( ___ )
+
+  3. A class can implement more than one interface in Java. ( ___ )
+
+  4. A class can extend more than one abstract class. ( ___ )
+
+  5. All methods in an interface are public by default. ( ___ )
+
+  6. Abstract classes can have instance variables. ( ___ )
+
+  7. Interfaces support multiple inheritance in Java. ( ___ )
+
+  8. An interface can extend another interface. ( ___ )
+
+  9. Abstract classes cannot have constructors. ( ___ )
+
+  10. A class that implements an interface must implement all its methods unless the class is abstract. ( ___ )
+
+  P a g e 1 of 4
+
+🧠 Part B – Multiple Choice Questions
+  Circle the correct answer (a, b, c, or d).
+  1. Which keyword is used to create an abstract class?
+  a) interface  b) abstract  c) extends  d) implements
+
+  2. Which of the following is TRUE about interfaces?
+  a) They can have constructors
+  b) They can have instance variables
+  c) They support multiple inheritance
+  d) They can be instantiated directly
+
+  3. How does a class inherit from an interface?
+  a) extends
+  b) inherits
+  c) implements
+  d) uses
+
+  4. What happens if a class does not implement all methods of an interface?
+  a) Program runs with warnings
+  b) Program fails at runtime
+  c) Class must be declared abstract
+  d) Compiler ignores missing methods
+
+  5. Which access modifier is implicitly applied to interface methods?
+  a) private
+  b) protected
+  c) public
+  d) default
+
+  P a g e 2 of 4
+
+  6. Which of the following can contain method bodies?
+  a) Interface only
+  b) Abstract class only
+  c) Both abstract class and interface
+  d) Neither
+
+  7. Can an interface extend multiple interfaces?
+  a) Yes
+  b) No
+  c) Only one
+  d) Only abstract ones
+
+  8. Which statement correctly describes abstract classes?
+  a) They support multiple inheritance
+  b) They cannot have constructors
+  c) They can have non-abstract methods
+  d) They contain only abstract methods
+
+  9. Which keyword is used when a class implements multiple interfaces?
+  a) extends
+  b) implements
+  c) inherits
+  d) interface
+
+  10. Which is a key difference between an abstract class and an interface?
+  a) Abstract classes support inheritance
+  b) Interfaces allow instance variables
+  c) Abstract classes can have constructors
+  d) Interfaces can have private methods
+
+  P a g e 3 of 4
+
+  💻 Part C – Programming Tasks
+  Write short programs or code snippets for the following:
+
+  1. Create an abstract class Vehicle with an abstract method move() and a subclass Car that
+
+  implements it.
+
+  2. Create an interface Printable with a method print() and a class Document that
+
+  implements it.
+
+  3. Write a program where a class implements two interfaces A and B.
+
+  4. Demonstrate interface inheritance by creating interface B that extends interface A.
+
+  5. Write a short program showing one difference between abstract class and interface.
+
+  P a g e 4 of 4

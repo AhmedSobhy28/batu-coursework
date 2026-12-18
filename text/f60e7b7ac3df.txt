@@ -1,0 +1,76 @@
+Information Technology Department
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course Title:  Lecturers: Prof. Mohamed E. NASSAR – Prof. Osama EL NAHASS
+Microprocessor  Prof. Hayman EL SAYED
+Course Code: ITS505  Assistant: Eng. Mohamed EL-FAYOUMI – Eng. Moustafa ABD EL WAHAB
+Semester: Fall 2025  Eng. Abd El Fatah EL HEFNY – Eng. Belal ADEL
+
+  Tutorial 2: The Microprocessor Architecture
+  (1) Review questions :
+  a) How much memory can be active at a given time in the 8086/8088
+  microprocessor?
+  b) Which part of the memory address space is used to:
+  1. Store instruction of a program?
+  2. Store the data used by the program?
+  3. Store temporary data?
+
+  (2) Calculate the physical address for each of the following cases :
+  a) CS = 2000H,  IP = 1000H
+  b) SS = 1234H,  SP = 0100H
+  c) DS = 1000H,  BX = 0010H
+  d) The memory address 0100:1234H
+
+  (3) Find the memory address of the next instruction executed by the
+  microprocessor, When operated in the real mode for the following CSIP
+  combinations:
+  a) CS=1000H and IP=2000H
+  b) CS=2000H and IP=1000H
+  c) CS=2300H and IP=1A00H
+  d) CS=1A00H and IP=B000H
+  e) CS=3456H and IP=ABCDH
+
+  (4) Assume that BX = 4F56H, SP = 0100H and SS = 0200H. Explain what
+  happens when the PUSH BX is executed.
+
+  (5) If CS = 24F6 and IP = 634AH find:
+  a) The logical address.
+  b) The physical address.
+  c) The lower range of the code segment.
+  d) The upper range of the code segment.
+
+  (6) If SS=3500H and SP=FFFEH, calculate:
+  a) The physical address of the stack.
+  Page 1 of 2
+
+  Information Technology Department
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  b) The logical address of the stack.
+  c) The lower range.
+  d) The upper range.
+
+  (7) If CS=FFFFH, find the physical address of the lower range and upper
+  range of the code segment.
+
+  (8) If SS=0C00H and SP=FF00H, how many words of data are currently held
+  in the stack if SP=0000H at the start of a certain program?
+
+  (9) State whether the following statements are true or false:
+  a) To make full use of stack, we initialize SP=0000H.
+  b) Code segment can be overlapped with extra segment.
+  c) Since there are four segments in the memory so the size of each one is calculated
+  by dividing the total memory by four.
+  d) All registers can be saved into stack.
+  e) The stack is a FIFO memory.
+  (10) If AX = 0000, BX = 0010, CX = 0020, DX = 3034, CS = 1200 ,
+  DS = 1000 , ES = 1030, SS = 1060, BP = 0040, SP = 0400, DI = 0060,
+  SI= 0050, IP= 0100, find :
+  a) Start and end of each segment
+  b) Physical address of top and bottom of stack
+  c) How many bytes are pushed to stack
+  d) Physical address of the next instruction
+
+  ……BEST WISHES……
+
+  Page 2 of 2

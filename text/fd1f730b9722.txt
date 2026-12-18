@@ -1,0 +1,10 @@
+Course: Data Communication  Lecturer: Dr. Maha Fathy
+  Assignment (1)
+
+Briefly discuss the following?
+You are downloading:
+(a) A movie
+(b) Attending an online class
+(c) Playing an online game.
+How do bit rate and bandwidth affect the quality and speed of these
+activities? Give a real-life example of each.

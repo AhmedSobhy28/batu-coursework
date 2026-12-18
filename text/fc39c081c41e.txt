@@ -1,0 +1,217 @@
+Information
+  Technology
+
+Computer Architecture
+
+Review of Lecture 2
+
+Review of Lecture 2
+
+Chapter 2
+
+  Computer Evolution
+
+Table of contents
+
+ 01  History of Computers
+  First Generation: Vacuum Tubes  02  IAS machine
+
+  03  Registers  04 IAS Structure
+  05 Flowchart of IAS Operation
+
+Computer Architecture
+
+After this lecture, we will be able to;
+ • Know the configuration of first-generation computers.
+
+ • Know how the IAS machine works
+
+ • Aware of the jobs of different registers inside the CPU.
+
+ • Clarify the IAS memory format.
+
+ • Explain the instruction flow through a flowchart.
+
+ History of Computers
+
+First Generation: Vacuum Tubes
+ • Vacuum tubes were used for digital logic
+  elements and memory
+ • IAS computer
+  – Fundamental design approach was the stored program concept
+  • Attributed to the mathematician John von Neumann
+  • First publication of the idea was in 1945 for the EDVAC
+  – Design began at the Princeton Institute for Advanced Studies
+  – Completed in 1952
+  – Prototype of all subsequent general-purpose computers
+
+IAS machine
+
+IAS machine
+  0 1  39
+
+  sign bit  (a) Number word
+
+  left instruction (20 bits)  right instruction (20 bits)
+
+  0  8  20  28  39
+
+  opcode (8 bits)  address (12 bits)  opcode (8 bits)  address (12 bits)
+
+  (b) Instruction word
+
+  Figure 1.7 IAS Memory Formats
+
+Registers
+  Memory buffer register  • Contains a word to be stored in memory or sent to the I/O unit
+  (MBR)  • Or is used to receive a word from memory or from the I/O unit
+
+  Memory address register  • Specifies the address in memory of the word to be written from
+  (MAR)  or read into the MBR
+
+  Instruction register (IR)  • Contains the 8-bit opcode instruction being executed
+
+  Instruction buffer register  • Employed to temporarily hold the right-hand instruction from a
+  (IBR)  word in memory
+
+  • Contains the address of the next instruction pair to be fetched
+  Program counter (PC)  from memory
+
+  Accumulator (AC) and  • Employed to temporarily hold operands and results of ALU
+  multiplier quotient (MQ)  operations
+
+IAS Structure
+
+IAS Structure
+  Central processing unit (CPU)
+
+  Arithmetic-logic unit (CA)
+
+  AC  MQ
+
+  Input-
+  Arithmetic-logic  output
+  circuits
+  equipment
+  (I, O)
+
+  MBR
+
+  Instructions
+  and data
+
+  Instructions
+  and data
+  M(0)
+  M(1)
+  M(2)
+  M(3)  PC  IBR
+  M(4)  AC: Accumulator register
+  MQ: multiply-quotient register
+  MBR: memory buffer register
+  IBR: instruction buffer register
+  MAR  IR  PC: program counter
+  MAR: memory address register
+  Main
+  IR: insruction register
+  memory
+  (M)
+  Control
+  Control
+  circuits
+  signals
+  M(4092)
+  M(4093)
+  M(4095)
+  Program control unit (CC)
+
+  Addresses
+
+  Figure 1.6 IAS Structure  Dr. Radwa Rady
+
+Flowchart of IAS Operation
+  Start
+
+  Yes  Is next  No
+  instruction  MAR  PC
+  No memory  in IBR?
+  Fetch  access
+  cycle  required
+  MBR  M(MAR)
+
+  Left
+  No  Yes  IBR  MBR (20:39)
+  IR  IBR (0:7)  IR  MBR (20:27)  instruction
+  IR  MBR (0:7)
+  MAR  IBR (8:19)  MAR  MBR (28:39)  required?
+  MAR  MBR (8:19)
+
+  PC  PC + 1
+
+  Decode instruction in IR
+
+  AC  M(X)  Go to M(X, 0:19)  If AC > 0 then  AC  AC + M(X)
+  go to M(X, 0:19)
+
+  Execution  Yes
+  Is AC > 0?
+  cycle
+
+  MBR  M(MAR)  PC  MAR  No  MBR  M(MAR)
+
+  AC  MBR  AC  AC + MBR
+
+  M(X) = contents of memory location whose addr ess is X
+  (i:j) = bits i through j
+
+  Figure 1.8 Partial Flowchart of IAS Operation
+
+  Symbolic
+ Instruction Type  Opcode  Representation  Description
+  00001010  LOAD MQ  Transfer contents of register MQ to the
+  accumulator AC
+  00001001  LOAD MQ,M(X)  Transfer contents of memory location X to
+  MQ
+  00100001  STOR M(X)  Transfer contents of accumulator to memory
+Data transfer  location X
+  00000001  LOAD M(X)  Transfer M(X) to the accumulator
+  00000010  LOAD –M(X)  Transfer –M(X) to the accumulator
+  00000011  LOAD |M(X)|  Transfer absolute value of M(X) to the
+  accumulator
+  00000100  LOAD –|M(X)|  Transfer –|M(X)| to the accumulator
+Unconditional  00001101  JUMP M(X,0:19)  Take next instruction from left half of M(X)
+branch  00001110  JUMP M(X,20:39)  Take next instruction from right half of M(X)
+  00001111  JUMP+ M(X,0:19)  If number in the accumulator is nonnegative,
+  take next instruction from left half of M(X)
+  0  JU  If number in the
+  0  MP  accumulator is nonnegative,
+
+  The IAS
+Conditional branch  0  +  take next instruction from
+  1  M(X  right half of M(X)
+  0  ,20:
+  0  39)
+
+  Instruction Set
+  00000101  ADD M(X)  Add M(X) to AC; put the result in AC
+  00000111  ADD |M(X)|  Add |M(X)| to AC; put the result in AC
+  00000110  SUB M(X)  Subtract M(X) from AC; put the result in AC
+  00001000  SUB |M(X)|  Subtract |M(X)| from AC; put the remainder
+  in AC
+  00001011  MUL M(X)  Multiply M(X) by MQ; put most significant
+  bits of result in AC, put least significant bits
+Arithmetic
+  in MQ
+  00001100  DIV M(X)  Divide AC by M(X); put the quotient in MQ
+  and the remainder in AC
+  00010100  LSH  Multiply accumulator by 2; i.e., shift left one
+  bit position
+  00010101  RSH  Divide accumulator by 2; i.e., shift right one
+  position
+  00010010  STOR M(X,8:19)  Replace left address field at M(X) by 12
+  rightmost bits of AC
+Address modify
+  00010011  STOR M(X,28:39)  Replace right address field at M(X) by 12
+  rightmost bits of AC
+
+  Thank You

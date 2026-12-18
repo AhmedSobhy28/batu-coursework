@@ -1,0 +1,13 @@
+Information Technology Department
+‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+Course: Computer Architecture  Lecturers: Dr. ………..
+Semester: 1st term 2025/2026.  Assistant: Eng ………., Eng……….,
+
+  Assignment1: Computer Architecture
+
+Q1. What are the four basic functions that a computer can perform?
+
+Q2. Draw a top–down view of the computer structure
+
+  Page 1 of 1

@@ -1,0 +1,169 @@
+LECTURE 7
+
+  1) What is Bash?
+Bash is a widely used command-line
+shell on Linux distributions.
+It reads commands and asks the
+operating system to execute them.
+  #!/bin/bash
+Bash scripting means saving  echo "Welcome to Bash"
+commands and instructions in a file.  pwd
+  ls -l
+
+It is useful for repetitive tasks, file
+management, backups, and system
+administration.
+
+The common file extension is .sh
+
+Steps to write Bash Script
+1. Open suitable editor
+2. write the required commands
+3. Save the file (.sh)
+4. Run the file
+  Editor  Type  Difficulty  Main Use
+
+  Nano  Terminal  Easy  Basic editing
+
+  Programming and
+  Vim  Terminal  Advanced
+  configuration
+
+  Programming and
+  Emacs  Terminal/GUI  Advanced
+  customization
+
+  Gedit  GUI  Easy  Basic text editing
+
+  Kate  GUI  Medium  Programming
+
+Important shortcuts:
+
+Shortcut  Function
+Ctrl + O  Save file
+Ctrl + X  Exit Nano
+Ctrl + K  Cut a line
+Ctrl + U  Paste a line
+Ctrl + W  Search for text
+Ctrl + G  Help
+
+  Create Your First Bash File using the nano text editor
+
+Move to the directory where you want to
+work.
+Create a file with: nano hello.sh
+  $nano hello.sh
+The first line identifies the script interpreter:
+#!/bin/bash. (An Interpreter is a program
+that reads and executes instructions  #!/bin/bash
+written in a programming or scripting  echo "Hello, Linux!"
+language)  echo "My first Bash script"
+The echo command prints a message to the
+screen.
+In nano, save with Ctrl+O, press Enter, then
+exit with Ctrl+X.
+
+  BASH SCRIPTING
+
+$ nano hello.sh
+#!/bin/bash
+echo "Hello, Linux!"
+
+$ bash hello.sh
+
+Output: Hello, Linux!
+
+Terminal Session
+Basic commands for exploring the Linux environment
+
+Run the Script
+Two common ways to execute a Bash script
+1. bash file.sh does not require execute permission; .2. ./file.sh usually requires chmod +x.
+
+Understanding Script Components
+Every line has a purpose
+ Shebang: Specifies the program
+ that will interpret the file.
+ Comment: Starts with # and is  #!/bin/bash
+ not executed as a command.  # This is a comment
+ Command: An instruction such  name="Sara"
+ as mkdir or date.  echo "Hello $name"
+ Variable: A named place to store
+ a value for later use.
+
+Variables
+
+Declaring, assigning, and using values
+
+ Do not put spaces around the = sign when assigning a variable.
+
+Variables
+
+Declaring, assigning, and using values
+
+ Do not put spaces around the = sign when assigning a variable.
+
+Reading User Input
+
+read command  #!/bin/bash
+  read -p "Enter your name: " name
+ The read command
+  read -p "Enter your age: " age
+  echo "Welcome $name"
+  echo "Next year you will be $((age + 1))"
+
+Practical Example: A Simple Calculator
+
+Read two numbers and perform arithmetic operations
+
+ Bash arithmetic uses integers here, so division does not display decimal fractions.
+
+Practical Example: A Simple Calculator
+
+Read two numbers and perform arithmetic operations
+
+ Bash arithmetic uses integers here, so division does not display decimal fractions.
+
+  Conditional Statements
+
+Numbers: -eq equals, -ne not equal, -gt greater than, -lt
+less than, -ge greater than or equal, -le less than or equal.
+Strings: = equals, != not equal, -z checks for an empty
+string.
+Files: -f regular file, -d directory, -r readable, -w writable.
+Logical operators include && (AND) and || (OR).
+
+Conditional Statements: if / elif / else
+
+Make decisions based on conditions
+
+ if tests a condition and runs commands when it is
+ true.
+
+ elif allows you to test another condition.
+
+ else runs when none of the previous conditions are  #!/bin/bash
+ true.  read -p "Enter mark: " mark
+ Use fi to close an if block.  if [ "$mark" -ge 85 ]; then
+  echo "Excellent"
+  elif [ "$mark" -ge 50 ]; then
+  echo "Pass"
+  else
+  echo "Fail"
+  fi
+
+Practical Example: Check Whether a File Exists
+
+File test operators
+
+Important Operators
+
+Comparing numbers, strings, and files
+
+  if [ "$age" -ge 18 ]; then
+  echo "Adult"
+  fi
+
+  if [ -r "data.txt" ]; then
+  echo "Readable file"
+  fi

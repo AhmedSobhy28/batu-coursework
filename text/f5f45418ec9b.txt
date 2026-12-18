@@ -1,0 +1,26 @@
+Information Technology Department
+  ‫كلية تكنولوجيا الصناعة والطاقة‬  3rd Year  ‫جامعة برج العرب التكنولوجية‬
+
+  Course: Computer Architecture  Lecturers: Dr. ………..
+  Semester: 1st term 2025/2026.  Assistant: Eng ………., Eng……….,
+
+  Assignment2: Computer Architecture
+
+  Q1. Study your own computer features.
+
+Insert your computer picture
+
+Computer Name:
+
+Processor Name:
+
+Clock Speed
+Bus Width
+Number of
+transistors
+Feature Size (nm)
+Addressable memory
+Virtual memory
+Number of cores
+
+  Page 1 of 1
