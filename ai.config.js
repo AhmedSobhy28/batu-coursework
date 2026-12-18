@@ -8,7 +8,7 @@
  *          the real limits live in the proxy (origin check, per-IP rate cap).
  */
 window.CW_AI_CONFIG = {
-  enabled: false,
+  enabled: true,
   proxy: 'https://batu-study-ai.vercel.app/api/explain',
   pass: 'batu-20716e4926ffa92587fe2a471fcbb8956524d5c15bd98f0d',
   label: 'شرح'
