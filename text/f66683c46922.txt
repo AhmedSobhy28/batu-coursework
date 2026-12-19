@@ -1,0 +1,223 @@
+Network & Transport Layers
+  Routing
+  Networks Administration
+
+Introduction – Network Layer
+
+  Responsible for addressing and routing of messages
+   Selects the best path from computer to computer until the message
+  reaches destination
+  Performs encapsulation on sending end
+   Adds network layer header to message segments
+
+  Performs decapsulation on receiving end
+   Removes the network layer header at receiving end and passes
+  them up to the transport layer
+
+  Routing
+
+  Definition: Routing is the process of selecting optimal paths
+  and forwarding packets between different interconnected
+  networks (subnets).
+
+  Role of IP:
+   At Layer 3 (Network Layer), the Internet Protocol (IP) handles
+   logical addressing and
+
+   packet forwarding,
+
+   working  along with routing protocols (such as OSPF, RIP, or
+  BGP) and supporting services (like ARP and ICMP) to deliver
+  data across remote network segments.
+
+Routing
+  Routing Tables
+
+  •
+
+Routing
+
+  • Kept by computers making routing decisions
+
+  Routers
+
+Routing
+
+ 
+
+Routing
+
+ 
+
+Routing Example
+ Possible paths from A to G:
+ • ABCG
+ • ABEFCG
+ • ADEFCG
+ • ADEBCG
+  A  B
+
+ Routing Table for A
+  Dest. Next
+  B  B
+  C  B
+  D  D
+  E  D
+  Each node
+  F  D
+  has its own
+  G  B
+  routing table
+
+Routing Example 1
+ Possible paths from A to G:
+ • ABCG
+ • ABEFCG
+ • ADEFCG
+ • ADEBCG
+  A  B
+
+ Routing Table for A
+  Dest. Next
+  B  B
+  C  B
+  D  D
+  E  D
+  Each node
+  F  D
+  has its own
+  G  B
+  routing table
+
+Routing Example 2
+
+Routing Example 2 – cont.
+
+Routing Example 2 – cont.
+
+Types of Routing
+
+ Centralized routing
+   Decisions made by one central computer
+   Used on small, mainframe-based networks
+
+ Decentralized routing
+   Decisions made by each node independently of one
+  another
+   Information need to be exchanged to prepare routing
+  tables
+   Used by Internet
+
+  Types of Decentralized Routing
+
+  Static routing:
+   Uses fixed routing tables developed by network managers
+   Each node has its own routing table
+
+   Changes when computers added or removed
+
+   Used on relatively simple networks (with few routing options that
+  rarely change)
+
+  Dynamic routing (aka. Adaptive routing):
+   Uses routing tables (at each node) that are updated dynamically
+   Based on routing condition information exchanged between routing
+  devices
+
+  Types of Decentralized Routing
+
+  Dynamic routing /Adaptive :
+
+  Types of Decentralized Routing
+
+  Dynamic routing /Adaptive :
+
+Routing Protocols
+  Used to exchange info among nodes for building and
+  maintaining routing tables
+
+  Types of Routing Protocols
+   Interior routing protocols (RIP, OSPF, EIGRP, ICMP)
+   Operate within a network (autonomous system)
+
+   Provide detailed info about each node and paths
+
+   Exterior routing protocols (BGP)
+   Operate between networks (autonomous systems)
+
+Internet Routing using
+BGP, OSPF & RIP
+
+  Dynamic Routing Algorithms
+  A
+  Distance Vector  C
+  B  G
+ Uses the least number of hops to decide
+  how to route a packet
+ Used by Routing Information Protocol (RIP)  D  F
+  E
+  Ex: From A to G  ABCG
+  Link State
+   Uses a variety of information types to decide how to route a packet
+  (more sophisticated)
+   e.g., number of hops, congestion, speed of circuit
+
+   Links state info exchanged periodically by each node to keep every
+  node in the network up to date
+   Provides more reliable, up to date paths to destinations
+   Used by Open Shortest Path First (OSPF)
+
+  Routing Information Protocol (RIP)
+
+ A dynamic routing updates (specifically distance-vector
+  interior routing protocol,
+ Used on simple networks: meaning routers periodically
+  share their routing tables with neighbors and choose paths
+  based on hop count
+
+  Operations:
+   Manager builds a routing table by suing RIP
+   Routing tables broadcast periodically (every minute or so) by all
+  nodes
+   When a new node added, RIP counts number of hops between
+  computers and updates routing tables
+
+Routing Information Protocol (RIP)
+
+  Routing Information Protocol (RIP)
+  Example: showing how neighboring routers share reachability
+  information so each router builds a complete map of remote
+  networks
+
+  Routing Information Protocol (RIP)
+ This example shows link failure propagation and routing-loop in a distance-
+  vector protocol (like RIP).
+What Changed in the Topology
+ Failed Link: Router C's interface E1 (connected to 4.0.0.0) is down (marked with
+  the red X), so C no longer has a direct connection to 4.0.0.0.
+ Update Direction: B is still sending a routing Update toward C across 3.0.0.0.
+
+  Routing Information Protocol (RIP)
+  This
+
+ Open Shortest Path First (OSPF)
+
+ A dynamic link state interior routing protocol
+ Became more popular on Internet
+   More consistent paths
+   Incorporates  traffic and error rate measures
+   Less burdensome to the network
+   Only the updates sent (not entire routing tables) and
+  only to other routers (no broadcasting)
+
+Exterior Routing Protocols
+
+ Border Gateway Protocol (BGP)
+   Used to exchange routing info between independent
+  systems
+   Based on a dynamic distance vector algorithm
+   Far more complex than interior routing protocols
+   Provide routing info only on selected routes (e.g.,
+  preferred or best route)
+   Privacy concern
+   Too many routes; can’t maintain tables of every single rout

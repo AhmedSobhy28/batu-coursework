@@ -1,0 +1,101 @@
+Network & Transport Layers
+  Routing
+  Networks Administration
+
+Introduction – Network Layer
+
+  Responsible for addressing and routing of messages
+   Selects the best path from computer to computer until the message
+  reaches destination
+  Performs encapsulation on sending end
+   Adds network layer header to message segments
+
+  Performs decapsulation on receiving end
+   Removes the network layer header at receiving end and passes
+  them up to the transport layer
+
+Subnetting
+ The Challenge: As the number of hosts grows, broadcast
+  traffic and network congestion increase, degrading overall
+  performance.
+ The Solution: Large networks are divided into smaller,
+  isolated segments (broadcast domains) connected by a router
+   note:  Layer 2 switches/bridges segment collision domains, while
+  routers segment broadcast domains.
+  How It Works: Subnetting borrows bits from the host
+  portion of an IP address using a subnet mask to create
+  multiple smaller subnetworks (subnets) from a single network
+  block.
+
+Subnetting
+ Role of the Subnet Mask: To divide a network, a Subnet Mask
+  is used to separate the Network ID from the Host ID, allowing
+  devices to determine whether a destination IP address is on the
+  same local subnet or a remote network.
+ Subnets in a TCP/IP Environment: Network segments
+  separated by routers are called subnets. All hosts within the
+  same subnet share the same Network ID (subnet prefix), while
+  each subnet must have a unique Network ID distinct from all
+  other subnets.
+
+Subnetting
+  Example
+
+Subnetting -
+
+
+
+Subnetting -
+  Example
+
+
+
+Subnetting -
+  Example
+
+
+
+Subnetting -
+  Example
+
+
+
+Subnetting -
+  Example
+
+
+
+Subnetting -
+  Example
+
+
+
+Subnetting -IP Addressing Rules & Gateways
+  Reserved Loopback (127.0.0.0/8): Reserved for local host testing
+  (loopback), not for assigning to physical network segments.
+  Network & Broadcast Addresses: In a subnet, the lowest address (host
+  bits all 0) identifies the network, and the highest address (host bits all 1,
+  e.g., .255 in a /24) is the directed broadcast address—neither can be
+  assigned to a host.
+  Default Gateway Requirement: A host's default gateway must sit on
+  the same IP subnet (matching network prefix and mask) so the host can
+  reach it via ARP at Layer 2 and forward packets to remote subnets.
+  The figure illustrates three subnets (10.0.0.0, 192.168.2.0, 172.16.0.0)
+  interconnected through a router—note that these are RFC 1918 private
+  ranges, which require NAT/routing policies before reaching the public
+  Internet.
+
+Case 1:
+Known Address, Different Subnet
+
+Case 2:
+loopback
+
+Case 3:
+Subnetting
+
+Case 4:
+Addressing
+
+Case 4:
+Addressing

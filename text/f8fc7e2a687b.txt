@@ -1,0 +1,161 @@
+NETWORKS ADMINISTRATION — QUIZ
+  Lecture 4BC: Network & Transport Layers | DHCP, DNS, ARP & Local/Remote Forwarding
+
+  PART A: PRACTICAL CASE STUDIES
+Q1. A database server named DB-Core02 uses a DHCP reservation to obtain its IPv4 address. During
+scheduled maintenance, the DHCP server is powered down and DB-Core02 reboots. Users immediately
+lose access to DB-Core02. Which change prevents this outage from happening again?
+  A) Add a second reservation for the same MAC address in the same DHCP scope
+  B) Configure a static IPv4 address directly on DB-Core02 outside the active DHCP lease pool
+  C) Set DB-Core02's NIC to rely on APIPA (169.254.x.x) when DHCP times out
+  D) Enable DHCP Option 001 (Resource Location Servers) on DB-Core02
+
+Q2. An administrator receives tickets that newly booted PCs in Office Wing B are receiving
+169.254.18.x addresses and cannot connect to shared drives. Opening the DHCP management console
+reveals a red downward arrow and the status 'Not connected' on the server node. What is the FIRST
+step to investigate?
+  A) Verify and start the DHCP Server service on the host machine
+  B) Run arp -d * on every affected workstation
+  C) Expand the DHCP scope range to add 50 more IP addresses
+  D) Flush the DNS resolver cache on the Active Directory domain controller
+
+Q3. A client workstation asks its configured internal DNS resolver to look up portal.university.edu. The
+client expects that single resolver to contact root, TLD, and authoritative servers as needed and return
+either the final IPv4 address or NXDOMAIN. Which type of DNS query did the client send?
+  A) Iterative query
+  B) Zone transfer (AXFR) query
+  C) Recursive query
+  D) Inverse lookup query
+
+Q4. An intranet web application was moved from 10.10.20.15 to 10.10.20.88, and the authoritative
+DNS A record was updated 5 minutes ago. Everyone else reaches the new server, but one accountant's
+PC still tries to connect to 10.10.20.15. Which command on the accountant's PC immediately clears the
+stale mapping?
+  A) ipconfig /release
+  B) ping -a 10.10.20.15
+  C) nslookup -type=SOA
+  D) ipconfig /flushdns
+
+Q5. A secondary DNS server is suspected of falling out of sync with its primary (master) DNS server
+after several new host records were added. Which check directly confirms whether the secondary
+server is holding an older copy of the zone?
+  A) Check whether the secondary server has an AAAA record configured
+  B) Compare the SOA record serial number on the primary and secondary servers using nslookup
+  C) Inspect the client's local hosts file for missing CNAME entries
+  D) Clear the cache.DNS file on the primary server and reboot
+
+Q6. A security analyst inspects firewall logs containing only IPv4 addresses and wants the DNS server
+to resolve each IP address back to its corresponding hostname using a reverse-lookup zone. Which
+DNS record type must exist for that lookup to succeed?
+  A) PTR record
+  B) MX record
+  C) SRV record
+  D) NS record
+
+Q7. A newly installed DNS server has just started with an empty memory cache and no local zone
+matching an external site like www.ietf.org. How does the cache.DNS (root-hints) file help the server
+begin name resolution?
+  A) It caches every .org and .com A record permanently on disk
+  B) It forces all queries to be answered solely by the local hosts file
+  C) It provides the initial names and IP addresses of the Internet root name servers
+  D) It stores MAC-to-IP mappings for devices on the local broadcast domain
+
+Q8. Host PC-1 (128.192.98.110) in Building A (128.192.98.0/24) sends an HTTP request to internal
+printer server PrintSrv (128.192.98.40) on the same subnet. Both IP and MAC addresses are already
+cached. Which destination MAC address is placed in the outgoing Ethernet frame?
+  A) The MAC address of Building A's default gateway (128.192.98.1)
+  B) The Layer 2 broadcast address FF:FF:FF:FF:FF:FF
+  C) The MAC address of the DNS server (128.192.254.4)
+  D) The MAC address of PrintSrv (128.192.98.40)
+
+Q9. Host PC-1 (128.192.98.110) in Building A sends a packet destined for a database server on a
+remote subnet (128.192.55.20). When Building A's default gateway router receives the Ethernet frame
+from PC-1, what does it do?
+  A) It drops the original Ethernet header, consults its routing table for the next hop, and
+  encapsulates the packet in a new Layer 2 frame
+  B) It replaces the final destination IP address with the remote gateway's IP address
+  C) It broadcasts the unmodified Ethernet frame out of all backbone interfaces
+  D) It performs a reverse DNS lookup on the destination IP before forwarding
+
+Q10. A workstation on 192.168.15.0/24 wants to communicate with a neighbor at 192.168.15.200, but
+its ARP cache has no entry for that IP. What occurs next on the local network?
+  A) The workstation sends a unicast DNS PTR query to retrieve the neighbor's MAC address
+  B) The workstation broadcasts an ARP request to FF:FF:FF:FF:FF:FF and caches the matching
+  host's ARP reply
+  C) The workstation uses DHCP Option 001 to download the switch's MAC address table
+  D) The workstation discards the packet permanently because no static ARP entry exists
+
+  PART B: CONCEPTUAL MCQs
+
+Q11. What does a client receiving an IPv4 address in the 169.254.0.0/16 range typically indicate on a
+Windows corporate LAN?
+  A) The client successfully renewed its lease from a backup DHCP server
+  B) The client failed to reach a DHCP server and fell back to APIPA
+  C) The client is configured with a public routable Internet address
+  D) The client's DNS suffix was automatically stripped by the router
+
+Q12. In an iterative DNS query, how does the queried DNS server respond when it does not know the
+final IP address for a domain name?
+  A) It contacts the root and TLD servers on the client's behalf until it gets the answer
+  B) It immediately terminates the TCP session without returning any data
+  C) It returns the best referral it has (such as the IP of another DNS server closer to the answer)
+  D) It broadcasts an ARP request across the local subnet to locate the domain
+
+Q13. Which statement accurately compares the roles of a DNS Primary (Master) server and a
+Secondary (Slave) server?
+  A) Both servers accept direct manual edits independently without zone transfers
+  B) The primary holds the writable master zone copy, while the secondary maintains a read-only
+  copy updated via zone transfers
+  C) The secondary server handles only reverse lookups while the primary handles only forward
+  lookups
+  D) The primary server stores only root hints while the secondary stores all A records
+
+Q14. When sending an IP packet across multiple routers from a source host to a destination host on a
+different subnet, which addresses change at every router hop?
+  A) Source and destination IPv4 addresses
+  B) Source and destination MAC addresses
+  C) Destination IPv4 address and DNS domain name
+  D) Subnet mask and default gateway IP address
+
+Q15. Before a workstation sends a packet to a remote destination IP address on a different subnet,
+which device's MAC address must be placed in the Layer 2 Ethernet frame header?
+  A) The remote destination host's MAC address
+  B) The local DNS server's MAC address
+  C) The local default gateway's (router interface's) MAC address
+  D) The DHCP server's MAC address
+
+Q16. Which DNS resource record is used in a forward-lookup zone to map a hostname directly to an
+IPv4 address?
+  A) PTR
+  B) A
+  C) SOA
+  D) MX
+
+Q17. What is the primary purpose of the SOA (Start of Authority) record's serial number in DNS
+administration?
+  A) To encrypt DNS traffic between clients and resolvers
+  B) To uniquely identify the version of a zone so secondary servers know when to transfer updates
+  C) To limit the maximum number of DHCP leases in a scope
+  D) To map a private IPv4 address to a public IPv6 address
+
+Q18. Which local Windows command displays the current contents of the client's IP-to-MAC address
+resolution table?
+  A) arp -a
+  B) ipconfig /flushdns
+  C) nslookup -type=PTR
+  D) route print
+
+Q19. Why is a static IPv4 address generally recommended over a DHCP lease (or even a DHCP
+reservation) for critical infrastructure servers such as DNS and file servers?
+  A) Static IP addresses automatically bypass all firewall rules
+  B) Critical servers remain reachable and retain their IP configuration even if the DHCP server
+  goes offline
+  C) DHCP reservations cannot be used on private RFC 1918 networks
+  D) Static IP addresses double the maximum Ethernet frame size
+
+Q20. During name resolution, if a client runs a standard forward lookup for www.example.com, what
+happens when the local DNS resolver ALREADY has a valid (unexpired) entry in its memory cache?
+  A) It discards the cache entry and queries the root servers again
+  B) It immediately returns the cached answer without querying external DNS servers
+  C) It triggers a full zone transfer from the authoritative server
+  D) It asks the client to perform a broadcast ARP request for www.example.com
