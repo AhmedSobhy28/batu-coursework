@@ -1,12 +1,12 @@
 {
  "schema": 2,
- "generated": "2026-12-17T14:22:29Z",
+ "generated": "2026-12-19T04:38:11Z",
  "term": "2026/2027",
  "source": "batechu.com/lms",
  "counts": {
   "courses": 7,
-  "weeks": 53,
-  "files": 134,
+  "weeks": 56,
+  "files": 139,
   "links": 6
  },
  "courses": [
@@ -1450,6 +1450,65 @@
        "title": "tut",
        "kind": "tutorial",
        "url": "https://batechu.com/files/materials/aZgU4eZp1rq0NyJdOexgL1EjUXdM2Br1oDW8blZ0.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-6-320",
+     "n": 6,
+     "title": "Week 6",
+     "topic": null,
+     "files": [
+      {
+       "id": "f199c3c28a4e",
+       "title": "DNS- Cases",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/GvFdHVIo5d6DoA6kIHs1eRaRzfl3siA4xlOQgFEV.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "f8fc7e2a687b",
+       "title": "vip TUT",
+       "kind": "tutorial",
+       "url": "https://batechu.com/files/materials/WL9S22IJG3FUdGrX9Jh96vxTi00A83kTR8g0DOpu.pdf",
+       "ext": "pdf"
+      },
+      {
+       "id": "ffa897e88909",
+       "title": "Routing - 1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/QOs0N8ArTgqZks3p4nVMxL3rhCM8WS2CZGHH19B1.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-7-274",
+     "n": 7,
+     "title": "Week 7",
+     "topic": null,
+     "files": [
+      {
+       "id": "fb07474a8f5c",
+       "title": "Routing - 1",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/GOfw14uCHOInEjBxaxjcofjjqab6myc1RcRfRxlb.pdf",
+       "ext": "pdf"
+      }
+     ]
+    },
+    {
+     "slug": "week-8-266",
+     "n": 8,
+     "title": "Week 8",
+     "topic": null,
+     "files": [
+      {
+       "id": "f66683c46922",
+       "title": "Routing - 2",
+       "kind": "lecture",
+       "url": "https://batechu.com/files/materials/exnSykX3xPXoeC89rZeEuyB8d2Y6iYzjPYc5MCu2.pdf",
        "ext": "pdf"
       }
      ]
